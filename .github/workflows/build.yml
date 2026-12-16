@@ -65,12 +65,16 @@ jobs:
       # src/test（上游自带的桌面示例，import java.awt / org.openjdk.jmh），
       # Android library 模块编不过那些文件——上游发布包同样不跑它们。
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon 2>&1 | tee test.log
+        run: |
+          set -o pipefail
+          ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon 2>&1 | tee test.log
 
       # 出包用 debug：release 走 R8 且需要签名 keystore（仓库里不该有），
       # debug 是无需 secrets 的可安装包。
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
 
       - name: Upload APK
         if: success()
