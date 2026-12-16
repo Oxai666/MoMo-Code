@@ -788,7 +788,7 @@ internal class AgentToolSchemaFactory(
                     .put("items", JSONObject().put("type", "object"))
                 else -> JSONObject().put("type", type)
             }
-            propertyDescriptions[key]?.let { schema.put("description", it) }
+            (propertyDescriptions[key] ?: DEFAULT_PROPERTY_DESCRIPTIONS[key])?.let { schema.put("description", it) }
             props.put(key, schema)
         }
         required.forEach { (key, _) -> requiredArray.put(key) }
@@ -810,6 +810,33 @@ internal class AgentToolSchemaFactory(
 
 
     private companion object {
+        /**
+         * Per-parameter descriptions shared across tools, following the same
+         * style as the tool docs (a constraint, not a suggestion). Tools with
+         * tool-specific semantics keep passing propertyDescriptions explicitly;
+         * anything listed here must mean the same thing in every tool.
+         */
+        val DEFAULT_PROPERTY_DESCRIPTIONS = mapOf(
+            "query" to "Search text, keyword, or name fragment.",
+            "limit" to "Maximum number of results to return.",
+            "offset" to "Zero-based offset for pagination.",
+            "timeout_seconds" to "Timeout in seconds.",
+            "command" to "Command line to run.",
+            "command_lines" to "Command as an array of lines, one per line; use for multiline or indentation-sensitive commands.",
+            "input_lines" to "Lines to write to the command's standard input, one per line.",
+            "cwd" to "Working directory for the command.",
+            "background" to "Start the command in the background and return immediately.",
+            "url" to "HTTP or HTTPS URL.",
+            "title" to "Short human-readable title.",
+            "note" to "Optional short note.",
+            "enabled" to "Whether this entry is enabled.",
+            "level" to "Log level filter.",
+            "depth" to "WebDAV PROPFIND Depth: 0 for the resource itself, 1 for its direct children.",
+            "run_at" to "Timestamp for a one-off run: epoch milliseconds, yyyy-MM-dd, or ISO-8601.",
+            "hour" to "Hour of day, 0-23.",
+            "minute" to "Minute of hour, 0-59.",
+            "schedule_type" to "Schedule kind: once, daily, weekly, or monthly.",
+        )
         const val AGENT_TAG = "ClaudeAgent"
         val JSON_SCHEMA_TYPES = setOf("string", "number", "integer", "boolean", "object", "array")
         const val CONTENT_TEXT_DESCRIPTION =
