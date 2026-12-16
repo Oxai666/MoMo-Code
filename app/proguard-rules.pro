@@ -4,7 +4,7 @@
 }
 
 # Shizuku instantiates this Binder service in another process via reflection.
--keep,allowoptimization class com.claudecode.android.system.ShizukuShellUserService {
+-keep,allowoptimization class com.zaicode.app.system.ShizukuShellUserService {
     public <init>();
 }
 

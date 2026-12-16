@@ -135,7 +135,7 @@ def adapt(source):
     edit(renderer, 'texture ";\\n" \\', 'texture ";\\n" \\\n    "   gl_FragColor.a = max(gl_FragColor.a, forceOpaque);\\n" \\')
     edit(renderer, '    glUseProgram(flip ? g_texture_program_bgra : g_texture_program);',
         '    glUseProgram(flip ? g_texture_program_bgra : g_texture_program);\n    glUniform1f(flip ? claudeOpaqueBgra : claudeOpaque, id ? 0.f : 1.f);')
-    edit(renderer,'com/termux/x11/LorieView','com/claudecode/x11/nativebackend/NativeDisplay')
+    edit(renderer,'com/termux/x11/LorieView','com/zaicode/x11/nativebackend/NativeDisplay')
     # Default native window must work without Java SurfaceTexture/global-ref leaks.
     start=renderer.read_text().index('static ANativeWindow* createDefaultWindow')
     end=renderer.read_text().index('void* Renderer::initThread()',start)

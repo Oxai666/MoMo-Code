@@ -50,7 +50,7 @@ static void dispose(JNIEnv *env,Client *c) {
     c->~Client(); free(c);
 }
 #define JNI(name) extern "C" JNIEXPORT name
-#define METHOD(name) Java_com_claudecode_x11_nativebackend_NativeDisplay_##name
+#define METHOD(name) Java_com_zaicode_x11_nativebackend_NativeDisplay_##name
 JNI(jlong) METHOD(nativeCreate)(JNIEnv *env,jobject self,jstring socket,jint width,jint height) {
     auto *c=new(calloc(1,sizeof(Client)))Client;
     c->surfaces.desktopWidth=width; c->surfaces.desktopHeight=height;

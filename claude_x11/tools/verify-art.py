@@ -45,7 +45,7 @@ with args.mapping.open(encoding='utf-8') as mapping:
     for line in mapping:
         if not line[0].isspace() and not line.startswith('#') and ' -> ' in line and line.endswith(':\n'):
             current = line.rstrip().split(' -> ')[1][:-1]
-            if line.startswith('com.claudecode.x11.GuiSession'):
+            if line.startswith('com.zaicode.x11.GuiSession'):
                 names.add(current)
         elif current and not line.lstrip().startswith('#') and session_method.search(line):
             # R8 may merge a task into a class named after a different component, or inline
@@ -61,7 +61,7 @@ subprocess.run(['javac', '--release', '8', '-Xlint:-options', '-encoding', 'UTF-
                 '-classpath', str(android), '-d', str(classes), str(source)], check=True)
 subprocess.run(['java', '-cp', str(build/'lib/d8.jar'), 'com.android.tools.r8.D8',
                 '--min-api', '26', '--lib', str(android), '--output', str(dex),
-                str(classes/'com/claudecode/x11/tools/GuiArtVerifier.class')], check=True)
+                str(classes/'com/zaicode/x11/tools/GuiArtVerifier.class')], check=True)
 jar = work/'verifier.jar'
 with zipfile.ZipFile(jar, 'w') as output:
     output.write(dex/'classes.dex', 'classes.dex')
@@ -79,7 +79,7 @@ try:
         subprocess.run(command+['push', str(local), destination], check=True)
     subprocess.run(command+['shell', 'chmod', '444', helper, target], check=True)
     result = subprocess.run(command+['shell', 'CLASSPATH='+helper, 'app_process', '/system/bin',
-                             'com.claudecode.x11.tools.GuiArtVerifier', target, listing],
+                             'com.zaicode.x11.tools.GuiArtVerifier', target, listing],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace')
     (work/'art-verification.log').write_text(result.stdout, encoding='utf-8')
     print(result.stdout, end='')

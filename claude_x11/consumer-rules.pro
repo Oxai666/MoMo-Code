@@ -1,1 +1,1 @@
--keep class com.claudecode.x11.nativebackend.NativeDisplay { *; }
+-keep class com.zaicode.x11.nativebackend.NativeDisplay { *; }

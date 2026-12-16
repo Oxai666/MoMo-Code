@@ -1,8 +1,8 @@
-import com.claudecode.x11.GuestBootstrap;
-import com.claudecode.x11.GuiOptions;
-import com.claudecode.x11.AudioBackend;
-import com.claudecode.x11.GraphicsBackend;
-import com.claudecode.x11.rfb.*;
+import com.zaicode.x11.GuestBootstrap;
+import com.zaicode.x11.GuiOptions;
+import com.zaicode.x11.AudioBackend;
+import com.zaicode.x11.GraphicsBackend;
+import com.zaicode.x11.rfb.*;
 import kotlin.Unit;
 import java.io.*;
 import java.net.*;

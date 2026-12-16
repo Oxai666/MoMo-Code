@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <activity android:name="com.claudecode.x11.media.MediaTestActivity" android:exported="false" />
+        <activity android:name="com.zaicode.x11.media.MediaTestActivity" android:exported="false" />
     </application>
 </manifest>

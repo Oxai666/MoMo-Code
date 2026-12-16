@@ -2241,4 +2241,6 @@
     <string name="file_plain_text">Plain text</string>
     <string name="file_copy_hash">Copy %1$s</string>
     <string name="file_hash_error">Could not calculate checksums: %1$s</string>
+    <string name="tools_master_switch">Enable tools</string>
+    <string name="tools_master_switch_hint">Off by default. Switch on to give the model any tools; each tool below can then be enabled individually.</string>
 </resources>

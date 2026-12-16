@@ -1,11 +1,11 @@
 // DocumentFile's constructor is package-private, so implementations must share its package.
 package androidx.documentfile.provider
 
-import com.claudecode.android.R
-import com.claudecode.android.uiText
+import com.zaicode.app.R
+import com.zaicode.app.uiText
 import android.net.Uri
 import android.webkit.MimeTypeMap
-import com.claudecode.android.workspace.resolveLocalizedProotPath
+import com.zaicode.app.workspace.resolveLocalizedProotPath
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption

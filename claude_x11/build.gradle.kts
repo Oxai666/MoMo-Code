@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.claudecode.x11"
+    namespace = "com.zaicode.x11"
     compileSdk = 37
     packaging { jniLibs.useLegacyPackaging = true }
     defaultConfig {

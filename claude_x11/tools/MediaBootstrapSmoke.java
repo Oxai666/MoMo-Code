@@ -1,4 +1,4 @@
-import com.claudecode.x11.*;
+import com.zaicode.x11.*;
 import java.nio.file.*;
 
 /** Emit exactly the production media script for a Linux native-daemon smoke test. */

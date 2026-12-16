@@ -2324,6 +2324,8 @@
     <string name="file_plain_text">純文字</string>
     <string name="file_copy_hash">複製 %1$s</string>
     <string name="file_hash_error">無法計算校驗值：%1$s</string>
+    <string name="tools_master_switch">啟用工具</string>
+    <string name="tools_master_switch_hint">預設關閉。開啟後才能給模型任何工具，下方每個工具再單獨開關。</string>
 </resources>
 
 

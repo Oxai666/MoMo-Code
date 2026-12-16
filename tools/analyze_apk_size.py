@@ -44,18 +44,18 @@ def inspect_usage(path):
         if line[0].isspace():
             if "(" in line:
                 methods += 1
-                if owner.startswith("com.claudecode.android."):
+                if owner.startswith("com.zaicode.app."):
                     app_methods += 1
             else:
                 fields += 1
-                if owner.startswith("com.claudecode.android."):
+                if owner.startswith("com.zaicode.app."):
                     app_fields += 1
         else:
             owner = line.rstrip(":")
             # An owner followed by ':' groups removed members of a retained class.
             if not line.endswith(":"):
                 classes += 1
-                if owner.startswith("com.claudecode.android."):
+                if owner.startswith("com.zaicode.app."):
                     app_classes.append(owner)
     print(f"\nR8 usage: {path}")
     print(f"Removed classes: {classes:,}; field entries: {fields:,}; method entries: {methods:,}")

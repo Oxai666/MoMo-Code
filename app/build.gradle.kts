@@ -103,11 +103,11 @@ val bundledProotRuntimeHashes = mapOf(
 )
 
 android {
-    namespace = "com.claudecode.android"
+    namespace = "com.zaicode.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.claudecode.android"
+        applicationId = "com.zaicode.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 94

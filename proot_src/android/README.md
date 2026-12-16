@@ -156,7 +156,7 @@ containing these exact binaries and PowerShell 7:
 ```powershell
 ./android/test-runtime.ps1 -NdkPath "$env:ANDROID_HOME/ndk/29.0.14206865" `
   -Adb "$env:ANDROID_HOME/platform-tools/adb.exe" -Serial emulator-5554 `
-  -RunAs com.claudecode.android.debug
+  -RunAs com.zaicode.app.debug
 ```
 
 RunAs copies helpers into an isolated application directory and executes the
