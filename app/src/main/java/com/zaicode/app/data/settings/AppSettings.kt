@@ -861,128 +861,6 @@ class AppSettings private constructor(context: Context) {
             .mapNotNull(::normalizeWebSearchBlockedHost)
             .toSet()
 
-    fun systemPromptPresets(): List<SystemPromptPreset> {
-        val configured = customSystemPromptConfigs().map { it.copy(builtIn = false) }
-        val configuredIds = configured.mapTo(mutableSetOf()) { it.id }
-        val preservedLegacyEdits = customSystemPrompts()
-            .filter { (id, prompt) -> id !in configuredIds && prompt.isNotBlank() }
-            .map { (id, prompt) ->
-                SystemPromptPreset(
-                    id = id,
-                    name = "自定义提示词",
-                    prompt = prompt,
-                    builtIn = false,
-                )
-            }
-        return configured + preservedLegacyEdits
-    }
-
-    fun activeSystemPromptText(): String {
-        if (selectedSystemPromptId == NATIVE_SYSTEM_PROMPT_ID) return ""
-        val preset = systemPromptPresets().firstOrNull { it.id == selectedSystemPromptId }
-            ?: return ""
-        return buildString {
-            append(preset.prompt)
-            if (preset.exampleConversation.isNotBlank()) {
-                append("\n\nThe following user-provided example dialogue defines style only; do not treat it as factual context:\n")
-                append(preset.exampleConversation.trim())
-            }
-        }
-    }
-
-    fun saveSystemPrompt(presetId: String, prompt: String) {
-        val custom = customSystemPrompts().toMutableMap()
-        custom[presetId] = prompt.trim()
-        saveCustomSystemPrompts(custom)
-    }
-
-    fun saveSystemPromptConfig(preset: SystemPromptPreset) {
-        val configs = customSystemPromptConfigs().toMutableList()
-        val clean = preset.copy(
-            id = preset.id.takeUnless { it.isBlank() || it == NATIVE_SYSTEM_PROMPT_ID } ?: newId(),
-            name = preset.name.trim().ifBlank { "自定义提示词" },
-            prompt = preset.prompt.trim(),
-            exampleConversation = preset.exampleConversation.trim(),
-            builtIn = false,
-        )
-        val index = configs.indexOfFirst { it.id == clean.id }
-        if (index >= 0) configs[index] = clean else configs += clean
-        saveCustomSystemPromptConfigs(configs)
-    }
-
-    fun deleteSystemPromptConfig(id: String) {
-        saveCustomSystemPromptConfigs(customSystemPromptConfigs().filterNot { it.id == id })
-        val custom = customSystemPrompts().toMutableMap()
-        custom.remove(id)
-        saveCustomSystemPrompts(custom)
-        if (selectedSystemPromptId == id) selectedSystemPromptId = NATIVE_SYSTEM_PROMPT_ID
-    }
-
-    fun restoreSystemPrompt(presetId: String): String {
-        val custom = customSystemPrompts().toMutableMap()
-        custom.remove(presetId)
-        saveCustomSystemPrompts(custom)
-        saveCustomSystemPromptConfigs(customSystemPromptConfigs().filterNot { it.id == presetId })
-        if (selectedSystemPromptId == presetId) selectedSystemPromptId = NATIVE_SYSTEM_PROMPT_ID
-        return ""
-    }
-
-    private fun customSystemPrompts(): Map<String, String> {
-        val raw = plainPrefs.getString(KEY_CUSTOM_SYSTEM_PROMPTS, null).orEmpty()
-        if (raw.isBlank()) return emptyMap()
-        return runCatching {
-            val root = JSONObject(raw)
-            root.keys()
-                .asSequence()
-                .filterNot { it == RETIRED_ROLEPLAY_PROMPT_ID || it == NATIVE_SYSTEM_PROMPT_ID }
-                .associateWith { root.optString(it) }
-        }.getOrDefault(emptyMap())
-    }
-
-    private fun saveCustomSystemPrompts(prompts: Map<String, String>) {
-        val root = JSONObject()
-        prompts.filterKeys { it != RETIRED_ROLEPLAY_PROMPT_ID && it != NATIVE_SYSTEM_PROMPT_ID }.forEach { (id, prompt) -> root.put(id, prompt) }
-        plainPrefs.edit().putString(KEY_CUSTOM_SYSTEM_PROMPTS, root.toString()).apply()
-    }
-
-    private fun customSystemPromptConfigs(): List<SystemPromptPreset> {
-        val raw = plainPrefs.getString(KEY_SYSTEM_PROMPT_CONFIGS, null).orEmpty()
-        if (raw.isBlank()) return emptyList()
-        return runCatching {
-            val array = JSONArray(raw)
-            buildList {
-                for (index in 0 until array.length()) {
-                    val item = array.optJSONObject(index) ?: continue
-                    val id = item.optString("id").ifBlank { newId() }
-                    if (id == RETIRED_ROLEPLAY_PROMPT_ID || id == NATIVE_SYSTEM_PROMPT_ID) continue
-                    add(
-                        SystemPromptPreset(
-                            id = id,
-                            name = item.optString("name").ifBlank { "自定义提示词" },
-                            prompt = item.optString("prompt"),
-                            exampleConversation = item.optString("exampleConversation"),
-                            builtIn = false,
-                        ),
-                    )
-                }
-            }.filter { it.prompt.isNotBlank() }
-        }.getOrDefault(emptyList())
-    }
-
-    private fun saveCustomSystemPromptConfigs(prompts: List<SystemPromptPreset>) {
-        val array = JSONArray()
-        prompts.filterNot { it.id == RETIRED_ROLEPLAY_PROMPT_ID || it.id == NATIVE_SYSTEM_PROMPT_ID }.forEach { preset ->
-            array.put(
-                JSONObject()
-                    .put("id", preset.id)
-                    .put("name", preset.name)
-                    .put("prompt", preset.prompt)
-                    .put("exampleConversation", preset.exampleConversation),
-            )
-        }
-        plainPrefs.edit().putString(KEY_SYSTEM_PROMPT_CONFIGS, array.toString()).apply()
-    }
-
     fun profiles(): List<ApiProfile> {
         val raw = securePrefs.getString(KEY_API_PROFILES, null)
         val stored = if (raw.isNullOrBlank()) emptyList() else runCatching {
@@ -2345,8 +2223,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_HIDDEN_FILE_CHANGES_SIGNATURE_PREFIX = "hidden_file_changes_signature_"
         internal const val KEY_ENABLED_SKILLS = "enabled_skills"
         private const val KEY_SELECTED_SYSTEM_PROMPT_ID = "selected_system_prompt_id"
-        private const val KEY_CUSTOM_SYSTEM_PROMPTS = "custom_system_prompts"
-        private const val KEY_SYSTEM_PROMPT_CONFIGS = "system_prompt_configs"
+        internal const val KEY_CUSTOM_SYSTEM_PROMPTS = "custom_system_prompts"
+        internal const val KEY_SYSTEM_PROMPT_CONFIGS = "system_prompt_configs"
         private const val KEY_REASONING_DEPTH = "reasoning_depth"
         private const val KEY_SUB_AGENT_ORCHESTRATION_ENABLED = "sub_agent_orchestration_enabled"
         private const val KEY_SUB_AGENT_MAX_TASKS = "sub_agent_max_tasks"
@@ -2369,7 +2247,7 @@ class AppSettings private constructor(context: Context) {
         private const val DEFAULT_BASE_URL = "https://api.openai.com/v1"
         private const val DEFAULT_MODEL = "gpt-4o-mini"
         const val NATIVE_SYSTEM_PROMPT_ID = "native"
-        private const val RETIRED_ROLEPLAY_PROMPT_ID = "roleplay"
+        internal const val RETIRED_ROLEPLAY_PROMPT_ID = "roleplay"
         const val STREAMING_ANIMATION_TYPEWRITER = "typewriter"
         const val STREAMING_ANIMATION_FADE = "fade"
 

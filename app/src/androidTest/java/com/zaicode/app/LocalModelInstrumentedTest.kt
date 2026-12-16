@@ -9,6 +9,8 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import com.zaicode.app.data.saveSystemPromptConfig
+import com.zaicode.app.data.deleteSystemPromptConfig
 
 class LocalModelInstrumentedTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext

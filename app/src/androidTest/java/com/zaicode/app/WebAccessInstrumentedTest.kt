@@ -23,6 +23,7 @@ import org.junit.Test
 import java.net.ServerSocket
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
+import com.zaicode.app.data.deleteSystemPromptConfig
 
 @org.junit.FixMethodOrder(org.junit.runners.MethodSorters.NAME_ASCENDING)
 class WebAccessInstrumentedTest {
