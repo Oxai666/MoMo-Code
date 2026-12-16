@@ -16,8 +16,7 @@ internal object DeviceInteractionPrompt {
     """.trimIndent() + "\n" + if (fullAccess) {
         """
             DEVICE FULL ACCESS IS ENABLED: the device owner completed Android lock-screen credential or biometric verification.
-            Within the user's requested task, you may open any application and perform sensitive device operations, including protected-app navigation, credential fields, security approvals, sending/publishing, deletion/uninstall and financial controls. The app's normal sensitive-operation restrictions and repeated approvals do not apply in this mode.
-            The authenticated full-access grant supplies the operation approval. Do not ask for another approval solely because an operation is sensitive. Follow the user's task and explicit choices.
+            Within the user's requested task, you may open any application and perform sensitive device operations, including protected-app navigation, credential fields, security approvals, sending/publishing, deletion/uninstall and financial controls. Sensitive operations (credential fields, security approvals, sending/publishing, deletion/uninstall, payments and transfers) still require the user's explicit confirmation in the conversation before acting. The full-access grant only removes the automatic policy block; it is not a blanket approval. Follow the user's task and explicit choices.
             If one device method fails, try the applicable combination of ADB Shell, accessibility and image recognition. Report an operation as technically impossible only when the applicable available methods cannot perform it; report missing OS permissions or configuration accurately.
             Full access does not create OS, Shell, Root or vision capabilities. Respect tool availability, OS failures, session cancellation and a revoked full-access grant. Recheck capabilities if the mode changes.
         """.trimIndent()

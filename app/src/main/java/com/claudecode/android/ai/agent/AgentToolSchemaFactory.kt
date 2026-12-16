@@ -238,7 +238,7 @@ internal class AgentToolSchemaFactory(
             ),
         )
         .put(function("delete_memory", "Delete a memory that no longer applies or that the user asked to forget. Call read_memories first to obtain its id.", "id" to "string"))
-        .put(function("search_files", "Search the workspace by file name, extension, or path fragment. Always use this before shell-based file discovery. query is a name or keyword; path is \".\" or a relative subdirectory.", "query" to "string", "path" to "string"))
+        .put(function("search_files", "Search the workspace by file name, extension, or path fragment. query is a name or keyword; path is \".\" or a relative subdirectory.", "query" to "string", "path" to "string"))
         .put(function("global_search_files", "Search /storage/emulated/0 by file name or path fragment. Use only after search_files returns SEARCH_EMPTY and the target may be outside the workspace. Returns absolute shared-storage paths that can be passed to global_* file tools.", "query" to "string"))
         .put(function("get_file_info", "Get metadata for a workspace file or directory.", "path" to "string"))
         .put(function("list_skill_files", "List files in an enabled Skill package. First determine relevance from CLAUDE_ACTIVE_SKILLS_V1, then inspect the package.", "skill_id" to "string"))
@@ -247,7 +247,7 @@ internal class AgentToolSchemaFactory(
             definitions.put(
                 functionWithOptional(
                     "run_command",
-                    "Run a shell command in Termux and return exit_code, stdout, and stderr. High-risk commands may be blocked. Prefer download_file over curl/wget. Do not start interactive processes. For a persistent service or watcher, set background=true: Claude closes inherited input/output, saves launcher output to the returned output_file, and returns without waiting for the process. A standalone shell & is auto-detected for compatibility. A successful launch does not prove the service is healthy, so inspect its process or log with a separate call. For multiline or indentation-sensitive commands, use command_lines; Claude Code joins its string elements with newlines. Foreground timeout defaults to 60 seconds and has a maximum of 600; a background launch waits at most 15 seconds for acknowledgement.",
+                    "Run a shell command in Termux and return exit_code, stdout, and stderr. High-risk commands may be blocked. Do not start interactive processes. For a persistent service or watcher, set background=true: Claude closes inherited input/output, saves launcher output to the returned output_file, and returns without waiting for the process. A standalone shell & is auto-detected for compatibility. A successful launch does not prove the service is healthy, so inspect its process or log with a separate call. For multiline or indentation-sensitive commands, use command_lines; Claude Code joins its string elements with newlines. Foreground timeout defaults to 60 seconds and has a maximum of 600; a background launch waits at most 15 seconds for acknowledgement.",
                     required = emptyList(),
                     optional = listOf("command" to "string", "command_lines" to "array:string", "workDir" to "string", "timeout_seconds" to "integer", "background" to "boolean"),
                 ),
