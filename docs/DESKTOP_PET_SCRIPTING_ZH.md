@@ -1,6 +1,6 @@
-# Lyra 桌宠包开发指南（API 2）
+# Claude 桌宠包开发指南（API 2）
 
-桌宠使用 ZIP 分发，包内包含清单、JavaScript 模块、配置和媒体文件。默认「Lyra 星猫」也使用相同协议。Android 宿主控制悬浮窗口、任务和确认，脚本负责外观、动画与交互反馈。
+桌宠使用 ZIP 分发，包内包含清单、JavaScript 模块、配置和媒体文件。默认「Claude 星猫」也使用相同协议。Android 宿主控制悬浮窗口、任务和确认，脚本负责外观、动画与交互反馈。
 
 ## 导入与自定义
 
@@ -10,8 +10,8 @@
 
 可直接导入的示例：
 
-- [Minty · 薄荷 ZIP](desktop-pet-examples/minty-lyra-v2.zip)：将社区 Codex 图集按公开 API 适配到 Lyra，包含原作者 MIT 许可，支持九组动作和十六个视线方向。
-- [默认星猫 ZIP](desktop-pet-examples/lyra-starcat-v2.zip)：SVG/CSS 动作与模块生命周期。
+- [Minty · 薄荷 ZIP](desktop-pet-examples/minty-claude-v2.zip)：将社区 Codex 图集按公开 API 适配到 Claude，包含原作者 MIT 许可，支持九组动作和十六个视线方向。
+- [默认星猫 ZIP](desktop-pet-examples/claude-starcat-v2.zip)：SVG/CSS 动作与模块生命周期。
 - [动画入门 ZIP](desktop-pet-examples/animation-starter-v2.zip)：同一角色的 GIF、APNG、PNG 帧序列，设置页可切换来源和 PNG 帧率。
 - [动画入门源码](desktop-pet-examples/animation-starter/manifest.json)：可直接修改图片、JSON 和脚本。
 
@@ -192,12 +192,12 @@ api.emit('requestUninstall', {packageName: 'example.app'});
 可复用的适配步骤：
 
 1. 将原始图集复制到 `assets/spritesheet.webp`，保留许可及来源。
-2. 新建 API 2 manifest、config、入口脚本。上游 `pet.json` 不是 Lyra manifest，不可直接当作 Lyra 包导入。
+2. 新建 API 2 manifest、config、入口脚本。上游 `pet.json` 不是 Claude manifest，不可直接当作 Claude 包导入。
 3. 用 `api.asset()` 加载图集、`api.json()` 加载行号和帧数；在 `mount` 创建 Canvas，在 `unmount` 取消 RAF 和计时器。
 4. 用 Canvas 的 `drawImage()` 从原图取一个 192×208 图格，绘制到透明画布。CSS 使用 `object-fit: contain` 保持人物比例。
-5. 将 Lyra 事件映射到动作，打包 ZIP 后从设置页导入。无需增加宿主私有接口或更改 JavaScript 桥接。
+5. 将 Claude 事件映射到动作，打包 ZIP 后从设置页导入。无需增加宿主私有接口或更改 JavaScript 桥接。
 
-| 原图行 | 动作 | 有效帧数 | Lyra 映射 |
+| 原图行 | 动作 | 有效帧数 | Claude 映射 |
 | --- | --- | --- | --- |
 | 0 | idle | 6 | 空闲 |
 | 1 / 2 | running-right / running-left | 各 8 | 拖动方向 |
@@ -209,9 +209,9 @@ api.emit('requestUninstall', {packageName: 'example.app'});
 | 8 | review | 6 | 动作预览 |
 | 9 / 10 | look | 共 16 | 吸边视线与预览 |
 
-Minty 图集为 8 列 × 11 行，空白图格不参与播放。个性化设置中的 `auto` 跟随事件；其他值可预览对应动画，`look` 循环展示十六方向。动画速度及随机移动也由 controls 声明。适配源码见 [Minty 入口](desktop-pet-examples/minty-lyra/scripts/main.js)。
+Minty 图集为 8 列 × 11 行，空白图格不参与播放。个性化设置中的 `auto` 跟随事件；其他值可预览对应动画，`look` 循环展示十六方向。动画速度及随机移动也由 controls 声明。适配源码见 [Minty 入口](desktop-pet-examples/minty-claude/scripts/main.js)。
 
 
 ### 2026-09-10 状态与静止待机
 
-收起悬浮对话后仍持续发送状态。建议默认使用静止待机图，状态改变时才更新，避免永久低帧率循环抖动。无配套行走动画时不启用随机移动。参考 `desktop-pet-examples/deepseek-maid-lyra/` 的事件驱动单图过渡（避免不同姿勢叠放产生多余肢体）。`paused` 表示任务暂停或中断，旧包可回退 idle。
+收起悬浮对话后仍持续发送状态。建议默认使用静止待机图，状态改变时才更新，避免永久低帧率循环抖动。无配套行走动画时不启用随机移动。参考 `desktop-pet-examples/deepseek-maid-claude/` 的事件驱动单图过渡（避免不同姿勢叠放产生多余肢体）。`paused` 表示任务暂停或中断，旧包可回退 idle。

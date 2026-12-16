@@ -213,7 +213,7 @@ for MODE in seccomp no-seccomp; do
     # Failed startup must leave the contents of a bound directory intact.
     mkdir -p "$CASE/startup-bound/sub" "$CASE/startup-tmp/guest"
     echo keep > "$CASE/startup-bound/sub/file"
-    printf '#!/nonexistent-lyra-interpreter\n' > "$CASE/bad-script"
+    printf '#!/nonexistent-claude-interpreter\n' > "$CASE/bad-script"
     chmod 755 "$CASE/bad-script"
     for POLLUTE in glue placeholders; do
         if [ "$POLLUTE" = glue ]; then export PROOT_DONT_POLLUTE_ROOTFS=1; else unset PROOT_DONT_POLLUTE_ROOTFS; fi
@@ -231,8 +231,8 @@ for MODE in seccomp no-seccomp; do
     chmod 755 "$CASE/lookup/lib/program"
     ln -s ../lib/program "$CASE/lookup/bin/program"
     test "$("$P" -b "$CASE/lookup/bin:$CASE/lookup/alias/bin" "$CASE/lookup/bin/program")" = "$CASE/lookup/bin/program"
-    echo "$MODE: LYRA6_UPSTREAM_REGRESSIONS_OK"
+    echo "$MODE: CLAUDE6_UPSTREAM_REGRESSIONS_OK"
 done
-# Exercise Lyra's sibling-loader discovery without PROOT_LOADER.
+# Exercise Claude's sibling-loader discovery without PROOT_LOADER.
 unset PROOT_LOADER PROOT_NO_SECCOMP
 "$P" -l /system/bin/sh -c 'echo SIBLING_LOADER_OK'

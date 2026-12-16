@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        感谢你为 Lyra Code 提出建议。提交前请先搜索现有 Issue，看看是否已有相同讨论。
+        感谢你为 Claude Code 提出建议。提交前请先搜索现有 Issue，看看是否已有相同讨论。
 
   - type: textarea
     id: problem
@@ -23,7 +23,7 @@ body:
     attributes:
       label: 建议的解决方案
       description: 请描述期望的交互、行为或结果。
-      placeholder: 我希望 Lyra Code 能够……
+      placeholder: 我希望 Claude Code 能够……
     validations:
       required: true
 

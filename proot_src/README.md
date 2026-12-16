@@ -1,21 +1,21 @@
-# PRoot (Lyra Code fork)
+# PRoot (Claude Code fork)
 
 [![Travis build status](https://travis-ci.org/termux/proot.svg?branch=master)](https://travis-ci.org/termux/proot)
 
-This repository is a fork of [termux/proot](https://github.com/termux/proot) adapted for Lyra Code. See [README-zh-cn.md](README-zh-cn.md) for the Chinese version.
+This repository is a fork of [termux/proot](https://github.com/termux/proot) adapted for Claude Code. See [README-zh-cn.md](README-zh-cn.md) for the Chinese version.
 
 ## Branches
 
 - `master` — kept fully in sync with upstream `termux/proot` master, with no local modifications.
-- `main` — holds the adaptations made for Lyra Code.
+- `main` — holds the adaptations made for Claude Code.
 
-## Adaptations for Lyra Code
+## Adaptations for Claude Code
 
-Lyra Code first integrated PRoot functionality in version 3.7.0 using the
+Claude Code first integrated PRoot functionality in version 3.7.0 using the
 prebuilt binaries published by [RikkaHub](https://github.com/rikkahub). To
 eliminate the uncertainty of depending on a third-party build, starting with
-version 3.7.1 Lyra Code switched to a self-built PRoot library. The RikkaHub
-prebuilt binaries are retained as a backup in the Lyra Code source repository
+version 3.7.1 Claude Code switched to a self-built PRoot library. The RikkaHub
+prebuilt binaries are retained as a backup in the Claude Code source repository
 so that a rollback remains possible, but they are no longer packaged into the
 APK.
 
@@ -39,7 +39,7 @@ cmake --build build/android-arm64
 ```
 
 The build produces the executable PRoot ELF and its freestanding loader with
-the `.so` names expected by Lyra's packaging:
+the `.so` names expected by Claude's packaging:
 
 - `dist/libproot_exec.so`
 - `dist/libproot_loader.so`
@@ -55,4 +55,4 @@ and the comparison against the RikkaHub binaries.
 - Modifications in this fork: distributed under the GPLv3 license (see `LICENSE`).
 - Bundled `talloc-2.5.0`: LGPLv3 (see `talloc-2.5.0/LICENSE`).
 
-See [android/README.md](android/README.md) for the Lyra .5 dual-ABI build, the 21 upstream fixes through e2d843e, and Android runtime regression checks.
+See [android/README.md](android/README.md) for the Claude .5 dual-ABI build, the 21 upstream fixes through e2d843e, and Android runtime regression checks.

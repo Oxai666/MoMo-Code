@@ -1,9 +1,9 @@
 {
   "apiVersion": 2,
-  "id": "lyra.animation.starter",
+  "id": "claude.animation.starter",
   "name": "动画入门示例",
   "version": "1.0.0",
-  "author": "Lyra Code",
+  "author": "Claude Code",
   "entry": "scripts/main.js",
   "config": "config.toml",
   "controls": [

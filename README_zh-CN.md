@@ -1,7 +1,7 @@
-<h1 align="center">Lyra Code</h1>
+<h1 align="center">Claude Code</h1>
 
 <p align="center">
-  <img src="logo.png" alt="Lyra Code Logo" width="140" />
+  <img src="logo.png" alt="Claude Code Logo" width="140" />
 </p>
 
 <p align="center">
@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/lyracode-app/Lyra-Code">GitHub</a> ·
-  <a href="https://gitee.com/yukisoffd/lyra-code">Gitee</a>
+  <a href="https://github.com/Oxai666/MoMo-Code">GitHub</a> ·
+  <a href="https://gitee.com/claudecode-code">Gitee</a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   <img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-orange" />
 </p>
 
-Lyra Code 将 Android 设备变成 AI 辅助的全栈开发环境。它的核心不只是对话、文件管理或代码编辑：Agent 可以进入应用内管理的 **PRoot Linux 环境**，也能接入已有的 **Termux 环境**，直接在 Android 上编辑项目、安装工具链、执行命令、构建测试、启动服务和调试应用。
+Claude Code 将 Android 设备变成 AI 辅助的全栈开发环境。它的核心不只是对话、文件管理或代码编辑：Agent 可以进入应用内管理的 **PRoot Linux 环境**，也能接入已有的 **Termux 环境**，直接在 Android 上编辑项目、安装工具链、执行命令、构建测试、启动服务和调试应用。
 
 ## 界面预览
 
@@ -41,7 +41,7 @@ Lyra Code 将 Android 设备变成 AI 辅助的全栈开发环境。它的核心
 
 | | 应用内 PRoot Linux | 外部 Termux |
 | --- | --- | --- |
-| 环境 | 由 Lyra Code 管理的完整 Linux 用户空间 | 用户已有的 Termux 安装及软件包 |
+| 环境 | 由 Claude Code 管理的完整 Linux 用户空间 | 用户已有的 Termux 安装及软件包 |
 | Agent 工具 | `proot_command(linux_id, ...)` | `run_command(...)` |
 | 终端 | 应用内置；每个 Linux 环境拥有独立持久会话 | 继续使用 Termux 自身终端 |
 | 适合场景 | Debian/Ubuntu/Alpine 工具链与相互独立的发行版环境 | Android 原生 Termux 工作流与已有配置 |
@@ -65,7 +65,7 @@ Lyra Code 将 Android 设备变成 AI 辅助的全栈开发环境。它的核心
 
 在“设置 > 设备交互”中启用设备交互和无障碍服务，通过悬浮对话发起设备任务。AI 会先调用 `device_get_capabilities` 检查实际 ADB Shell 权限和连接状态；Shell 可用时，联合 Shizuku Shell、无障碍控件与图片识别完成操作，并检查操作结果。图片识别需要配置可用的视觉模型。
 
-“设备交互完全权限”默认关闭。开启时必须通过 Android 系统的锁屏凭据或生物验证；未设置安全锁屏凭据的设备无法开启。验证成功后，可操作任意应用并执行敏感操作，无需普通模式下的重复确认；关闭后恢复普通模式的限制。验证信息不会由 Lyra Code 读取或保存，授权不会随备份或设备迁移恢复。完全权限不会自动授予 Shell、Root 等系统权限，系统拒绝的操作仍需按实际能力处理。
+“设备交互完全权限”默认关闭。开启时必须通过 Android 系统的锁屏凭据或生物验证；未设置安全锁屏凭据的设备无法开启。验证成功后，可操作任意应用并执行敏感操作，无需普通模式下的重复确认；关闭后恢复普通模式的限制。验证信息不会由 Claude Code 读取或保存，授权不会随备份或设备迁移恢复。完全权限不会自动授予 Shell、Root 等系统权限，系统拒绝的操作仍需按实际能力处理。
 
 ## 快速开始
 
@@ -80,14 +80,14 @@ Lyra Code 将 Android 设备变成 AI 辅助的全栈开发环境。它的核心
 mkdir -p ~/.termux && (grep -qxF 'allow-external-apps=true' ~/.termux/termux.properties || echo 'allow-external-apps=true' >> ~/.termux/termux.properties) && termux-reload-settings
 ```
 
-然后在 Lyra Code 设置中授予 Termux `RUN_COMMAND` 权限。未授权时只会禁用 `run_command`，应用内 PRoot Linux 仍可正常使用。
+然后在 Claude Code 设置中授予 Termux `RUN_COMMAND` 权限。未授权时只会禁用 `run_command`，应用内 PRoot Linux 仍可正常使用。
 
 ### PRoot Linux 说明
 
 - 每个 APK 都包含小型 PRoot 引擎，但不打包 rootfs。运行时与设备本身的架构匹配，不提供其他架构模拟。
 - 授予 Android“所有文件访问”权限后，共享存储挂载到 `/storage`，主存储也可通过 `/sdcard` 访问；可直接访问的工作区挂载到 `/workspace`。访问仍受应用 UID 和 SELinux 限制。
 - 选择工作区时，可先选择“共享存储”或“proot”。共享存储沿用系统目录授权；proot 则先选择 Linux ID，再浏览并选择实例内部目录。proot 工作区直接使用应用私有文件系统，无需共享存储授权，适合需要 Unix 权限、符号链接和二进制文件的开发工作。
-- Linux rootfs 是可变的应用数据。清除应用数据或卸载 Lyra Code 会将其删除，Android 云备份和设备迁移也不会包含这些环境。
+- Linux rootfs 是可变的应用数据。清除应用数据或卸载 Claude Code 会将其删除，Android 云备份和设备迁移也不会包含这些环境。
 - 支持的归档格式、生命周期、存储、限制和源码信息详见[应用内 PRoot Linux 环境](docs/DEBIAN_RUNTIME.md)。
 
 ## 构建
@@ -100,11 +100,11 @@ mkdir -p ~/.termux && (grep -qxF 'allow-external-apps=true' ~/.termux/termux.pro
 
 APK 会生成到 `app/build/outputs/apk/debug/`。Release 签名应仅在本地配置，请勿提交签名密钥、keystore、API Key、`.env`、`local.properties` 或其他隐私文件。
 
-默认仅生成通用 APK；release 开启 R8 和资源裁剪。后续可通过 `-Plyra.abiSplits=true` 重新启用按架构分包。构建参数、体积分析和发布兼容说明见[安装包体积优化](docs/APK_SIZE.md)。
+默认仅生成通用 APK；release 开启 R8 和资源裁剪。后续可通过 `-Pclaude.abiSplits=true` 重新启用按架构分包。构建参数、体积分析和发布兼容说明见[安装包体积优化](docs/APK_SIZE.md)。
 
 ## 安全说明
 
-Lyra Code 可以执行命令、修改文件、启动服务器并连接第三方服务。请审查 Agent 工具调用，为远程端点使用 HTTPS/TLS 或可信网络，妥善保管含密钥的备份，并且只安装可信的 rootfs、Skills、脚本和 MCP Server。PRoot 进程拥有 Lyra Code 的 Android 权限，不能视为与应用隔离。
+Claude Code 可以执行命令、修改文件、启动服务器并连接第三方服务。请审查 Agent 工具调用，为远程端点使用 HTTPS/TLS 或可信网络，妥善保管含密钥的备份，并且只安装可信的 rootfs、Skills、脚本和 MCP Server。PRoot 进程拥有 Claude Code 的 Android 权限，不能视为与应用隔离。
 
 ## 参与贡献
 
@@ -112,4 +112,4 @@ Lyra Code 可以执行命令、修改文件、启动服务器并连接第三方�
 
 ## 许可证
 
-Lyra Code 原创源代码仅依据 GNU AGPL v3 开源。第三方组件保留各自许可证，详见 [LICENSE](LICENSE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Claude Code 原创源代码仅依据 GNU AGPL v3 开源。第三方组件保留各自许可证，详见 [LICENSE](LICENSE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

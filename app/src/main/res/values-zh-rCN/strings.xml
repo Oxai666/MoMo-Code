@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Lyra Code</string>
+    <string name="app_name">Claude Code</string>
 
     <!-- ==================== AppShell.kt ==================== -->
     <string name="nav_tab_ai_chat">AI 对话</string>
@@ -97,7 +97,7 @@
     <string name="action_manual_add">手动添加</string>
     <string name="label_manual_add_hint">直接编辑 SKILL.md</string>
     <string name="title_import_from_repo">从仓库导入</string>
-    <string name="repo_import_description">输入 GitHub、Gitee 或 GitLab 仓库链接，Lyra Code 会自动下载仓库文件并识别 SKILL.md。</string>
+    <string name="repo_import_description">输入 GitHub、Gitee 或 GitLab 仓库链接，Claude Code 会自动下载仓库文件并识别 SKILL.md。</string>
     <string name="label_repo_link">GitHub / Gitee / GitLab 链接</string>
     <string name="action_import">导入</string>
     <string name="title_manual_add">手动添加</string>
@@ -221,7 +221,7 @@
     <string name="approval_global_delete_risk">会删除工作区外的 Android 共享存储内容，可能无法恢复。</string>
     <string name="approval_global_move_risk">会改变工作区外的 Android 共享存储文件路径。</string>
     <string name="approval_download_target_global">Android 共享存储</string>
-    <string name="approval_download_target_no_workspace">Android 共享存储 Download/LyraCode（未选择工作区）</string>
+    <string name="approval_download_target_no_workspace">Android 共享存储 Download/ClaudeCode（未选择工作区）</string>
     <string name="approval_download_target_workspace">当前工作区</string>
     <string name="approval_download_file">下载文件到%1$s: %2$s</string>
     <string name="approval_download_file_risk">将从 %1$s 联网下载并写入文件，可能覆盖同名内容。</string>
@@ -296,7 +296,7 @@
     <string name="status_sub_agent_resuming">子代理任务：复用 %1$d/%2$d 个已保存结果</string>
     <string name="status_interrupted_writes_closed">已关闭上一批次的 %1$d 个中断写入任务；这些路径可能只写入一半：%2$s</string>
     <string name="agent_run_channel">代理运行</string>
-    <string name="agent_run_title">Lyra Code 正在运行</string>
+    <string name="agent_run_title">Claude Code 正在运行</string>
     <string name="agent_run_notification">代理任务正在后台继续运行</string>
     <string name="agent_run_stop">停止</string>
     <string name="status_interrupted">已中断</string>
@@ -434,7 +434,7 @@
     <string name="notice_decoded_bytes">已解码 %1$d bytes。音频、视频或其他文件可保存后用外部应用打开。</string>
     <string name="action_copy_raw">复制原始值</string>
     <string name="action_save_to_download">保存到下载</string>
-    <string name="notice_saved_to_download">已保存到 Download/LyraCode/%1$s</string>
+    <string name="notice_saved_to_download">已保存到 Download/ClaudeCode/%1$s</string>
     <string name="notice_saved_to_path">已保存到 %1$s</string>
     <string name="error_cannot_create_download">无法创建下载文件</string>
     <string name="error_cannot_write_download">无法写入下载文件</string>
@@ -462,7 +462,7 @@
     <string name="import_result_skipped">，跳过重复对话 %1$d 个</string>
 
     <!-- ==================== UpdateManager.kt ==================== -->
-    <string name="error_no_manifest_url">未配置更新清单地址，请在 gradle.properties 设置 lyra.updateManifestUrl</string>
+    <string name="error_no_manifest_url">未配置更新清单地址，请在 gradle.properties 设置 claude.updateManifestUrl</string>
     <string name="error_update_check_failed">版本检测失败：HTTP %1$d</string>
     <string name="error_invalid_apk_url">安装包下载地址无效</string>
     <string name="error_download_failed">下载安装包失败：HTTP %1$d</string>
@@ -543,7 +543,7 @@
     <string name="error_ssh_key_empty">SSH 私钥为空</string>
 
     <!-- ==================== BackupManager.kt ==================== -->
-    <string name="backup_exported_to">已导出到 Download/LyraCode/%1$s</string>
+    <string name="backup_exported_to">已导出到 Download/ClaudeCode/%1$s</string>
     <string name="error_cannot_read_backup">无法读取备份文件</string>
     <string name="backup_import_skills">Skills 文件 %1$d 个</string>
     <string name="backup_no_compatible_data">没有导入兼容数据</string>
@@ -558,7 +558,7 @@
     <string name="error_only_http_url">只支持 http/https 网页 URL</string>
     <string name="search_engine_bing">必应</string>
     <string name="search_engine_baidu">百度</string>
-    <string name="web_page_blocked">WEB_PAGE_READ_RESULT schema=lyra_web_page_v2\nstatus: blocked_by_user\ntitle: \nurl: %1$s\nnote: 该网站已在联网搜索黑名单中，禁止读取: %2$s\n\n页面未读取。</string>
+    <string name="web_page_blocked">WEB_PAGE_READ_RESULT schema=claude_web_page_v2\nstatus: blocked_by_user\ntitle: \nurl: %1$s\nnote: 该网站已在联网搜索黑名单中，禁止读取: %2$s\n\n页面未读取。</string>
     <string name="web_page_timeout">网页读取超时。</string>
     <string name="web_page_blocked_dynamic">note: 页面疑似有人机验证、访问防护、登录墙、403/Cloudflare 或正文与真人浏览不一致；不要把该页面作为唯一事实来源。</string>
     <string name="web_page_limited">note: 页面可读文本较少，可能是动态渲染、摘要页或正文抽取不完整；建议读取其他来源交叉核对。</string>
@@ -751,7 +751,7 @@
 
     <!-- Profile -->
     <string name="profile_hint">头像和昵称可在侧边栏顶部点击编辑。</string>
-    <string name="default_user_name">Lyra 用户</string>
+    <string name="default_user_name">Claude 用户</string>
 
 
     <!-- Model Service -->
@@ -901,7 +901,7 @@
     <string name="permission_location">位置信息</string>
     <string name="permission_local_network">本地网络</string>
     <string name="local_network_permission_title">允许访问本地网络？</string>
-    <string name="local_network_permission_rationale">Android 17 要求先授权，Lyra Code 才能连接局域网内的 SSH、MCP、WebDAV 和文件传输服务器，或对外提供本地预览服务。选择“稍后”不会影响公网访问和离线功能。</string>
+    <string name="local_network_permission_rationale">Android 17 要求先授权，Claude Code 才能连接局域网内的 SSH、MCP、WebDAV 和文件传输服务器，或对外提供本地预览服务。选择“稍后”不会影响公网访问和离线功能。</string>
     <string name="permission_camera">摄像头</string>
     <string name="permission_notification">通知</string>
     <string name="permission_app_list">读取应用列表</string>
@@ -1023,7 +1023,7 @@
     <string name="tool_file_transfer_upload">文件传输上传</string>
     <string name="tool_file_transfer_upload_desc">把工作区文件上传到 FTP/FTPS/SFTP，执行前需要用户确认。</string>
     <string name="tool_export_backup">导出备份</string>
-    <string name="tool_export_backup_desc">导出 Lyra Code 数据到本地或 WebDAV，执行前需要用户确认。</string>
+    <string name="tool_export_backup_desc">导出 Claude Code 数据到本地或 WebDAV，执行前需要用户确认。</string>
     <string name="tool_import_backup">导入备份</string>
     <string name="tool_import_backup_desc">从本地或 WebDAV 用补充模式导入备份，执行前需要用户确认。</string>
     <string name="tool_set_todo">设置 TODO</string>
@@ -1038,11 +1038,11 @@
     <string name="label_granted">已授予</string>
     <string name="label_click_to_grant">点击授予</string>
     <string name="title_termux_config">Termux 配置教程</string>
-    <string name="termux_config_desc">首次使用前，请在 Termux 中开启外部应用调用权限。Termux:API 可选；未安装 Termux:API 时，Lyra Code 会使用 RunCommandService 后台静默执行命令。</string>
+    <string name="termux_config_desc">首次使用前，请在 Termux 中开启外部应用调用权限。Termux:API 可选；未安装 Termux:API 时，Claude Code 会使用 RunCommandService 后台静默执行命令。</string>
     <string name="termux_step1">安装并打开 Termux，建议使用 F-Droid 或 GitHub 版本。</string>
     <string name="termux_step2">复制下面的配置命令到 Termux 执行，开启外部应用调用权限。</string>
     <string name="action_copy_config_command">复制配置命令</string>
-    <string name="termux_step3">重新打开 Lyra Code，在设置的应用权限页面授予 RUN_COMMAND 权限。</string>
+    <string name="termux_step3">重新打开 Claude Code，在设置的应用权限页面授予 RUN_COMMAND 权限。</string>
     <string name="termux_step4">选择内部存储下可读写的工作目录，例如 /storage/emulated/0/Fonts。</string>
     <string name="termux_step5">run_command 会直接回传 exit_code、stdout、stderr；只有输出过大或超时时，再重定向到工作目录文件。</string>
     <string name="action_copy_test_command">复制测试命令</string>
@@ -1195,7 +1195,7 @@
     <string name="title_include_secrets">包含 API Key / 密码 / 私钥</string>
     <string name="backup_secrets_warning">包含密钥的备份可直接导入使用，但必须妥善保管，不要分享给他人。</string>
     <string name="action_export_local">导出到本地</string>
-    <string name="status_exporting_to_download">正在导出到 Download/LyraCode…</string>
+    <string name="status_exporting_to_download">正在导出到 Download/ClaudeCode…</string>
     <string name="error_export_failed">导出失败：%1$s</string>
     <string name="title_import_backup">导入备份</string>
     <string name="import_desc">补充模式会在现有数据上新增并去重，推荐使用。覆盖模式会替换已有兼容配置，存在数据丢失风险。</string>
@@ -1261,16 +1261,16 @@
     <!-- Local MCP Server -->
     <string name="notice_local_mcp_saved">本机 MCP 服务端配置已保存</string>
     <string name="title_local_mcp_as_server">本机作为 MCP 服务端</string>
-    <string name="local_mcp_desc">将 Lyra Code 已启用的 Agent 工具和已启用 MCP 工具暴露给其他 MCP Client。</string>
+    <string name="local_mcp_desc">将 Claude Code 已启用的 Agent 工具和已启用 MCP 工具暴露给其他 MCP Client。</string>
     <string name="label_server_status">状态：%1$s · %2$s</string>
     <string name="label_local_address_info">本地地址：%1$s</string>
     <string name="label_lan_address_info">局域网地址：%1$s</string>
     <string name="local_mcp_auth_not_set">认证：未设置 key，局域网或公网暴露时不安全。</string>
-    <string name="local_mcp_auth_enabled">认证：已启用 Authorization Bearer / X-Lyra-MCP-Key</string>
+    <string name="local_mcp_auth_enabled">认证：已启用 Authorization Bearer / X-Claude-MCP-Key</string>
     <string name="action_configure">配置</string>
     <string name="notice_local_mcp_restarted">本机 MCP 服务端已重启</string>
     <string name="title_external_usage">外部调用说明</string>
-    <string name="external_usage_desc">外部 MCP Client 调用工具时，Lyra Code 默认不再弹出二次确认。请在外部 MCP Client 中配置是否需要用户确认，并避免把未设置认证 Key 的服务暴露到不可信网络。</string>
+    <string name="external_usage_desc">外部 MCP Client 调用工具时，Claude Code 默认不再弹出二次确认。请在外部 MCP Client 中配置是否需要用户确认，并避免把未设置认证 Key 的服务暴露到不可信网络。</string>
     <string name="local_mcp_dialog_hint">其他 MCP Client 可通过 http://主机:端口/mcp 连接。若监听局域网或公网，建议设置认证 Key。</string>
     <string name="label_auth_key_optional">认证 Key，可空</string>
     <string name="notice_auth_key_risk">未设置认证 Key 时，同网络内能访问该端口的客户端都可请求工具调用。</string>
@@ -1329,9 +1329,9 @@
 
     <!-- Open Source Licenses -->
     <string name="title_licenses">开源许可证</string>
-    <string name="licenses_desc">Lyra Code 使用以下开源组件。点击条目可查看内置的原始许可证文本。</string>
+    <string name="licenses_desc">Claude Code 使用以下开源组件。点击条目可查看内置的原始许可证文本。</string>
     <string name="license_sora_editor_note">文件编辑器、行号、搜索、自动换行以及 TextMate 语法高亮运行库。</string>
-    <string name="license_proot_note">应用内 Linux 进程虚拟化。源码链：Soffd/proot → termux/proot → proot-me/proot。上游采用 GPL-2.0-or-later；Lyra Code 与 AGPL-v3 应用一同分发时选择 GPLv3。点击查看二进制校验值、源码链接和完整条款。</string>
+    <string name="license_proot_note">应用内 Linux 进程虚拟化。源码链：Soffd/proot → termux/proot → proot-me/proot。上游采用 GPL-2.0-or-later；Claude Code 与 AGPL-v3 应用一同分发时选择 GPLv3。点击查看二进制校验值、源码链接和完整条款。</string>
     <string name="license_textmate_assets_note">代码编辑器使用的语言语法、语言配置和配色主题资源；各资源保留其上游许可证。</string>
 
     <!-- About Software -->
@@ -1663,7 +1663,7 @@
     <string name="file_privileged_disabled">受限目录访问已停用</string>
     <string name="responses_api_enabled">使用 Responses API</string>
     <string name="gzip_request_bodies_enabled">压缩大型请求（gzip）</string>
-    <string name="gzip_request_bodies_hint">压缩大型请求以减少上传流量。仅 Anthropic Messages 格式默认开启，其他格式默认关闭。如果服务器拒绝压缩请求，Lyra 会改为发送未压缩的请求。</string>
+    <string name="gzip_request_bodies_hint">压缩大型请求以减少上传流量。仅 Anthropic Messages 格式默认开启，其他格式默认关闭。如果服务器拒绝压缩请求，Claude 会改为发送未压缩的请求。</string>
     <string name="gzip_request_failed_hint">此错误可能与启用了 gzip 请求压缩有关，服务可能不支持该功能。已尝试以未压缩正文重发，但请求仍失败。请在服务配置中关闭 gzip 后重试。</string>
     <string name="conversation_details">对话信息</string>
     <string name="conversation_title_label">对话标题</string>
@@ -1784,7 +1784,7 @@
     <string name="ui_ai_request_failed">AI 请求失败 </string>
     <string name="ui_conversation_history_compression_failed">会话历史压缩失败</string>
     <string name="ui_app_native_prompt">应用原生提示词</string>
-    <string name="ui_adapted_to_lyra_code_s_current_tools_and_android">适配 Lyra Code 当前工具和 Android 运行环境</string>
+    <string name="ui_adapted_to_claude_code_s_current_tools_and_android">适配 Claude Code 当前工具和 Android 运行环境</string>
     <string name="ui_no_line_level_diff">(无行级差异)</string>
     <string name="ui_empty">(空)</string>
     <string name="ui_process_log_collapsed_thinking_1_s_tools_2_s">过程记录已收起 · thinking %1$s / 工具 %2$s</string>
@@ -1809,7 +1809,7 @@
     <string name="ui_file"> 文件</string>
     <string name="ui_the_app_native_prompt_is_used_when_no_custom">未选择自定义提示词时使用应用原生提示词；你仍可新增并切换自己的提示词。</string>
     <string name="ui_switched_to_the_app_native_prompt">已切换到应用原生提示词</string>
-    <string name="ui_maintained_by_lyra_code_and_adapted_to_the_current">由 Lyra Code 内置维护，适配当前工具和 Android 运行环境</string>
+    <string name="ui_maintained_by_claude_code_and_adapted_to_the_current">由 Claude Code 内置维护，适配当前工具和 Android 运行环境</string>
     <string name="prompt_description_with_example">%1$s · 含示例对话</string>
     <string name="custom_theme_color_value">自定义 %1$s</string>
     <string name="ui_topic_summary_model">话题总结模型</string>
@@ -1966,15 +1966,15 @@
     <string name="ui_lan_address">局域网地址：</string>
     <string name="ui_external_connection_raw_json">外部连接原始 JSON</string>
     <string name="ui_copy_external_connection_json">复制外部连接 JSON</string>
-    <string name="ui_the_copied_config_only_includes_mcp_protocol_version_and">复制配置默认只包含 Mcp-Protocol-Version 和 Authorization。X-Lyra-MCP-Key、X-API-Key、Api-Key 是兼容替代写法，不需要同时填写。请求地址必须是 /mcp。</string>
+    <string name="ui_the_copied_config_only_includes_mcp_protocol_version_and">复制配置默认只包含 Mcp-Protocol-Version 和 Authorization。X-Claude-MCP-Key、X-API-Key、Api-Key 是兼容替代写法，不需要同时填写。请求地址必须是 /mcp。</string>
     <string name="ui_local_mcp_server">本机 MCP 服务端</string>
     <string name="ui_bound_domains">绑定域名：</string>
     <string name="ui_starting">正在启动...</string>
-    <string name="mini_server_empty_log_placeholder">$ lyra mini-server logs --follow\n# 暂无日志。启动微型服务器并访问站点后，这里会自动显示请求记录和客户端错误。</string>
+    <string name="mini_server_empty_log_placeholder">$ claude mini-server logs --follow\n# 暂无日志。启动微型服务器并访问站点后，这里会自动显示请求记录和客户端错误。</string>
     <string name="webdav_test_success_count">WebDAV 测试成功，当前目录 %1$s 项</string>
     <string name="file_transfer_test_success_count">%1$s 测试成功，当前目录 %2$s 项</string>
     <string name="ui_email_server_configuration">邮件服务器配置</string>
-    <string name="ui_exporting_to_download_lyracode">正在导出到 Download/LyraCode...</string>
+    <string name="ui_exporting_to_download_claudecode">正在导出到 Download/ClaudeCode...</string>
     <string name="ui_exporting_and_uploading_to_webdav">正在导出并上传 WebDAV...</string>
     <string name="ui_downloading_from_webdav_and_importing_in_supplement_mode">正在从 WebDAV 下载并补充导入...</string>
     <string name="ui_from">从 </string>
@@ -2026,19 +2026,6 @@
     <string name="storage_item_summary">%1$s · %2$s 个文件</string>
     <string name="storage_clearing_item">正在清理 %1$s...</string>
     <string name="ui_clearing_cache">正在清理缓存...</string>
-    <string name="easter_egg_first_warning">你在干什么</string>
-    <string name="easter_egg_first_warning_confirm">我就看看</string>
-    <string name="easter_egg_choice_warning">再点就不让你用了</string>
-    <string name="easter_egg_choice_stop">好吧</string>
-    <string name="easter_egg_choice_defiant">我偏不</string>
-    <string name="easter_egg_reset_title">清空彩蛋状态？</string>
-    <string name="easter_egg_reset_description">清空后可以从头再次触发更新清单彩蛋。</string>
-    <string name="easter_egg_recovery_instruction">使用音量上/下键和电源键。</string>
-    <string name="easter_egg_recovery_corruption">无法加载 Android 系统。你的数据可能已损坏。如果持续看到此消息，可能需要恢复出厂设置，并清除存储在此设备上的所有用户数据。</string>
-    <string name="easter_egg_recovery_try_again">重试</string>
-    <string name="easter_egg_recovery_factory_reset">恢复出厂设置</string>
-    <string name="easter_egg_recovery_tap_to_start">点击屏幕让挡板和小球落下</string>
-    <string name="easter_egg_recovery_exit">退出彩蛋</string>
     <string name="label_vision_understanding_model">视觉理解模型</string>
     <string name="vision_understanding_model_desc">配置多模态模型或 MCP 工具，将图片细节转述给主模型</string>
     <string name="label_ocr_model">OCR 模型</string>
@@ -2075,7 +2062,7 @@
     <string name="device_interaction_status_service_off">尚未在系统设置中授权</string>
     <string name="device_interaction_open_accessibility_settings">打开无障碍设置</string>
     <string name="device_interaction_open_app_details">打开应用详情</string>
-    <string name="device_interaction_restricted_settings_notice">侧载 APK 可能需要先进入“应用详情 → 菜单 → 允许受限设置”。Lyra Code 无法自行授予此权限。</string>
+    <string name="device_interaction_restricted_settings_notice">侧载 APK 可能需要先进入“应用详情 → 菜单 → 允许受限设置”。Claude Code 无法自行授予此权限。</string>
     <string name="device_interaction_scope_title">当前范围</string>
     <string name="device_interaction_scope_desc">AI 会先检查 ADB Shell 是否可用，再联合 Shizuku Shell、无障碍与图片识别执行操作。普通模式保留审批和敏感操作限制；身份验证后启用完全权限可解除这些应用内限制。实际能力取决于 Android 授权和已配置的图片识别模型。</string>
     <string name="device_full_access_title">设备交互完全权限</string>
@@ -2086,8 +2073,8 @@
     <string name="device_full_access_auth_desc">请验证身份，以允许 AI 打开任意应用并执行敏感设备操作，无需重复确认。</string>
     <string name="device_full_access_auth_pending">等待 Android 系统验证身份…</string>
     <string name="device_full_access_auth_failed">未完成身份验证，完全权限保持关闭。</string>
-    <string name="device_interaction_privacy_notice">无障碍是敏感系统能力。请阅读 Android 的授权说明后再启用 Lyra Code；你可以随时在系统设置中撤销。</string>
-    <string name="accessibility_service_label">Lyra 设备交互</string>
+    <string name="device_interaction_privacy_notice">无障碍是敏感系统能力。请阅读 Android 的授权说明后再启用 Claude Code；你可以随时在系统设置中撤销。</string>
+    <string name="accessibility_service_label">Claude 设备交互</string>
     <string name="accessibility_service_description">明确启用后，此服务可为用户主动发起的设备任务读取界面内容并执行操作；不会绕过受保护页面或安全窗口。</string>
     <string name="detail_manual_control">悬浮控制</string>
     <string name="device_interaction_open_manual_control">打开悬浮控制</string>
@@ -2099,7 +2086,7 @@
     <string name="manual_control_start">启动会话</string>
     <string name="manual_control_stop">停止</string>
     <string name="manual_control_scope_notice">支持跨应用任务、UI 树、视觉模型截图识别、工作区工具和受控 Shell/Root。删除、卸载需二次确认。密码、验证码与财产安全相关操作仍禁止；可随时停止。</string>
-    <string name="manual_control_overlay_title">Lyra 控制 · 拖动 / 点击折叠</string>
+    <string name="manual_control_overlay_title">Claude 控制 · 拖动 / 点击折叠</string>
     <string name="manual_control_overlay_status">%1$s · %2$s</string>
     <string name="manual_control_waiting_target">等待切换到外部应用</string>
     <string name="manual_control_confirm_target">确认%1$s：%2$s</string>
@@ -2123,10 +2110,10 @@
     <string name="device_interaction_overlay_required">悬浮控制面板与目标高亮需要此权限。</string>
     <string name="device_interaction_open_overlay_settings">打开悬浮窗权限</string>
     <string name="manual_control_overlay_required">请先允许“显示在其他应用上层”。</string>
-    <string name="manual_control_notification_required">请允许通知，以便 Lyra 进入后台后前台控制服务仍保持可见。</string>
+    <string name="manual_control_notification_required">请允许通知，以便 Claude 进入后台后前台控制服务仍保持可见。</string>
     <string name="manual_control_foreground_starting">正在启动前台控制服务…</string>
     <string name="manual_control_notification_channel">悬浮控制会话</string>
-    <string name="manual_control_notification_title">Lyra 设备悬浮对话正在运行</string>
+    <string name="manual_control_notification_title">Claude 设备悬浮对话正在运行</string>
     <string name="manual_control_notification_text">正在维持用户主动启动的后台控制会话响应。</string>
     <string name="manual_control_notification_stop">停止</string>
 
@@ -2301,8 +2288,8 @@
     <string name="tool_get_circuit_symbols_desc">查询电路元件符号、引脚名称和坐标。</string>
     <!-- Sponsor development -->
     <string name="sponsor_development_title">赞助开发</string>
-    <string name="sponsor_development_desc">支持 Lyra Code 持续更新</string>
-    <string name="sponsor_thanks">感谢你对 Lyra Code 的支持。</string>
+    <string name="sponsor_development_desc">支持 Claude Code 持续更新</string>
+    <string name="sponsor_thanks">感谢你对 Claude Code 的支持。</string>
     <string name="sponsor_code_description">Yuki Soffd 的微信赞赏码</string>
     <string name="sponsor_scan_hint">使用微信扫一扫识别赞赏码，也可保存图片后在微信中识别。</string>
     <string name="sponsor_save_code">保存赞赏码</string>

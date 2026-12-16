@@ -2,7 +2,7 @@
 
 Comparison date: 2026-08-21
 
-Reference files are the RikkaHub-derived binaries currently stored in Lyra at
+Reference files are the RikkaHub-derived binaries currently stored in Claude at
 `app/src/debianRuntime/jniLibs/arm64-v8a`. The local candidates were built from
 this PRoot fork with Android NDK r29, API 24, and talloc 2.5.0.
 
@@ -58,7 +58,7 @@ upstream source is updated.
 
 ## Packaging decision
 
-The Lyra-built pair was promoted to the packaged runtime after device testing
+The Claude-built pair was promoted to the packaged runtime after device testing
 reported no usage regressions. The RikkaHub pair is retained only as an
 unpackaged, hash-verified recovery reference under
 `app/src/prootReference/rikkahub/arm64-v8a`.

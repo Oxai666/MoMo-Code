@@ -1,4 +1,4 @@
-# Lyra .8 upstream commits
+# Claude .8 upstream commits
 
 Merged from master on 2026-11-30.
 
@@ -45,7 +45,7 @@ Merged from master on 2026-11-30.
 - `4f19ecffb4e9b6df71bf4bc5ad12057d69f0b4b3` event: exit with 128+signal when the program dies of a signal
 - `c0b2d098469a64a88c0a7e240b1a1dc252988cdb` tests: take a helper of test-4cb68feb only if it prints its report
 
-# Lyra .7 upstream commits
+# Claude .7 upstream commits
 
 Merged from master on 2026-11-20:
 
@@ -56,13 +56,13 @@ Merged from master on 2026-11-20:
 - `b43244e12de5a46ccc563d6aec8e062437a82f0b` fake_id0: check chroot(2) against the bindings with its guest path
 - `3c6912e7d01c91cba4e7d86a1ef8157fc27bc949` binding: free the bindings that are dropped
 
-# Lyra .6 upstream commits
+# Claude .6 upstream commits
 
 Integrated on main from 8bf810c through b27d81a, inclusive (40 commits).
 The merge records the complete upstream history as its second parent.
 Runtime and test changes are applied in upstream order as a net delta
 from e2d843e; main had already integrated that baseline on a separate
-history. Existing Lyra adaptations are preserved.
+history. Existing Claude adaptations are preserved.
 
 AGENTS.md is kept at its existing main version as required by the local
 contributor policy. The upstream instruction-only commit ab7c1c5 is
@@ -109,7 +109,7 @@ recorded in the merge history without changing this file.
 - `83c31d2d4099f75d225ea2bdc0f784920945cabf` tracee: hand the leader's PID over to a thread calling execve(2)
 - `b27d81a68d765f3462e807f4a14e01a03f8e89ea` tracee: replace a leftover entry instead of aborting
 
-# Lyra .5 upstream commits
+# Claude .5 upstream commits
 
 Applied to main in this order, including both endpoints:
 

@@ -1,6 +1,6 @@
 # Inline charts
 
-Lyra renders charts inside Markdown answers using bundled, offline libraries: Mermaid 11.17.2 and Apache ECharts 6.1.0. The `create_chart` tool is available to OpenAI-compatible, Responses, Anthropic and Gemini agents through the shared tool schema. It can be disabled under Settings > Agent tools. It requires no image-generation model.
+Claude renders charts inside Markdown answers using bundled, offline libraries: Mermaid 11.17.2 and Apache ECharts 6.1.0. The `create_chart` tool is available to OpenAI-compatible, Responses, Anthropic and Gemini agents through the shared tool schema. It can be disabled under Settings > Agent tools. It requires no image-generation model.
 
 The tool accepts `engine` (`mermaid` or `echarts`), `source`, and an optional `title`. Its result contains `markdown`; the agent inserts that value verbatim wherever the chart belongs in its answer. The chart source remains in the conversation, so reopening history renders the same chart without a network connection.
 

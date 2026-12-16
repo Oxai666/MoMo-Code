@@ -32,7 +32,7 @@ foreach ($name in $names) {
     & $compiler "--target=$target" -O2 -fPIE -pie $inputFile -o "$helpers/$name"
     if ($LASTEXITCODE -ne 0) { throw "Compile failed: $name" }
 }
-$remote = '/data/local/tmp/lyra-proot-' + [Guid]::NewGuid().ToString('N')
+$remote = '/data/local/tmp/claude-proot-' + [Guid]::NewGuid().ToString('N')
 Invoke-Adb shell mkdir -p $remote
 foreach ($file in (@("$build/dist/libproot_exec.so", "$build/dist/libproot_loader.so") +
     @($names | ForEach-Object { "$helpers/$_" }))) {

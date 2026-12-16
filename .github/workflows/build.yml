@@ -80,7 +80,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: lyra-debug-${{ github.sha }}
+          name: claude-debug-${{ github.sha }}
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/generated/deepseekV4Assets/deepseek-v4.bin

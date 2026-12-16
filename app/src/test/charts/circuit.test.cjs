@@ -17,7 +17,7 @@ const context=vm.createContext({window:{},document:{createElementNS:(ns,tag)=>{
 }}});
 vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../main/assets/charts/circuit-symbols.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../main/assets/charts/circuit.js'),'utf8'),context);
-const circuit=context.window.LyraCircuit;
+const circuit=context.window.ClaudeCircuit;
 const load=()=>JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../androidTest/assets/charts/ne555-cd4017.json'),'utf8'));
 const walk=node=>[node,...node.children.flatMap(walk)];
 const sample=()=>({components:[{id:'R1',type:'resistor',x:100,y:100}]});
@@ -96,7 +96,7 @@ test('bad endpoints, pin collisions, geometry and unsupported properties fail be
 });
 
 test('every library symbol draws with every supported rotation and all its pins connect',()=>{
-  const definitions=context.window.LyraCircuitSymbols.symbols;
+  const definitions=context.window.ClaudeCircuitSymbols.symbols;
   assert.ok(Object.keys(definitions).length>=120);
   for(const [type,definition] of Object.entries(definitions))for(const rotation of [0,90,180,270]) {
     const component={id:'X1',type,x:200,y:200,rotation};
@@ -110,7 +110,7 @@ test('every library symbol draws with every supported rotation and all its pins 
 
 test('native and browser snapshots contain identical symbols and pin geometry',()=>{
   const native=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../main/resources/charts/circuit-symbols.json'),'utf8'));
-  assert.deepEqual(JSON.parse(JSON.stringify(context.window.LyraCircuitSymbols)),native);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.window.ClaudeCircuitSymbols)),native);
   for(const type of ['variable_resistor','motor','three_phase_motor','ammeter','voltmeter','transformer','autotransformer','block','converter','adc','dac','and_gate','counter'])assert.ok(native.symbols[type],type);
   assert.deepEqual(native.symbols.three_phase_motor.pins,{u:[-50,-16],v:[-50,0],w:[-50,16],pe:[0,40]});
   const checkText=entry=>{

@@ -1,7 +1,7 @@
-<h1 align="center">Lyra Code</h1>
+<h1 align="center">Claude Code</h1>
 
 <p align="center">
-  <img src="logo.png" alt="Lyra Code Logo" width="140" />
+  <img src="logo.png" alt="Claude Code Logo" width="140" />
 </p>
 
 <p align="center">
@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="README_zh-CN.md">简体中文</a> ·
-  <a href="https://github.com/lyracode-app/Lyra-Code">GitHub</a> ·
-  <a href="https://gitee.com/yukisoffd/lyra-code">Gitee</a>
+  <a href="https://github.com/Oxai666/MoMo-Code">GitHub</a> ·
+  <a href="https://gitee.com/claudecode-code">Gitee</a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   <img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-orange" />
 </p>
 
-Lyra Code turns an Android device into an AI-assisted full-stack development environment. Its core is not just chat, file management, or code editing: the Agent can work inside app-managed **PRoot Linux environments** or an existing **Termux environment** to edit projects, install toolchains, run commands, build and test code, start services, and debug applications directly on Android.
+Claude Code turns an Android device into an AI-assisted full-stack development environment. Its core is not just chat, file management, or code editing: the Agent can work inside app-managed **PRoot Linux environments** or an existing **Termux environment** to edit projects, install toolchains, run commands, build and test code, start services, and debug applications directly on Android.
 
 ## Screenshots
 
@@ -41,7 +41,7 @@ Lyra Code turns an Android device into an AI-assisted full-stack development env
 
 | | App-internal PRoot Linux | External Termux |
 | --- | --- | --- |
-| Environment | Full Linux userspace managed by Lyra Code | Your existing Termux installation and packages |
+| Environment | Full Linux userspace managed by Claude Code | Your existing Termux installation and packages |
 | Agent tool | `proot_command(linux_id, ...)` | `run_command(...)` |
 | Terminal | Built in; one persistent session per Linux environment | Continue using Termux itself |
 | Best for | Debian/Ubuntu/Alpine toolchains and isolated distro environments | Android-native Termux workflows and an existing setup |
@@ -63,7 +63,7 @@ PRoot is available without installing Termux; the two modes can coexist. PRoot u
 
 Enable device interaction and accessibility in **Settings > Device interaction**, then send tasks through floating chat. The AI first calls `device_get_capabilities` to check actual ADB Shell permissions and availability. When Shell is available, it combines Shizuku Shell, accessibility controls and image recognition, verifying the results of its actions. Image recognition requires a configured vision model.
 
-**Device interaction full access** is off by default. Enabling it requires Android screen-lock credential or biometric verification; devices without a secure screen lock cannot enable it. Once authenticated, the AI can operate any app and perform sensitive actions without the repeated approvals used in standard mode. Turning it off restores standard restrictions. Lyra Code never reads or stores credentials or biometric data, and the grant is excluded from backups and device transfers. Full access does not grant missing Shell, Root or other Android permissions; operations remain subject to actual system capabilities.
+**Device interaction full access** is off by default. Enabling it requires Android screen-lock credential or biometric verification; devices without a secure screen lock cannot enable it. Once authenticated, the AI can operate any app and perform sensitive actions without the repeated approvals used in standard mode. Turning it off restores standard restrictions. Claude Code never reads or stores credentials or biometric data, and the grant is excluded from backups and device transfers. Full access does not grant missing Shell, Root or other Android permissions; operations remain subject to actual system capabilities.
 
 ## Getting started
 
@@ -78,14 +78,14 @@ To enable Termux command execution, run this once in Termux:
 mkdir -p ~/.termux && (grep -qxF 'allow-external-apps=true' ~/.termux/termux.properties || echo 'allow-external-apps=true' >> ~/.termux/termux.properties) && termux-reload-settings
 ```
 
-Then grant the Termux `RUN_COMMAND` permission from Lyra Code settings. Without that permission, only `run_command` is disabled; app-internal PRoot Linux continues to work.
+Then grant the Termux `RUN_COMMAND` permission from Claude Code settings. Without that permission, only `run_command` is disabled; app-internal PRoot Linux continues to work.
 
 ### PRoot Linux notes
 
 - Every APK includes the small PRoot engine, but not a rootfs. The managed runtime matches your device's architecture and does not emulate other architectures.
 - Granting Android “All files access” mounts shared storage at `/storage` and primary storage at `/sdcard`; a directly accessible workspace is mounted at `/workspace`. Android app-UID and SELinux restrictions still apply.
 - Workspace selection starts with shared storage or proot. Shared storage keeps the system directory permission flow; proot lets you choose a Linux ID and then a directory inside that instance. Proot workspaces use the app-private filesystem without shared-storage permissions, supporting development with Unix permissions, symbolic links, and binary files.
-- Linux rootfs instances are mutable app data. Clearing app data or uninstalling Lyra Code removes them, and they are excluded from Android cloud backup/device transfer.
+- Linux rootfs instances are mutable app data. Clearing app data or uninstalling Claude Code removes them, and they are excluded from Android cloud backup/device transfer.
 - See [App-internal PRoot Linux environments](docs/DEBIAN_RUNTIME.md) for supported archives, lifecycle, storage, limitations, and source information.
 
 ## Web access
@@ -102,11 +102,11 @@ Requirements: JDK 17, Android SDK 37, and Android Studio or a command-line Andro
 
 The APK is generated under `app/build/outputs/apk/debug/`. Configure release signing locally, and never commit signing keys, keystores, API keys, `.env`, `local.properties`, or other private files.
 
-Builds generate one universal APK by default; release builds enable R8 and resource shrinking. Per-ABI builds remain available with `-Plyra.abiSplits=true`. See [APK size optimization](docs/APK_SIZE.md) for build switches, size analysis, and update compatibility.
+Builds generate one universal APK by default; release builds enable R8 and resource shrinking. Per-ABI builds remain available with `-Pclaude.abiSplits=true`. See [APK size optimization](docs/APK_SIZE.md) for build switches, size analysis, and update compatibility.
 
 ## Security
 
-Lyra Code can execute commands, modify files, start servers, and connect to third-party services. Review Agent tool calls, use HTTPS/TLS or trusted networks for remote endpoints, protect backups that contain secrets, and only install rootfs archives, Skills, scripts, and MCP servers you trust. PRoot processes have Lyra Code's Android permissions and must not be treated as isolated from the app.
+Claude Code can execute commands, modify files, start servers, and connect to third-party services. Review Agent tool calls, use HTTPS/TLS or trusted networks for remote endpoints, protect backups that contain secrets, and only install rootfs archives, Skills, scripts, and MCP servers you trust. PRoot processes have Claude Code's Android permissions and must not be treated as isolated from the app.
 
 ## Contributing
 
@@ -114,4 +114,4 @@ Pull requests are welcome from anyone. Frequent contributors may apply to join t
 
 ## License
 
-Original Lyra Code source code is licensed exclusively under GNU AGPL v3. Third-party components retain their own licenses. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original Claude Code source code is licensed exclusively under GNU AGPL v3. Third-party components retain their own licenses. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

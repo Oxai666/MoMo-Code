@@ -3,7 +3,7 @@ package androidx.documentfile.provider
 import android.content.Context
 import android.net.Uri
 import android.webkit.MimeTypeMap
-import com.yukisoffd.lyracode.workspace.SharedStorageWorkspace
+import com.claudecode.android.workspace.SharedStorageWorkspace
 import java.io.File
 
 /** Direct filesystem documents preserve exact tool filenames and the selected workspace boundary. */

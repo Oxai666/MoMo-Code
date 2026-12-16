@@ -1,7 +1,7 @@
-/* Lyra circuit schematics, AGPL-3.0. Data-only SVG; no external assets or evaluated source. */
+/* Claude circuit schematics, AGPL-3.0. Data-only SVG; no external assets or evaluated source. */
 (function () {
   'use strict';
-  var catalog = window.LyraCircuitSymbols.symbols;
+  var catalog = window.ClaudeCircuitSymbols.symbols;
   var types = Object.keys(catalog);
   var ns = 'http://www.w3.org/2000/svg';
   function check(condition, message) { if (!condition) throw new Error(message); }
@@ -289,5 +289,5 @@
     svg.setAttribute('viewBox', [box.x - padding, box.y - padding, width, height].join(' '));
     svg.setAttribute('width', width); svg.setAttribute('height', height);
   }
-  window.LyraCircuit = { render: render, fit: fit, validate: validate };
+  window.ClaudeCircuit = { render: render, fit: fit, validate: validate };
 })();

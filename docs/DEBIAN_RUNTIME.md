@@ -1,6 +1,6 @@
 # App-internal PRoot Linux environments
 
-Lyra Code ships one APK and keeps the external-Termux `run_command` integration unchanged. Every APK includes only the small arm64 PRoot engine; Linux root filesystems are optional user-managed data.
+Claude Code ships one APK and keeps the external-Termux `run_command` integration unchanged. Every APK includes only the small arm64 PRoot engine; Linux root filesystems are optional user-managed data.
 
 ## Installation and coexistence
 
@@ -23,9 +23,9 @@ An ISO is boot or installation media and normally contains a kernel, bootloader,
 - Alpine Linux: use the official Downloads page and choose **Mini root filesystem → aarch64 → `.tar.gz`**. Do not choose Standard, Extended, Virtual, or other ISO variants: <https://www.alpinelinux.org/downloads/>
 - Ubuntu: use the official Ubuntu Base releases and choose a file named like `ubuntu-base-<version>-base-arm64.tar.gz`: <https://cdimage.ubuntu.com/ubuntu-base/releases/>
 - Arch Linux ARM: use its official downloads page and select an ARMv8/AArch64 generic root filesystem tarball: <https://archlinuxarm.org/about/downloads>
-- Termux PRoot Distro is a useful compatibility and image-reference guide, but not every artifact or OCI image it supports is directly accepted by Lyra Code's simpler tar importer: <https://github.com/termux/proot-distro>
+- Termux PRoot Distro is a useful compatibility and image-reference guide, but not every artifact or OCI image it supports is directly accepted by Claude Code's simpler tar importer: <https://github.com/termux/proot-distro>
 
-Architecture labels `arm64` and `aarch64` mean the same CPU family for this importer. `amd64` and `x86_64` are not compatible because Lyra Code does not bundle QEMU user-mode emulation.
+Architecture labels `arm64` and `aarch64` mean the same CPU family for this importer. `amd64` and `x86_64` are not compatible because Claude Code does not bundle QEMU user-mode emulation.
 
 ## User-data ownership
 
@@ -35,7 +35,7 @@ Android app uninstall or clear-data still removes every app-private rootfs. Root
 
 ## PRoot source and license
 
-The bundled ARM64 and x86_64 PRoot executables and loaders are GPL-2.0-or-later. Lyra Code exercises the later-version option and distributes them under GPLv3 alongside the AGPL-v3 application. Corresponding source is maintained at <https://github.com/Soffd/proot>; its upstream chain is `Soffd/proot` → `termux/proot` → `proot-me/proot`. The binary distribution snapshot and all four SHA-256 values are recorded in the in-app **Open Source Licenses** page and in `THIRD_PARTY_NOTICES.md`, together with the complete GPLv3 terms.
+The bundled ARM64 and x86_64 PRoot executables and loaders are GPL-2.0-or-later. Claude Code exercises the later-version option and distributes them under GPLv3 alongside the AGPL-v3 application. Corresponding source is maintained at <https://github.com/Soffd/proot>; its upstream chain is `Soffd/proot` → `termux/proot` → `proot-me/proot`. The binary distribution snapshot and all four SHA-256 values are recorded in the in-app **Open Source Licenses** page and in `THIRD_PARTY_NOTICES.md`, together with the complete GPLv3 terms.
 
 The verified ELF pairs are stored in `app/src/debianRuntime/jniLibs/arm64-v8a` and `app/src/debianRuntime/jniLibs/x86_64` and are consumed directly by the Android build. Builds do not contact RikkaHub and fail if any local file is missing or its fixed SHA-256 value changes. See the adjacent `jniLibs/README.md` for provenance and instructions for replacing them with a cross-compiled build from the local `Soffd/proot` checkout. The matching source and Android regression helpers are included in `proot_src/`.
 
@@ -54,7 +54,7 @@ The terminal uses the same transport-neutral screen for SSH and local Linux. Eac
 - The packaged PRoot engine currently supports `arm64-v8a` only; PRoot does not emulate another CPU architecture.
 - XZ/Zstandard archives are not currently accepted; decompress them to tar first or provide a gzip tarball.
 - A document-provider-only SAF workspace cannot currently be bind-mounted by PRoot.
-- PRoot is compatibility tooling, not a VM, Android sandbox, or security boundary. Processes run with Lyra Code's Android permissions.
-- Retained services require Lyra Code's Android app process to remain alive. Android may still stop them when the app is force-stopped, cleared, uninstalled, or reclaimed under device power/background policies.
+- PRoot is compatibility tooling, not a VM, Android sandbox, or security boundary. Processes run with Claude Code's Android permissions.
+- Retained services require Claude Code's Android app process to remain alive. Android may still stop them when the app is force-stopped, cleared, uninstalled, or reclaimed under device power/background policies.
 
 See `THIRD_PARTY_NOTICES.md` before distributing builds.

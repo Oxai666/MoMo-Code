@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.yukisoffd.lyracode.debug",
+  "applicationId": "com.claudecode.android.debug",
   "variantName": "debug",
   "elements": [
     {

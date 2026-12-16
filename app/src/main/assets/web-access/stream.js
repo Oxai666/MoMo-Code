@@ -118,7 +118,7 @@ function createLiveMessages(element,rich) {
       }
       const header=`${interfaceLanguage}:${state.running}:${index}:${message.role}:${message.toolName}`;
       if(row.header!==header) {
-        row.header=header;const role=message.role==='user'?t('你'):message.role==='tool'?`${t('工具 ·')} ${message.toolName || ''}`:message.role==='assistant'?'Lyra':t('上下文');
+        row.header=header;const role=message.role==='user'?t('你'):message.role==='tool'?`${t('工具 ·')} ${message.toolName || ''}`:message.role==='assistant'?'Claude':t('上下文');
         row.article.querySelector('.message-meta').innerHTML=`<strong>${esc(role)}</strong><span class="message-controls"><button data-copy="${index}" class="quiet">${esc(t('复制'))}</button>${message.id && !state.running?`<button data-branch="${message.id}" class="quiet">${esc(t('分支'))}</button>`:''}${message.id && message.role==='user' && !state.running?`<button data-edit-message="${message.id}" class="quiet">${esc(t('编辑'))}</button>`:''}</span>`;
         row.article.querySelector('.message-thinking>summary').textContent=t('推理过程');
         row.article.querySelector('.message-input>summary').textContent=`${message.toolName || ''} · ${t('参数')}`;

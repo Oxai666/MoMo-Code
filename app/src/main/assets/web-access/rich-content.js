@@ -2,7 +2,7 @@
 function createRichContent() {
   let media=new Map(),chartCounter=0,mermaidQueue=Promise.resolve(),visual=null;
   const charts=new Map();
-  const formula=(text,display)=>`<span class="lyra-math ${display?'display-math':''}" data-formula="${encodeURIComponent(text)}" data-display="${display}"></span>`;
+  const formula=(text,display)=>`<span class="claude-math ${display?'display-math':''}" data-formula="${encodeURIComponent(text)}" data-display="${display}"></span>`;
   marked.use({extensions:[
     {name:'mathBlock',level:'block',start:src=>src.search(/\$\$|\\\[/),tokenizer(src){const m=/^(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\])(?:\s*\n|$)/.exec(src);if(m)return {type:'mathBlock',raw:m[0],text:m[1] || m[2]};},renderer:token=>`<div class="math-block">${formula(token.text,true)}</div>`},
     {name:'mathInline',level:'inline',start:src=>src.search(/\$|\\\(/),tokenizer(src){const m=/^(?:\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\s$](?:[^$]*?[^\s$])?)\$(?!\d))/.exec(src);if(m)return {type:'mathInline',raw:m[0],text:m[1] || m[2] || m[3] || m[4],display:!!(m[1] || m[2])};},renderer:token=>formula(token.text,token.display)}
@@ -36,8 +36,8 @@ function createRichContent() {
   }
   function body(text) {
     const attachments=[];
-    const clean=text.replace(/<lyra_attachment_v1>([\s\S]*?)<\/lyra_attachment_v1>/g,(_,raw)=>{try{attachments.push(JSON.parse(raw));}catch{}return '';})
-      .replace(/<lyra_(?:workspace_refs|editor_context)_v1>[\s\S]*?<\/lyra_(?:workspace_refs|editor_context)_v1>/g,'');
+    const clean=text.replace(/<claude_attachment_v1>([\s\S]*?)<\/claude_attachment_v1>/g,(_,raw)=>{try{attachments.push(JSON.parse(raw));}catch{}return '';})
+      .replace(/<claude_(?:workspace_refs|editor_context)_v1>[\s\S]*?<\/claude_(?:workspace_refs|editor_context)_v1>/g,'');
     return markdown(clean)+attachments.map(file=>mediaCard(file.uri || file.data_url || '',file.name || t('媒体文件'),file.mime_type || '',Number(file.size))).join('');
   }
   function descendants(root,selector) { return [...(root.matches?.(selector)?[root]:[]),...root.querySelectorAll(selector)]; }
@@ -47,7 +47,7 @@ function createRichContent() {
       if(button.textContent!==text)button.textContent=text;
     }
     for(const link of descendants(root,'a[data-media-link]'))if(link.textContent!==t('下载文件'))link.textContent=t('下载文件');
-    for(const span of descendants(root,'.lyra-math[data-formula]'))if(!span.dataset.rendered) {
+    for(const span of descendants(root,'.claude-math[data-formula]'))if(!span.dataset.rendered) {
       span.dataset.rendered='true';const latex=decodeURIComponent(span.dataset.formula).slice(0,10_000);
       try{katex.render(latex,span,{displayMode:span.dataset.display==='true',throwOnError:false,trust:false,maxSize:20,maxExpand:1000,strict:'ignore'});}catch{span.textContent=latex;}
     }
@@ -100,15 +100,15 @@ function createRichContent() {
         mermaidQueue=mermaidQueue.catch(()=>{}).then(async()=>{
           if(!pre.isConnected)return;
           mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:window.document.documentElement.dataset.scheme==='dark'?'dark':'default',htmlLabels:false,flowchart:{htmlLabels:false},suppressErrorRendering:true});
-          const {svg}=await mermaid.render(`lyra-diagram-${++chartCounter}`,document.source);
+          const {svg}=await mermaid.render(`claude-diagram-${++chartCounter}`,document.source);
           if(!pre.isConnected)return;
           host.innerHTML=DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true},FORBID_TAGS:['script','foreignObject','iframe','a'],FORBID_ATTR:['onclick','onload']});
           host.querySelectorAll('[href],[xlink\\:href]').forEach(node=>{for(const attr of ['href','xlink:href'])if(node.hasAttribute(attr) && !node.getAttribute(attr).startsWith('#'))node.removeAttribute(attr);});
           onResize();
         });await mermaidQueue;
       } else if(document.engine==='circuit') {
-        const svg=LyraCircuit.render(JSON.parse(document.source),{dark:window.document.documentElement.dataset.scheme==='dark',title:document.title});
-        host.replaceChildren(svg);LyraCircuit.fit(svg);onResize();
+        const svg=ClaudeCircuit.render(JSON.parse(document.source),{dark:window.document.documentElement.dataset.scheme==='dark',title:document.title});
+        host.replaceChildren(svg);ClaudeCircuit.fit(svg);onResize();
       } else {
         const option=JSON.parse(document.source);validateData(option);delete option.toolbox;
         const series=Array.isArray(option.series)?option.series:[option.series];if(!series.length || series.length>100 || series.some(s=>!s || typeof s.type!=='string'))throw new Error('Invalid ECharts series');

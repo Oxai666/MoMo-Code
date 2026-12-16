@@ -8,7 +8,7 @@
     <string name="license_view_offline">查看离线许可证</string>
     <string name="license_offline_unavailable">无法读取离线许可证。</string>
     <string name="license_debian_rootfs_note">此处提供构建工具的许可证。Debian 软件包各自的原文位于已安装环境的 /usr/share/doc 目录。</string>
-    <string name="license_lyra_note">应用原创源代码的许可证。</string>
+    <string name="license_claude_note">应用原创源代码的许可证。</string>
     <string name="license_browser_note">浏览器自定义标签页与外部授权。</string>
     <string name="license_work_note">定时后台任务。</string>
     <string name="license_media_note">音频和视频预览。</string>

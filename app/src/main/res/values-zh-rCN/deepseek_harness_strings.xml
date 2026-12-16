@@ -3,7 +3,7 @@
     <string name="harness_sign_in">使用 DeepSeek Harness 登录</string>
     <string name="harness_signed_in">已登录 DeepSeek Harness</string>
     <string name="harness_sign_in_description">在系统浏览器授权 DeepSeek Harness 模型访问，并查看 DeepSeek 账户余额。</string>
-    <string name="harness_waiting_browser">请在浏览器完成授权，然后返回 Lyra Code。</string>
+    <string name="harness_waiting_browser">请在浏览器完成授权，然后返回 Claude Code。</string>
     <string name="harness_sign_in_timeout">登录请求已超时，请重新发起登录。</string>
     <string name="harness_session_expired">DeepSeek Harness 登录已失效，请重新登录。</string>
     <string name="harness_request_failed">DeepSeek Harness 请求失败，请重试。</string>
@@ -25,7 +25,7 @@
     <string name="harness_alert_title">DeepSeek Harness 余额不足</string>
     <string name="harness_alert_message">充值余额 %1$s 已低于设定阈值 %2$s。</string>
     <string name="harness_service_description">此模型服务使用 DeepSeek Harness 登录签发的专用凭证。</string>
-    <string name="harness_account_data">DeepSeek Harness 登录会在浏览器打开 DeepSeek 官方平台。Lyra Code 使用授权码与设备标识换取专用凭证，并将凭证加密保存在本机，凭证不纳入备份。Lyra Code 使用凭证查询用户资料和钱包余额，以及向 DeepSeek 发送所选模型的请求。开启低余额告警后，应用会定期查询充值钱包，并在达到告警条件时发送 Android 通知。DeepSeek 服务请求适用其协议与隐私政策。</string>
+    <string name="harness_account_data">DeepSeek Harness 登录会在浏览器打开 DeepSeek 官方平台。Claude Code 使用授权码与设备标识换取专用凭证，并将凭证加密保存在本机，凭证不纳入备份。Claude Code 使用凭证查询用户资料和钱包余额，以及向 DeepSeek 发送所选模型的请求。开启低余额告警后，应用会定期查询充值钱包，并在达到告警条件时发送 Android 通知。DeepSeek 服务请求适用其协议与隐私政策。</string>
     <string name="harness_platform_rate_limited">DeepSeek 平台暂时限制此连接（HTTP 429）。请稍后再试。</string>
     <string name="harness_platform_blocked">DeepSeek 平台拦截了此次请求（HTTP %1$d）。请在可以访问该平台的网络上重试。</string>
     <string name="harness_platform_http_error">DeepSeek 平台返回 HTTP %1$d。请稍后再试。</string>

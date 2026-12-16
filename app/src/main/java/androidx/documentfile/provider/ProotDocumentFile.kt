@@ -1,11 +1,11 @@
 // DocumentFile's constructor is package-private, so implementations must share its package.
 package androidx.documentfile.provider
 
-import com.yukisoffd.lyracode.R
-import com.yukisoffd.lyracode.uiText
+import com.claudecode.android.R
+import com.claudecode.android.uiText
 import android.net.Uri
 import android.webkit.MimeTypeMap
-import com.yukisoffd.lyracode.workspace.resolveLocalizedProotPath
+import com.claudecode.android.workspace.resolveLocalizedProotPath
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption

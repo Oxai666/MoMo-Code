@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark"><title>Lyra Code</title>
+  <meta name="color-scheme" content="light dark"><title>Claude Code</title>
   <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/katex/katex.min.css"><script src="/marked.js" defer></script><script src="/purify.js" defer></script><script src="/i18n.js" defer></script><script src="/reasoning.js" defer></script><script src="/katex/katex.min.js" defer></script><script src="/charts/mermaid.min.js" defer></script><script src="/charts/echarts.min.js" defer></script><script src="/charts/circuit-symbols.js" defer></script><script src="/charts/circuit.js" defer></script><script src="/rich-content.js" defer></script><script src="/stream.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
@@ -28,11 +28,11 @@
   <symbol id="i-mcp" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 7h.01M8 18h.01m4-11h5m-5 11h5"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6m5-12 4 4-4 4m-7-4h11"/></symbol>
 </svg>
-<section id="login" class="login"><form id="login-form" class="login-card"><p class="eyebrow">LYRA CODE · <span data-i18n="网页访问">网页访问</span></p><h1><span data-i18n="接续手机上的工作">接续手机上的工作</span></h1><p><span data-i18n="在电脑上对话、上传文件与管理 Agent。">在电脑上对话、上传文件与管理 Agent。</span><br><span data-i18n="输入手机「设置 → 网页访问」中的访问码。">输入手机「设置 → 网页访问」中的访问码。</span></p><label><span data-i18n="访问码">访问码</span><input id="token" type="password" autocomplete="current-password" required placeholder="输入访问码" data-i18n-placeholder="输入访问码"></label><button class="primary" type="submit"><span data-i18n="连接手机">连接手机</span> <svg class="icon"><use href="#i-send"/></svg></button><p id="login-error" role="alert"></p></form></section>
+<section id="login" class="login"><form id="login-form" class="login-card"><p class="eyebrow">CLAUDE CODE · <span data-i18n="网页访问">网页访问</span></p><h1><span data-i18n="接续手机上的工作">接续手机上的工作</span></h1><p><span data-i18n="在电脑上对话、上传文件与管理 Agent。">在电脑上对话、上传文件与管理 Agent。</span><br><span data-i18n="输入手机「设置 → 网页访问」中的访问码。">输入手机「设置 → 网页访问」中的访问码。</span></p><label><span data-i18n="访问码">访问码</span><input id="token" type="password" autocomplete="current-password" required placeholder="输入访问码" data-i18n-placeholder="输入访问码"></label><button class="primary" type="submit"><span data-i18n="连接手机">连接手机</span> <svg class="icon"><use href="#i-send"/></svg></button><p id="login-error" role="alert"></p></form></section>
 <div id="app" class="app" hidden>
   <button id="sidebar-scrim" class="sidebar-scrim" aria-label="关闭会话侧栏" data-i18n-aria-label="关闭会话侧栏" hidden></button>
   <aside id="sidebar" class="sidebar" aria-label="工作区与会话" data-i18n-aria-label="工作区与会话">
-    <div class="brand"><strong>Lyra Code</strong><span class="brand-tag">WEB</span><button id="collapse-sidebar" class="icon-button quiet" aria-label="收起会话侧栏" data-i18n-aria-label="收起会话侧栏" title="收起侧栏" data-i18n-title="收起侧栏"><svg class="icon"><use href="#i-panel"/></svg></button></div>
+    <div class="brand"><strong>Claude Code</strong><span class="brand-tag">WEB</span><button id="collapse-sidebar" class="icon-button quiet" aria-label="收起会话侧栏" data-i18n-aria-label="收起会话侧栏" title="收起侧栏" data-i18n-title="收起侧栏"><svg class="icon"><use href="#i-panel"/></svg></button></div>
     <button id="new-chat" class="tonal new-chat"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="新建对话">新建对话</span><kbd>Ctrl K</kbd></button>
     <div class="sidebar-section"><span><span data-i18n="工作区">工作区</span></span><div><button id="search-toggle" class="icon-button quiet" aria-label="搜索会话和项目" data-i18n-aria-label="搜索会话和项目" title="搜索" data-i18n-title="搜索"><svg class="icon"><use href="#i-search"/></svg></button><button data-create-project class="icon-button quiet" aria-label="新建项目" data-i18n-aria-label="新建项目" title="新建项目" data-i18n-title="新建项目"><svg class="icon"><use href="#i-folder"/></svg><span class="add-mark">+</span></button></div></div>
     <label id="history-search-field" class="search-label" hidden><input id="history-search" type="search" placeholder="搜索会话 / 项目" data-i18n-placeholder="搜索会话 / 项目" aria-label="搜索会话或项目" data-i18n-aria-label="搜索会话或项目"></label>

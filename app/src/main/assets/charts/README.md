@@ -12,7 +12,7 @@ Original packages:
 - https://registry.npmjs.org/mermaid/-/mermaid-11.17.2.tgz (`dist/mermaid.min.js`, `LICENSE`)
 - https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz (`dist/echarts.min.js`, `LICENSE`, `NOTICE`, `licenses/LICENSE-d3`)
 
-The Mermaid distributable retains embedded notices for its bundled dependencies. Do not strip license comments. `renderer.js` and `circuit.js` are Lyra's own integration/rendering code under AGPL-3.0. `circuit-symbols.js` includes selected MIT-licensed Schemdraw 0.23 geometry and Lyra's own IEC-style functional symbols. Preserve `SCHEMDRAW-LICENSE` and the generated provenance header. The exact same catalog is packaged as the native JVM resource `charts/circuit-symbols.json`. Python/Schemdraw are needed only to regenerate the catalog, never to build or run the APK.
+The Mermaid distributable retains embedded notices for its bundled dependencies. Do not strip license comments. `renderer.js` and `circuit.js` are Claude's own integration/rendering code under AGPL-3.0. `circuit-symbols.js` includes selected MIT-licensed Schemdraw 0.23 geometry and Claude's own IEC-style functional symbols. Preserve `SCHEMDRAW-LICENSE` and the generated provenance header. The exact same catalog is packaged as the native JVM resource `charts/circuit-symbols.json`. Python/Schemdraw are needed only to regenerate the catalog, never to build or run the APK.
 
 Regenerate with Schemdraw 0.23 installed in an isolated directory:
 

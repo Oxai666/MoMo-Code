@@ -15,15 +15,15 @@
     <string name="compliance_app_permissions_desc">"各項權限及其用途"</string>
     <string name="compliance_permission_camera_title">"相機"</string>
     <string name="compliance_permission_notifications_title">"通知"</string>
-    <string name="compliance_user_summary">"本協議適用於 Lyra Code Android 應用。使用應用無需註冊 Lyra Code 帳號。第三方服務可按需接入。"</string>
-    <string name="compliance_privacy_summary">"Lyra Code 預設在本機儲存應用資料。各項聯網功能直接連線相應的服務。應用未整合廣告、行為分析或第三方崩潰上報 SDK。"</string>
+    <string name="compliance_user_summary">"本協議適用於 Claude Code Android 應用。使用應用無需註冊 Claude Code 帳號。第三方服務可按需接入。"</string>
+    <string name="compliance_privacy_summary">"Claude Code 預設在本機儲存應用資料。各項聯網功能直接連線相應的服務。應用未整合廣告、行為分析或第三方崩潰上報 SDK。"</string>
     <string name="compliance_personal_summary">"「是否必須」以所在行的功能為準。可跳過可選功能並繼續使用與其無關的功能。"</string>
-    <string name="compliance_third_party_summary">"Lyra Code 使用開源庫和第三方服務。下表列明各項接入是否接收資訊、接收內容和方式。網路接收方可獲知連線 IP 位址和請求時間。"</string>
+    <string name="compliance_third_party_summary">"Claude Code 使用開源庫和第三方服務。下表列明各項接入是否接收資訊、接收內容和方式。網路接收方可獲知連線 IP 位址和請求時間。"</string>
     <string name="compliance_permissions_summary">"權限受 Android 版本及功能影響。一般權限由系統授予，執行階段權限和特殊存取權限由系統單獨授權。"</string>
     <string name="compliance_processing_title">"二、各功能處理的資訊及觸發頻率"</string>
     <string name="compliance_feedback_link">"GitHub Issues（公開回報）"</string>
     <string name="compliance_security_link">"GitHub Security（私密漏洞報告）"</string>
-    <string name="compliance_project_license">"檢視 Lyra Code 原始碼許可證"</string>
+    <string name="compliance_project_license">"檢視 Claude Code 原始碼許可證"</string>
     <string name="compliance_open_privacy_policy">"檢視隱私政策或資料處理條款"</string>
     <string name="compliance_table_scroll_hint">"左右滑動檢視完整表格。"</string>
     <string name="compliance_column_feature">"應用功能"</string>
@@ -40,7 +40,7 @@
     <string name="compliance_column_policy">"隱私協議連結"</string>
     <string-array name="compliance_user_scope">
         <item>"一、適用範圍與協議雙方"</item>
-        <item>"本協議由你與 Lyra Code 專案維護組織（GitHub 組織 lyracode-app）訂立，適用於本 Android 應用及其本地和聯網功能。你所連線的服務適用其各自的條款。"</item>
+        <item>"本協議由你與 Claude Code 專案維護組織（GitHub 組織 Oxai666）訂立，適用於本 Android 應用及其本地和聯網功能。你所連線的服務適用其各自的條款。"</item>
     </string-array>
     <string-array name="compliance_user_features">
         <item>"二、應用功能"</item>
@@ -56,7 +56,7 @@
     </string-array>
     <string-array name="compliance_user_intellectual_property">
         <item>"五、智慧財產權"</item>
-        <item>"Lyra Code 原創原始碼按 GNU AGPL v3 釋出。第三方元件及其許可見「開源許可證」。品牌名稱及商標歸各權利人所有。你保留對輸入和檔案依法享有的權利。模型輸出的權利依適用法律、服務方條款和生成時使用的內容確定。"</item>
+        <item>"Claude Code 原創原始碼按 GNU AGPL v3 釋出。第三方元件及其許可見「開源許可證」。品牌名稱及商標歸各權利人所有。你保留對輸入和檔案依法享有的權利。模型輸出的權利依適用法律、服務方條款和生成時使用的內容確定。"</item>
     </string-array>
     <string-array name="compliance_user_responsibility">
         <item>"六、責任與免責"</item>
@@ -72,15 +72,15 @@
     </string-array>
     <string-array name="compliance_privacy_contact">
         <item>"一、開發組織與聯絡渠道"</item>
-        <item>"Lyra Code 由 GitHub 上的 lyracode-app 組織維護。政策諮詢、問題回報或個人資訊權利請求可透過 GitHub Issues 聯絡維護者。Issues 為公開渠道，請勿提交帳號憑據、個人證件或可識別身份的內容。軟體漏洞可透過 GitHub Security 私密報告。"</item>
+        <item>"Claude Code 由 GitHub 上的 Oxai666 組織維護。政策諮詢、問題回報或個人資訊權利請求可透過 GitHub Issues 聯絡維護者。Issues 為公開渠道，請勿提交帳號憑據、個人證件或可識別身份的內容。軟體漏洞可透過 GitHub Security 私密報告。"</item>
     </string-array>
     <string-array name="compliance_privacy_sensitive">
         <item>"三、敏感個人資訊"</item>
-        <item>"位置座標和精度服務於可選的定位工具。螢幕文字與截圖用於裝置互動和視覺識別，可能暴露其他應用中的私密訊息、金融資訊或帳號資料。相機圖片和附件可能包含人臉、證件和位置後設資料。密碼、金鑰和令牌僅用於對應服務的身份驗證，洩露後可能導致帳號被訪問、產生費用或被冒用執行操作。錢包餘額用於可選的餘額展示與告警。開啟裝置互動完全權限時，Android 驗證生物識別或鎖屏憑據，Lyra Code 只獲得驗證結果。你可以跳過相關功能、拒絕授權，或改用文字和手動操作。向模型、網站、遠端端點或網頁客戶端提交敏感內容時，接收方可以處理你提交的內容。"</item>
+        <item>"位置座標和精度服務於可選的定位工具。螢幕文字與截圖用於裝置互動和視覺識別，可能暴露其他應用中的私密訊息、金融資訊或帳號資料。相機圖片和附件可能包含人臉、證件和位置後設資料。密碼、金鑰和令牌僅用於對應服務的身份驗證，洩露後可能導致帳號被訪問、產生費用或被冒用執行操作。錢包餘額用於可選的餘額展示與告警。開啟裝置互動完全權限時，Android 驗證生物識別或鎖屏憑據，Claude Code 只獲得驗證結果。你可以跳過相關功能、拒絕授權，或改用文字和手動操作。向模型、網站、遠端端點或網頁客戶端提交敏感內容時，接收方可以處理你提交的內容。"</item>
     </string-array>
     <string-array name="compliance_privacy_external">
         <item>"四、共享、轉讓、公開披露與跨境"</item>
-        <item>"應用將模型上下文和鑑權憑據傳送給你選擇的模型服務商。帳號請求發往 OpenAI、DeepSeek 或你填寫的 New API 站點。搜尋詞、網頁請求發往對應的搜尋引擎或網站。郵件傳送給你配置的郵件伺服器和指定收件人。MCP 呼叫、遠端命令、上傳檔案與 WebDAV 備份傳送到你配置的伺服器。已執行的本機服務向連線的客戶端返回其請求的內容。更新、開發者牆和下載主機收到相應資源的訪問請求。各接收方、欄位與觸發方式見「第三方資訊收集清單」。\n\n接收方可能根據其基礎設施及你的配置，在裝置所在國家或地區以外處理或儲存資料。Lyra Code 未設定集中儲存應用本地資料的雲服務，預設不透過專案維護者的中轉伺服器轉發模型和遠端服務請求。開啟 GitHub 加速後，加速服務會接收被轉發的請求。處理地域和儲存期限以各接收方公佈的規則為準。維護者不出售個人資訊，也不常規轉讓或公開披露應用私有資料。依法必須披露時，維護者可在法定範圍內向有權機關提供其實際持有的資訊。你選擇分享、公開發布或備份的目的地可以保留副本。贊助 QR 碼在應用程式內本機顯示。若在微信掃碼付款，付款資訊由微信支付處理，應用程式不會收到付款結果。"</item>
+        <item>"應用將模型上下文和鑑權憑據傳送給你選擇的模型服務商。帳號請求發往 OpenAI、DeepSeek 或你填寫的 New API 站點。搜尋詞、網頁請求發往對應的搜尋引擎或網站。郵件傳送給你配置的郵件伺服器和指定收件人。MCP 呼叫、遠端命令、上傳檔案與 WebDAV 備份傳送到你配置的伺服器。已執行的本機服務向連線的客戶端返回其請求的內容。更新、開發者牆和下載主機收到相應資源的訪問請求。各接收方、欄位與觸發方式見「第三方資訊收集清單」。\n\n接收方可能根據其基礎設施及你的配置，在裝置所在國家或地區以外處理或儲存資料。Claude Code 未設定集中儲存應用本地資料的雲服務，預設不透過專案維護者的中轉伺服器轉發模型和遠端服務請求。開啟 GitHub 加速後，加速服務會接收被轉發的請求。處理地域和儲存期限以各接收方公佈的規則為準。維護者不出售個人資訊，也不常規轉讓或公開披露應用私有資料。依法必須披露時，維護者可在法定範圍內向有權機關提供其實際持有的資訊。你選擇分享、公開發布或備份的目的地可以保留副本。贊助 QR 碼在應用程式內本機顯示。若在微信掃碼付款，付款資訊由微信支付處理，應用程式不會收到付款結果。"</item>
     </string-array>
     <string-array name="compliance_privacy_storage">
         <item>"五、儲存地域、儲存期限與到期處理"</item>
@@ -92,11 +92,11 @@
     </string-array>
     <string-array name="compliance_privacy_rights">
         <item>"七、查閱、複製、分享、更正、刪除與撤回"</item>
-        <item>"你可在應用檢視對話、個人資料、檔案及服務配置，複製或分享受支援的文字和檔案，也可透過備份匯出符合條件的記錄。修改資料、工作區檔案和服務設定，或在相應頁面刪除對話、快取、檔案和配置。可透過停用功能、退出帳號、關閉定時任務，或撤回 Android 權限及特殊存取授權來撤回對應的可選同意。撤回後應用停止基於該授權的新處理。\n\n如需徹底清除應用私有資料及首次使用同意記錄，可在「Android 設定 → 應用 → Lyra Code → 儲存」清除儲存，或解除安裝應用。共享檔案、匯出備份和遠端副本須在對應位置另行刪除。第三方令牌可向服務商撤銷，遠端記錄或帳號的刪除可向服務商申請。對維護者實際持有的個人資訊，你可提出查閱、複製、更正、刪除及解釋請求，也可透過本頁聯絡渠道投訴。請僅提交處理請求所需的資訊。"</item>
+        <item>"你可在應用檢視對話、個人資料、檔案及服務配置，複製或分享受支援的文字和檔案，也可透過備份匯出符合條件的記錄。修改資料、工作區檔案和服務設定，或在相應頁面刪除對話、快取、檔案和配置。可透過停用功能、退出帳號、關閉定時任務，或撤回 Android 權限及特殊存取授權來撤回對應的可選同意。撤回後應用停止基於該授權的新處理。\n\n如需徹底清除應用私有資料及首次使用同意記錄，可在「Android 設定 → 應用 → Claude Code → 儲存」清除儲存，或解除安裝應用。共享檔案、匯出備份和遠端副本須在對應位置另行刪除。第三方令牌可向服務商撤銷，遠端記錄或帳號的刪除可向服務商申請。對維護者實際持有的個人資訊，你可提出查閱、複製、更正、刪除及解釋請求，也可透過本頁聯絡渠道投訴。請僅提交處理請求所需的資訊。"</item>
     </string-array>
     <string-array name="compliance_privacy_children">
         <item>"八、未成年人保護"</item>
-        <item>"Lyra Code 是通用開發工具。未成年人請在父母或其他監護人指導下使用。不滿十四周歲的兒童，在使用會處理其個人資訊的功能前，須取得父母或其他監護人同意。應用未設定年齡驗證或兒童專用帳號。監護人可管理 Android 權限、停用已連線的服務、刪除本地記錄，也可聯絡維護者要求刪除其持有的兒童個人資訊。請勿向模型、網站或遠端伺服器提交兒童證件、聯絡方式、學校及位置。"</item>
+        <item>"Claude Code 是通用開發工具。未成年人請在父母或其他監護人指導下使用。不滿十四周歲的兒童，在使用會處理其個人資訊的功能前，須取得父母或其他監護人同意。應用未設定年齡驗證或兒童專用帳號。監護人可管理 Android 權限、停用已連線的服務、刪除本地記錄，也可聯絡維護者要求刪除其持有的兒童個人資訊。請勿向模型、網站或遠端伺服器提交兒童證件、聯絡方式、學校及位置。"</item>
     </string-array>
     <string-array name="compliance_privacy_changes">
         <item>"九、政策更新"</item>
@@ -104,7 +104,7 @@
     </string-array>
     <string-array name="compliance_permission_control">
         <item>"管理權限"</item>
-        <item>"可前往「設定 → 應用權限」或「Android 設定 → 應用 → Lyra Code → 權限／特殊應用權限」。無障礙、Shizuku、Root 和 Termux 授權還可由對應的 Android 服務或授權應用管理。"</item>
+        <item>"可前往「設定 → 應用權限」或「Android 設定 → 應用 → Claude Code → 權限／特殊應用權限」。無障礙、Shizuku、Root 和 Termux 授權還可由對應的 Android 服務或授權應用管理。"</item>
     </string-array>
     <string-array name="compliance_info_settings">
         <item>"首次同意與設定"</item>
@@ -377,7 +377,7 @@
     </string-array>
     <string-array name="compliance_third_local">
         <item>"內建開源庫"</item>
-        <item>"AndroidX、OkHttp、Media3、Sora Editor、JSch、JLaTeXMath、Shizuku API、Lyra X11 的貢獻者"</item>
+        <item>"AndroidX、OkHttp、Media3、Sora Editor、JSch、JLaTeXMath、Shizuku API、Claude X11 的貢獻者"</item>
         <item>"介面、聯網、播放、編輯、SSH、渲染與本機系統整合"</item>
         <item>"應用不會向庫作者單獨傳送欄位"</item>
         <item>"本機呼叫庫。聯網操作按下表各自目的地傳送"</item>
@@ -498,7 +498,7 @@
     </string-array>
     <string-array name="compliance_third_release_hosts">
         <item>"更新清單、開發者牆及 GitHub 加速"</item>
-        <item>"Lyra Code 專案（lyracode.app）、下載地址運營者及啟用的加速服務方"</item>
+        <item>"Claude Code 專案（github.com/Oxai666/MoMo-Code）、下載地址運營者及啟用的加速服務方"</item>
         <item>"讀取版本、獲取 APK 和貢獻者資料，以及轉發 GitHub 下載"</item>
         <item>"IP 位址、時間、請求頭、資源網址及 APK 下載客戶端版本號"</item>
         <item>"檢查更新、開啟開發者牆、手動下載或測試時傳送。啟用加速後可經其線路轉發"</item>
@@ -521,7 +521,7 @@
     </string-array>
     <string-array name="compliance_third_links">
         <item>"專案外鏈和社群平臺"</item>
-        <item>"Lyra Code 專案及開發者牆連結指向的網站營運者"</item>
+        <item>"Claude Code 專案及開發者牆連結指向的網站營運者"</item>
         <item>"檢視專案資料、文件或貢獻者頁面"</item>
         <item>"目標地址、瀏覽器請求頭、IP 位址、Cookie 及在站點提交的內容"</item>
         <item>"點選連結時交給瀏覽器或目標應用"</item>
@@ -585,7 +585,7 @@
     <string-array name="compliance_perm_accessibility">
         <item>"Android 裝置互動"</item>
         <item>"讀取可訪問視窗內容，執行經授權的手勢和操作，按需為當前任務截圖"</item>
-        <item>"開啟 Lyra Code 無障礙服務。系統使用 BIND_ACCESSIBILITY_SERVICE 繫結"</item>
+        <item>"開啟 Claude Code 無障礙服務。系統使用 BIND_ACCESSIBILITY_SERVICE 繫結"</item>
     </string-array>
     <string-array name="compliance_perm_biometric">
         <item>"裝置互動完全權限"</item>
@@ -620,8 +620,8 @@
         <item>"微信支付贊助"</item>
         <item>"微信支付／財付通"</item>
         <item>"自願贊助開發"</item>
-        <item>"付款帳號、金額、交易記錄和裝置資訊由支付方處理。Lyra Code 不會收到交易資訊。"</item>
-        <item>"僅在你透過微信掃描 QR 碼並付款時由微信支付處理。Lyra Code 在本機顯示或匯出公開 QR 碼。"</item>
+        <item>"付款帳號、金額、交易記錄和裝置資訊由支付方處理。Claude Code 不會收到交易資訊。"</item>
+        <item>"僅在你透過微信掃描 QR 碼並付款時由微信支付處理。Claude Code 在本機顯示或匯出公開 QR 碼。"</item>
     </string-array>
     <string-array name="compliance_third_deepseek_web">
         <item>"DeepSeek Search／Fetch"</item>

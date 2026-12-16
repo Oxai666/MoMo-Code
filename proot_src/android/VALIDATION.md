@@ -1,4 +1,4 @@
-# Lyra .8 validation (2026-11-30)
+# Claude .8 validation (2026-11-30)
 
 Fresh Android API 24 builds from the application source mirror reproduced
 both packaged executable/loader pairs byte-for-byte with NDK 29.0.14206865.
@@ -13,7 +13,7 @@ socket cleanup, signal exit status 143 and sibling-loader discovery. The
 kernel and app policy limited namespace-map reads, memfd reopens and the
 outer-filter statx check. ARM64 execution was not tested on a device.
 
-# Lyra .7 validation (2026-11-20)
+# Claude .7 validation (2026-11-20)
 
 The NDK API 24 build of both ARM64 and x86_64 executable/loader pairs
 produced identical SHA-256 hashes from the checkout and the application
@@ -35,7 +35,7 @@ policy skips for namespace maps, memfd reopens and trapped statx. In the
 separate adb shell context, the general harness stopped at the Unix socket
 bind under shell SELinux policy.
 
-# Lyra .6 validation (2026-10-29)
+# Claude .6 validation (2026-10-29)
 
 ## Source integration and compatibility
 
@@ -46,7 +46,7 @@ separate main history. AGENTS.md retains its existing main content under
 the local contributor policy; its instruction-only upstream change is not
 applied. No upstream runtime or test change is omitted.
 
-Runtime sources match b27d81a except for the two pre-existing Lyra patches:
+Runtime sources match b27d81a except for the two pre-existing Claude patches:
 external-loader lookup in src/execve/enter.c and Bionic's string.h include
 in src/extension/ashmem_memfd/ashmem_memfd.c. The Android source list still
 covers every runtime translation unit. Launch arguments and rootfs storage
@@ -62,7 +62,7 @@ All 16 helper programs compile for both ABIs at test API 28.
 
 Both arm64-v8a and x86_64 build with NDK 29.0.14206865, Clang 21,
 CMake 3.22.1, Ninja, Android API 24, -O2 and static talloc 2.5.0.
-Version: `5.1.107.100-lyra.6`.
+Version: `5.1.107.100-claude.6`.
 
 ELF inspection confirms the expected ELF64 architectures, PIE executables
 using Bionic linker64 with only libc.so as a dynamic dependency, static
@@ -80,10 +80,10 @@ four packaged files byte-for-byte:
 
 ## Runtime and application checks
 
-The installed Lyra debug APK passes test-runtime.ps1 -RunAs on an x86_64
+The installed Claude debug APK passes test-runtime.ps1 -RunAs on an x86_64
 Android API 37 emulator, kernel 6.12.58, with 16 KB pages. Installed native
 library hashes are checked against dist before execution. Both seccomp and
-no-seccomp modes finish with LYRA6_UPSTREAM_REGRESSIONS_OK; sibling-loader
+no-seccomp modes finish with CLAUDE6_UPSTREAM_REGRESSIONS_OK; sibling-loader
 discovery finishes with SIBLING_LOADER_OK.
 
 The existing hard-link execution, execveat, O_NOFOLLOW/O_PATH, fork/vfork,

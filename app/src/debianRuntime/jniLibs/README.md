@@ -50,7 +50,7 @@ and signal exit status.
 
 ## Binary provenance
 
-- Version: `5.1.107.100-lyra.8`
+- Version: `5.1.107.100-claude.8`
 - NDK: `29.0.14206865`, Clang 21; CMake 3.22.1, Ninja
 - Targets: `aarch64-linux-android24`, `x86_64-linux-android24`
 - Static dependency: vendored talloc 2.5.0

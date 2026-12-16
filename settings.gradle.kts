@@ -23,9 +23,9 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Lyra Code"
+rootProject.name = "Claude Code"
 include(":app")
-include(":lyra_x11")
+include(":claude_x11")
 include(":jlatexmath")
 project(":jlatexmath").projectDir = file("third_party/jlatexmath")
  

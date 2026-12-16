@@ -227,7 +227,7 @@ function localizeStatic(root=document) {
     for (const node of root.querySelectorAll(`[data-i18n-${attribute}]`)) node.setAttribute(attribute,t(node.getAttribute(`data-i18n-${attribute}`)));
   }
   document.documentElement.lang=interfaceLanguage;
-  document.title=`Lyra Code · ${t('网页访问')}`;
+  document.title=`Claude Code · ${t('网页访问')}`;
 }
 function setInterfaceLocale(locale) {
   const next=['zh-CN','zh-TW','en'].includes(locale?.language) ? locale.language : 'en';

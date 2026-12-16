@@ -1,4 +1,4 @@
-/* Lyra chart renderer. Model-authored values are parsed as data, never evaluated. */
+/* Claude chart renderer. Model-authored values are parsed as data, never evaluated. */
 (function () {
   'use strict';
   var host = document.getElementById('chart');
@@ -12,7 +12,7 @@
   function reportError(error) {
     var message = String(error && error.message || error).slice(0, 2000);
     host.textContent = message;
-    if (window.LyraChart) window.LyraChart.failed(message);
+    if (window.ClaudeChart) window.ClaudeChart.failed(message);
   }
 
   function svgText() {
@@ -52,7 +52,7 @@
 
   function reportReady() {
     ready = true;
-    if (window.LyraChart) window.LyraChart.ready(viewport.getBoundingClientRect().height);
+    if (window.ClaudeChart) window.ClaudeChart.ready(viewport.getBoundingClientRect().height);
   }
 
   // Inline cards show the entire diagram in a compact viewport. Keep the
@@ -118,12 +118,12 @@
   }
 
   // Called only by the native save action. Large exports cross the bridge once.
-  window.lyraExport = async function (format) {
+  window.claudeExport = async function (format) {
     try {
       if (!ready) throw new Error('Chart has not finished rendering.');
       var image = svgText();
       if (format === 'svg') {
-        window.LyraChart.exported('svg', image.text);
+        window.ClaudeChart.exported('svg', image.text);
         return;
       }
       if (format !== 'png') throw new Error('Unsupported export format.');
@@ -139,18 +139,18 @@
         context.fillStyle = background;
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(img, 0, 0, canvas.width, canvas.height);
-        window.LyraChart.exported('png', canvas.toDataURL('image/png').split(',')[1]);
+        window.ClaudeChart.exported('png', canvas.toDataURL('image/png').split(',')[1]);
       } finally { URL.revokeObjectURL(url); }
     } catch (error) {
-      if (window.LyraChart) window.LyraChart.exportFailed(String(error && error.message || error));
+      if (window.ClaudeChart) window.ClaudeChart.exportFailed(String(error && error.message || error));
     }
   };
 
   async function render() {
     if (payload.engine === 'circuit') {
-      var circuit = LyraCircuit.render(JSON.parse(payload.source), { dark: payload.dark, title: payload.title });
+      var circuit = ClaudeCircuit.render(JSON.parse(payload.source), { dark: payload.dark, title: payload.title });
       host.replaceChildren(circuit);
-      LyraCircuit.fit(circuit);
+      ClaudeCircuit.fit(circuit);
       var circuitBox = circuit.viewBox.baseVal;
       diagramSize = { width: circuitBox.width, height: circuitBox.height };
       circuit.style.width = payload.fullscreen ? '100%' : circuitBox.width + 'px';
@@ -169,7 +169,7 @@
         flowchart: { htmlLabels: false, useMaxWidth: true },
         secure: ['secure', 'securityLevel', 'startOnLoad', 'maxTextSize', 'maxEdges', 'htmlLabels', 'suppressErrorRendering']
       });
-      var result = await mermaid.render('lyra-diagram', payload.source);
+      var result = await mermaid.render('claude-diagram', payload.source);
       host.innerHTML = result.svg;
       host.querySelectorAll('a').forEach(function (element) { element.removeAttribute('href'); element.removeAttribute('xlink:href'); });
       var svg = host.querySelector('svg');

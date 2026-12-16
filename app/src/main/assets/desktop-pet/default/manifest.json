@@ -1,9 +1,9 @@
 {
   "apiVersion": 2,
-  "id": "lyra.circle",
-  "name": "Lyra Circle",
+  "id": "claude.circle",
+  "name": "Claude Circle",
   "version": "1.0.0",
-  "author": "Lyra Code",
+  "author": "Claude Code",
   "entry": "scripts/main.js",
   "config": "config.toml",
   "controls": []

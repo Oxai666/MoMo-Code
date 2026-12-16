@@ -1,10 +1,10 @@
 # RikkaHub PRoot recovery binaries
 
 These files are retained as an unpackaged recovery reference. Gradle does not
-include this source-set directory in Lyra Code APKs.
+include this source-set directory in Claude Code APKs.
 
 PRoot copyright remains with STMicroelectronics and its contributors. These
-object-code files are GPL-2.0-or-later; Lyra's distribution selects GPLv3. The
+object-code files are GPL-2.0-or-later; Claude's distribution selects GPLv3. The
 corresponding-source chain is Soffd/proot, termux/proot, and proot-me/proot.
 
 Source snapshot:

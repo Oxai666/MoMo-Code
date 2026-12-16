@@ -1,7 +1,7 @@
 # Android ARM64 and x86_64 build
 
 This CMake build produces an executable PRoot ELF and its freestanding loader
-with the `.so` names expected by Lyra's Android native-library packaging:
+with the `.so` names expected by Claude's Android native-library packaging:
 
 - `dist/libproot_exec.so`
 - `dist/libproot_loader.so`
@@ -30,7 +30,7 @@ There is no compiled package-specific or Termux fallback path. A missing loader
 produces an explicit error instead of silently attempting another package's
 private directory.
 
-## Dual-ABI build (Lyra .6)
+## Dual-ABI build (Claude .6)
 
 From the checkout root:
 
@@ -86,10 +86,10 @@ The .4 build adds all nine October upstream commits to main, in order:
 
 Android CMake links the external ARM64 loader at the new LOADER_ADDRESS from
 src/arch.h; the x86_64 address is unchanged. The embedded runtime version is
-`5.1.107.100-lyra.6`. The Lyra external-loader lookup, API 24 baseline and
+`5.1.107.100-claude.6`. The Claude external-loader lookup, API 24 baseline and
 static talloc are preserved. No app launch arguments need to change.
 
-## Lyra .5 upstream integration (2026-10-19)
+## Claude .5 upstream integration (2026-10-19)
 
 All 21 commits from `9688d01` through `e2d843e`, inclusive, are applied on
 main in upstream order. The complete SHA list is in UPSTREAM_COMMITS.md.
@@ -98,14 +98,14 @@ memory allocation through memfd, statx group mapping, and raw fork fallback
 under Android's outer seccomp policy, including child register restoration.
 It also carries the upstream USERLAND metadata fixes for chmod, ACLs, chown,
 statx, empty-path fstatat, renameat2 and orphaned records. USERLAND stays
-disabled, as in the previous Lyra packages; enabling it would change the
+disabled, as in the previous Claude packages; enabling it would change the
 rootfs metadata format and is outside this integration.
 
 Both ABI pairs retain the external-loader lookup, fixed loader addresses,
 API 24 baseline, static talloc and 16 KB ELF alignment. The loader sources are
 unchanged, so the rebuilt loader hashes are identical to the .4 packages.
 
-## Lyra .6 upstream integration (2026-10-29)
+## Claude .6 upstream integration (2026-10-29)
 
 The merge integrates all 40 upstream commits from `8bf810c` through
 `b27d81a`, inclusive. See UPSTREAM_COMMITS.md for their full ordered SHAs
@@ -120,20 +120,20 @@ listings, statx permission preservation under outer seccomp, command-path
 lookup, failed-startup cleanup, long Unix-socket alias cleanup, dead-child
 registration, PID reuse and execve from a non-leader thread.
 
-Version: `5.1.107.100-lyra.6`. External-loader discovery, both fixed loader
+Version: `5.1.107.100-claude.6`. External-loader discovery, both fixed loader
 addresses, Android API 24, static talloc, 16 KB alignment and disabled
 USERLAND/libandroid-shmem are preserved. Runtime sources match master
-except for the two pre-existing Lyra external-loader/Bionic adaptations.
+except for the two pre-existing Claude external-loader/Bionic adaptations.
 The Android harness now uses upstream helpers for threaded exec, statx,
 getdents, link, renameat2 and Unix sockets in both seccomp modes.
 
-## Lyra .7 upstream integration (2026-11-20)
+## Claude .7 upstream integration (2026-11-20)
 
 The six master commits through `3c6912e` fix descriptor names after dup,
 mount namespace isolation, chroot path translation and binding lifetimes.
-The package uses the Lyra external loader on both Android ABIs.
+The package uses the Claude external loader on both Android ABIs.
 
-## Lyra .8 upstream integration (2026-11-30)
+## Claude .8 upstream integration (2026-11-30)
 
 The 42 master commits through `c0b2d09` update mount and chroot emulation,
 netlink descriptor tracking, Unix socket paths, simulated hard links and
@@ -150,13 +150,13 @@ or newer (Bionic's posix_spawn helper requires API 28; PRoot still targets 24):
   -Adb G:/sdk/platform-tools/adb.exe -Serial emulator-5554
 ```
 
-For current Android SELinux policies, use an installed debuggable Lyra APK
+For current Android SELinux policies, use an installed debuggable Claude APK
 containing these exact binaries and PowerShell 7:
 
 ```powershell
 ./android/test-runtime.ps1 -NdkPath "$env:ANDROID_HOME/ndk/29.0.14206865" `
   -Adb "$env:ANDROID_HOME/platform-tools/adb.exe" -Serial emulator-5554 `
-  -RunAs com.yukisoffd.lyracode.debug
+  -RunAs com.claudecode.android.debug
 ```
 
 RunAs copies helpers into an isolated application directory and executes the
@@ -165,7 +165,7 @@ This tests the application seccomp and SELinux context; adb shell may be denied
 permission to create named Unix sockets in its temporary directory.
 
 The script builds upstream helpers and Android regression helpers for the device
-ABI, and tests the built binaries in a unique `/data/local/tmp/lyra-proot-*`
+ABI, and tests the built binaries in a unique `/data/local/tmp/claude-proot-*`
 directory. It checks simulated hard-link execution (directly, through a symlink,
 from a shell, and via execveat), O_NOFOLLOW/O_PATH descriptor names, fork, vfork,
 system, 80 concurrent posix_spawn calls across four threads, and sibling-loader

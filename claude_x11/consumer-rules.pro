@@ -1,0 +1,1 @@
+-keep class com.claudecode.x11.nativebackend.NativeDisplay { *; }

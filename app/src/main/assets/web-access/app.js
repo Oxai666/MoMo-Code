@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let token = sessionStorage.getItem('lyra-web-token') || '', state = null, tab = 'prompts', historyTab = 'project', polling = false, busy = false, uploading = false, connected = false;
+let token = sessionStorage.getItem('claude-web-token') || '', state = null, tab = 'prompts', historyTab = 'project', polling = false, busy = false, uploading = false, connected = false;
 let lastMessages = '', lastHistory = '', lastInteraction = '', settingsFingerprint = '', toastTimer, workspaces = [], workspaceStack = [], needsStoragePermission = false;
 let lastStateRequest = 0, stateRenderFrame = 0;
 const drafts = new Map();
@@ -29,7 +29,7 @@ function showLogin(error = '') { connected = false; $('settings').close(); $('di
 async function api(path, options = {}) {
   const response = await fetch(path, {...options, headers:{...options.headers, Authorization:`Bearer ${token}`}, cache:'no-store'});
   const data = await response.json();
-  if (!response.ok) { if (response.status === 401) { sessionStorage.removeItem('lyra-web-token'); showLogin(t(data.error)); } throw new Error(t(data.error) || `HTTP ${response.status}`); }
+  if (!response.ok) { if (response.status === 401) { sessionStorage.removeItem('claude-web-token'); showLogin(t(data.error)); } throw new Error(t(data.error) || `HTTP ${response.status}`); }
   return data;
 }
 async function action(actionName, args = {}, refresh = true) {
@@ -239,8 +239,8 @@ async function uploadFiles(files) {
   } catch (e) { message(e.message); }
   finally { uploading = false; $('upload-status').textContent = ''; $('file-input').value = ''; render(); }
 }
-$('login-form').addEventListener('submit', e => { e.preventDefault(); token = $('token').value.trim(); safe(async () => { await sync(); if (connected) { sessionStorage.setItem('lyra-web-token',token); $('token').value = ''; } }); });
-$('logout').addEventListener('click', () => { sessionStorage.removeItem('lyra-web-token'); token = ''; state = null; showLogin(); });
+$('login-form').addEventListener('submit', e => { e.preventDefault(); token = $('token').value.trim(); safe(async () => { await sync(); if (connected) { sessionStorage.setItem('claude-web-token',token); $('token').value = ''; } }); });
+$('logout').addEventListener('click', () => { sessionStorage.removeItem('claude-web-token'); token = ''; state = null; showLogin(); });
 $('new-chat').addEventListener('click', () => safe(async () => { await action('new'); selectHistory('normal'); closeSidebar(); }));
 $('history-search').addEventListener('input',renderHistory);
 function selectHistory(next) {
@@ -360,6 +360,6 @@ function acceptState(next) {
   if($('connection').innerHTML!==connectionHtml)$('connection').innerHTML=connectionHtml;
   scheduleStateRender();
 }
-const stateStream = createStateStream({getToken:()=>token,accept:acceptState,unauthorized:error=>{sessionStorage.removeItem('lyra-web-token');token='';showLogin(t(error));}});
+const stateStream = createStateStream({getToken:()=>token,accept:acceptState,unauthorized:error=>{sessionStorage.removeItem('claude-web-token');token='';showLogin(t(error));}});
 const reasoningControl = createReasoningControl({commit:value => action('reasoning',{value}),fail:error => message(error.message)});
 safe(async () => { await syncLoginLocale(); if (token) await sync(); }); poll();

@@ -87,11 +87,11 @@ tasks.withType<Test>().configureEach {
     val tokenizerAsset = generateTokenizerAssets.flatMap { it.outputDirectory.file("deepseek-v4.bin") }
     dependsOn(generateTokenizerAssets)
     inputs.file(tokenizerAsset)
-    systemProperty("lyra.tokenizerAsset", tokenizerAsset.get().asFile.absolutePath)
+    systemProperty("claude.tokenizerAsset", tokenizerAsset.get().asFile.absolutePath)
 }
 
 // Ship one universal APK for now; per-ABI outputs remain available on demand.
-val enableAbiSplits = providers.gradleProperty("lyra.abiSplits").orNull?.toBooleanStrict() ?: false
+val enableAbiSplits = providers.gradleProperty("claude.abiSplits").orNull?.toBooleanStrict() ?: false
 val packagedAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
 
 val bundledProotRuntimeDir = layout.projectDirectory.dir("src/debianRuntime/jniLibs")
@@ -103,11 +103,11 @@ val bundledProotRuntimeHashes = mapOf(
 )
 
 android {
-    namespace = "com.yukisoffd.lyracode"
+    namespace = "com.claudecode.android"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.yukisoffd.lyracode"
+        applicationId = "com.claudecode.android"
         minSdk = 26
         targetSdk = 37
         versionCode = 94
@@ -122,13 +122,13 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
-            "LYRA_UPDATE_MANIFEST_URL",
-            "\"${providers.gradleProperty("lyra.updateManifestUrl").orNull.orEmpty()}\"",
+            "CLAUDE_UPDATE_MANIFEST_URL",
+            "\"${providers.gradleProperty("claude.updateManifestUrl").orNull.orEmpty()}\"",
         )
         buildConfigField(
             "String",
-            "LYRA_DEVELOPER_WALL_URL",
-            groovy.json.JsonOutput.toJson(providers.gradleProperty("lyra.developerWallUrl").orNull.orEmpty()),
+            "CLAUDE_DEVELOPER_WALL_URL",
+            groovy.json.JsonOutput.toJson(providers.gradleProperty("claude.developerWallUrl").orNull.orEmpty()),
         )
     }
 
@@ -169,7 +169,7 @@ android {
             isEnable = enableAbiSplits
             reset()
             include(*packagedAbis.toTypedArray())
-            isUniversalApk = providers.gradleProperty("lyra.universalApk").orNull?.toBooleanStrict() ?:true
+            isUniversalApk = providers.gradleProperty("claude.universalApk").orNull?.toBooleanStrict() ?:true
         }
     }
     compileOptions {
@@ -202,7 +202,7 @@ android {
             assets.directories.add("src/test/resources")
         }
         getByName("main") {
-            kotlin.directories.add(rootProject.file("lyra_x11/host/java").absolutePath)
+            kotlin.directories.add(rootProject.file("claude_x11/host/java").absolutePath)
             kotlin.directories.add("src/debianRuntime/java")
             res.directories.add("src/debianRuntime/res")
             jniLibs.directories.add("src/debianRuntime/jniLibs")
@@ -250,7 +250,7 @@ val verifyBundledProotRuntime by tasks.registering {
 tasks.named("preBuild").configure { dependsOn(verifyBundledProotRuntime) }
 
 dependencies {
-    implementation(project(":lyra_x11"))
+    implementation(project(":claude_x11"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.activity.compose)

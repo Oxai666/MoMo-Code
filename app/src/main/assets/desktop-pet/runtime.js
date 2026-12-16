@@ -11,7 +11,7 @@ function files(directory = '') {
   return boot.files.filter(path => path.startsWith(prefix)).sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
 }
 function report(error) {
-  console.error('Lyra pet:', error);
+  console.error('Claude pet:', error);
   const root = document.getElementById('pet-root');
   root.textContent = '!';
   root.style.cssText = 'width:92%;height:92%;margin:4%;border-radius:50%;background:#5376B9;color:white;display:grid;place-items:center;font:32px sans-serif';
@@ -61,15 +61,15 @@ const api = Object.freeze({
   root: document.getElementById('pet-root'), manifest: Object.freeze(boot.manifest), asset, files, createSprite, audio,
   get config() { return config; }, get state() { return state; },
   json: async path => { const response = await fetch(asset(path)); if (!response.ok) throw new Error('Cannot load ' + path); return response.json(); },
-  emit: (type, data = {}) => LyraPetHost.postMessage(JSON.stringify({type, data})),
+  emit: (type, data = {}) => ClaudePetHost.postMessage(JSON.stringify({type, data})),
   on: callback => { listeners.add(callback); return () => listeners.delete(callback); }
 });
-window.lyraPet = api;
+window.claudePet = api;
 function dispatch(detail) {
   try { lifecycle.onEvent(detail.type, detail.data, api); } catch (error) { report(error); }
   for (const listener of listeners) { try { listener(detail); } catch (error) { console.error(error); } }
 }
-addEventListener('lyrapet', ({detail}) => {
+addEventListener('claudepet', ({detail}) => {
   if (detail.type === 'config') config = Object.freeze(detail.data);
   if (detail.type === 'state') state = Object.freeze(detail.data);
   if (detail.type === 'pointerdown') {
@@ -83,7 +83,7 @@ function destroy() {
   try { lifecycle?.unmount?.(api); } finally { for (const stop of [...disposables]) stop(); listeners.clear(); }
 }
 addEventListener('pagehide', destroy);
-window.__lyraDispose = destroy;
+window.__claudeDispose = destroy;
 try {
   lifecycle = (await import(asset(boot.manifest.entry))).default;
   if (!lifecycle || ['mount','onEvent','unmount'].some(key => typeof lifecycle[key] !== 'function')) throw new Error('Entry must export default { mount, onEvent, unmount }');
