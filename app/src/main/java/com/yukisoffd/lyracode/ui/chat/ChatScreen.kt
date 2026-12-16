@@ -1,7 +1,5 @@
 package com.yukisoffd.lyracode
 
-import com.yukisoffd.lyracode.plugins.PluginContentOutlet
-
 import com.yukisoffd.lyracode.widgets.WidgetHost
 import android.Manifest
 import android.app.Activity
@@ -38,19 +36,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -78,14 +70,10 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.ContentScale
@@ -241,76 +229,11 @@ private fun Context.realDisplayHeightPx(): Int {
 }
 
 @Composable
-internal fun ChatBackdrop(
-    settings: AppSettings,
-    modifier: Modifier = Modifier,
-    extendBehindSystemBars: Boolean = false,
-) {
-    val background = MaterialTheme.colorScheme.background
-    val wallpaperPath = settings.chatBackgroundPath
-    val wallpaper = remember(wallpaperPath) {
-        wallpaperPath?.let { BitmapFactory.decodeFile(it)?.asImageBitmap() }
-    }
-    Box(modifier.background(background)) {
-        if (wallpaper != null) {
-            Image(
-                bitmap = wallpaper,
-                contentDescription = null,
-                modifier = Modifier.matchParentSize(),
-                contentScale = ContentScale.Crop,
-            )
-            val maskAlpha = 1f - settings.chatBackgroundMaskOpacity.coerceIn(0f, 1f)
-            Box(Modifier.matchParentSize().background(background.copy(alpha = maskAlpha)))
-            if (extendBehindSystemBars) {
-                val insets = mainActivityInsets()
-                Box(Modifier.matchParentSize().drawWithCache {
-                    val top = (insets.getTop(this) + 20.dp.toPx()).coerceAtMost(size.height / 2f)
-                    val bottom = (insets.getBottom(this) + 20.dp.toPx()).coerceAtMost(size.height / 2f)
-                    val tint = background.copy(alpha = 0.62f)
-                    val clear = background.copy(alpha = 0f)
-                    val topTint = Brush.verticalGradient(listOf(tint, clear), endY = top)
-                    val bottomTint = Brush.verticalGradient(listOf(clear, tint), startY = size.height - bottom, endY = size.height)
-                    onDrawBehind {
-                        drawRect(topTint, size = Size(size.width, top))
-                        drawRect(bottomTint, topLeft = Offset(0f, size.height - bottom), size = Size(size.width, bottom))
-                    }
-                })
-            }
-        }
-    }
-}
-
-private fun Modifier.fadeChatScrollEdges(state: LazyListState): Modifier = graphicsLayer {
-    compositingStrategy = if (state.canScrollBackward || state.canScrollForward) {
-        CompositingStrategy.Offscreen
-    } else {
-        CompositingStrategy.Auto
-    }
-}.drawWithCache {
-    val edge = 14.dp.toPx().coerceAtMost(size.height / 2f)
-    val topFade = Brush.verticalGradient(listOf(Color.Transparent, Color.Black), endY = edge)
-    val bottomFade = Brush.verticalGradient(
-        listOf(Color.Black, Color.Transparent), startY = size.height - edge, endY = size.height,
-    )
-    onDrawWithContent {
-        drawContent()
-        if (edge > 0 && state.canScrollBackward) {
-            drawRect(topFade, size = Size(size.width, edge), blendMode = BlendMode.DstIn)
-        }
-        if (edge > 0 && state.canScrollForward) {
-            drawRect(bottomFade, topLeft = Offset(0f, size.height - edge),
-                size = Size(size.width, edge), blendMode = BlendMode.DstIn)
-        }
-    }
-}
-
-@Composable
 internal fun ChatScreen(
     controller: ChatController,
     settings: AppSettings,
     termuxExecutor: TermuxExecutor,
     keyboardLiftPx: Int? = null,
-    edgeToEdge: Boolean = false,
 ) {
     val context = LocalContext.current
     var input by rememberSaveable { mutableStateOf("") }
@@ -450,7 +373,6 @@ internal fun ChatScreen(
         if (navigationRevealToken == token) navigationVisible = false
     }
     val conversation = controller.activeConversation()
-    val isSubAgent = conversation?.mode == ConversationStore.MODE_SUBAGENT
     val widgetHost = remember(conversation?.id, conversation?.workspaceUri, controller) {
         conversation?.let { chat ->
             WidgetHost(
@@ -460,11 +382,11 @@ internal fun ChatScreen(
         }
     }
     val isInterrupted = conversation?.status == ConversationStore.STATUS_INTERRUPTED
-    val showInterruptedAction = !isSubAgent && showContinueConversation(isInterrupted, runActiveForComposer, messageSnapshot.isNotEmpty())
+    val showInterruptedAction = showContinueConversation(isInterrupted, runActiveForComposer, messageSnapshot.isNotEmpty())
     // This is the declarative index of the final anchor, independent of the
     // previous LazyColumn measurement kept in listState.layoutInfo.
     val bottomAnchorIndex = renderItems.size + if (showInterruptedAction) 1 else 0
-    if (!isSubAgent && contextInfoOpen) {
+    if (contextInfoOpen) {
         ContextWindowInfoDialog(
             controller = controller,
             settings = settings,
@@ -508,7 +430,7 @@ internal fun ChatScreen(
             },
         )
     }
-    if (!isSubAgent && attachmentMenuOpen) {
+    if (attachmentMenuOpen) {
         AttachmentActionBottomSheet(
             controller = controller,
             settings = settings,
@@ -561,23 +483,39 @@ internal fun ChatScreen(
         }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val chatBackground = remember(settings.chatBackgroundPath) {
+        settings.chatBackgroundPath
+            ?.let { path -> BitmapFactory.decodeFile(path)?.asImageBitmap() }
+    }
+    val chatBackgroundMaskAlpha = 1f - settings.chatBackgroundMaskOpacity.coerceIn(0f, 1f)
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
         // Leave room for messages and the composer even on short windows.
         val changesListMaxHeight = (maxHeight * 0.3f).coerceAtMost(240.dp)
-        if (!edgeToEdge) ChatBackdrop(settings, Modifier.matchParentSize())
-        val bottomInsets = if (edgeToEdge) {
-            Modifier.windowInsetsPadding(mainActivityInsets().only(WindowInsetsSides.Bottom))
-        } else Modifier
+        if (chatBackground != null) {
+            Image(
+                bitmap = chatBackground,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = chatBackgroundMaskAlpha)),
+            )
+        }
         Column(
             Modifier
                 .fillMaxSize()
-                .then(bottomInsets)
-                .padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TodoProgressPanel(settings, controller.activeConversationId.value, controller.todoItems)
-            ConversationChangesPanel(settings, controller.activeConversationId.value, messageSnapshot, changesListMaxHeight)
-        }
+        TodoProgressPanel(settings, controller.activeConversationId.value, controller.todoItems)
+        ConversationChangesPanel(settings, controller.activeConversationId.value, messageSnapshot, changesListMaxHeight)
         val isNearOutputEnd by remember {
             derivedStateOf {
                 val total = listState.layoutInfo.totalItemsCount
@@ -659,7 +597,6 @@ internal fun ChatScreen(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .fadeChatScrollEdges(listState)
                     .nestedScroll(remember(listState, controller.activeConversationId.value) {
                         object : NestedScrollConnection {
                             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -680,8 +617,7 @@ internal fun ChatScreen(
                         }
                     }),
                 contentPadding = PaddingValues(
-                    top = 8.dp,
-                    bottom = 8.dp + (if (keyboardShouldLiftOutput) keyboardLiftDp else 0.dp) +
+                    bottom = (if (keyboardShouldLiftOutput) keyboardLiftDp else 0.dp) +
                         (if (controller.pendingUserQuestion.value?.isMinimized == true) 64.dp else 0.dp),
                 ),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -701,8 +637,8 @@ internal fun ChatScreen(
                             widgetHost = widgetHost,
                             streamingAnimationMode = settings.streamingAnimationMode,
                             isStreaming = isRunning && item.message.id == messageSnapshot.lastOrNull { it.role == "assistant" }?.id,
-                            onEditAndRegenerate = if (isSubAgent) null else controller::editAndRegenerateUserMessage,
-                            onCreateBranch = if (isSubAgent) null else controller::createConversationBranch,
+                            onEditAndRegenerate = controller::editAndRegenerateUserMessage,
+                            onCreateBranch = controller::createConversationBranch,
                         )
                     }
                 }
@@ -755,39 +691,10 @@ internal fun ChatScreen(
                 )
             }
         }
-        val statusLine = if (isSubAgent) {
-            when (conversation?.status) {
-                ConversationStore.STATUS_RUNNING -> controller.status.value
-                ConversationStore.STATUS_INTERRUPTED -> uiText(R.string.status_interrupted)
-                else -> uiText(R.string.status_done)
-            }
-        } else listOf(controller.status.value, controller.uploadingStatus.value, actionStatus)
+        val statusLine = listOf(controller.status.value, controller.uploadingStatus.value, actionStatus)
             .filter { it.isNotBlank() && it != uiText(R.string.status_done) }
             .joinToString(" ")
-        ConversationDock(status = statusLine, liftPx = if (isSubAgent) 0 else resolvedKeyboardLiftPx) {
-            if (isSubAgent) return@ConversationDock
-            val children = controller.visibleSubAgents()
-            if (children.isNotEmpty()) {
-                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 156.dp)) {
-                    items(children, key = { it.id }) { child ->
-                        val state = when (child.status) {
-                            ConversationStore.STATUS_RUNNING -> uiText(R.string.ui_generating)
-                            ConversationStore.STATUS_INTERRUPTED -> uiText(R.string.status_interrupted)
-                            else -> uiText(R.string.status_done)
-                        }
-                        Column(Modifier.fillMaxWidth().clickable { controller.selectConversation(child.id) }
-                            .padding(horizontal = 12.dp, vertical = 6.dp)) {
-                            Text(
-                                "${uiText(R.string.label_sub_agent_short)} · ${child.model} · $state",
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                            Text(child.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                }
-            }
+        ConversationDock(status = statusLine, liftPx = resolvedKeyboardLiftPx) {
             Card(
                 Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(28.dp),
@@ -837,46 +744,32 @@ internal fun ChatScreen(
                     if (pendingUploads.isNotEmpty()) {
                         PendingUploadStrip(pendingUploads, onRemove = controller::removePendingUpload)
                     }
-                    PluginContentOutlet(
-                        "chat.composer",
-                        hostActions = mapOf(
-                            "send" to { values ->
-                                if (composerEditable) {
-                                    input = values.optString("message", input)
-                                    val sendable = composerHasSendableContent(input, pendingUploads.size, selectedWorkspaceFiles.size)
-                                    submit(composerSendAction(sendable, controller.isActiveConversationBusy(), featureEnabled))
-                                }
-                            },
-                            "stop" to { controller.stopActive() },
-                        ),
-                    ) {
-                        ChatMessageComposer(
-                            controller = controller,
-                            settings = settings,
-                            value = input,
-                            onValueChange = { input = it },
-                            enabled = composerEditable,
-                            canSend = canSend,
-                            isRunning = isRunning,
-                            stopVisible = runActiveForComposer,
-                            sendWhileRunning = featureEnabled,
-                            sendAction = sendAction,
-                            onOpenMenu = {
-                                attachmentMenuPage = "root"
-                                attachmentMenuOpen = !attachmentMenuOpen
-                            },
-                            onStop = { controller.stopActive() },
-                            onOpenReasoning = {
-                                attachmentMenuPage = "reasoning"
-                                attachmentMenuOpen = true
-                            },
-                            onOpenContextInfo = {
-                                controller.refreshContextWindowUsage()
-                                contextInfoOpen = true
-                            },
-                            onSend = { submit(sendAction) },
-                        )
-                    }
+                    ChatMessageComposer(
+                        controller = controller,
+                        settings = settings,
+                        value = input,
+                        onValueChange = { input = it },
+                        enabled = composerEditable,
+                        canSend = canSend,
+                        isRunning = isRunning,
+                        stopVisible = runActiveForComposer,
+                        sendWhileRunning = featureEnabled,
+                        sendAction = sendAction,
+                        onOpenMenu = {
+                            attachmentMenuPage = "root"
+                            attachmentMenuOpen = !attachmentMenuOpen
+                        },
+                        onStop = { controller.stopActive() },
+                        onOpenReasoning = {
+                            attachmentMenuPage = "reasoning"
+                            attachmentMenuOpen = true
+                        },
+                        onOpenContextInfo = {
+                            controller.refreshContextWindowUsage()
+                            contextInfoOpen = true
+                        },
+                        onSend = { submit(sendAction) },
+                    )
                 }
             }
         }

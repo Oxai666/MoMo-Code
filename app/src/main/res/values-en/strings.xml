@@ -183,7 +183,7 @@
     <string name="label_reasoning">Reasoning depth</string>
     <string name="label_sub_agent_orchestration">Sub-agent orchestration</string>
     <string name="subtitle_sub_agent_orchestration">Allow the main model to delegate complex work</string>
-    <string name="subtitle_sub_agent_no_models">Use the current conversation model by default</string>
+    <string name="subtitle_sub_agent_no_models">Add and enable a sub-agent model in Settings first</string>
     <string name="reasoning_low">Low</string>
     <string name="reasoning_medium">Medium</string>
     <string name="reasoning_high">High</string>
@@ -727,7 +727,7 @@
     <string name="detail_about">About</string>
     <string name="detail_device">Device information</string>
     <string name="detail_default">Settings</string>
-    <string name="profile_hint">Tap to edit your avatar and nickname</string>
+    <string name="profile_hint">Profile Hint</string>
     <string name="default_user_name">Default User Name</string>
     <string name="search_models_placeholder">SearchModel service</string>
     <string name="action_add_model_service">AddModel service</string>
@@ -1212,7 +1212,7 @@
     <string name="notice_auth_key_risk">Auth Key Risk</string>
     <string name="label_save_and_enable">Save And Enable</string>
     <string name="title_sub_agent_orchestration">Sub-agent orchestration</string>
-    <string name="sub_agent_settings_desc">The main model can delegate independent tasks and choose the reasoning effort for each. Open sub-agent chats from the running status or conversation history.</string>
+    <string name="sub_agent_settings_desc">When enabled, the main model can call run_sub_agents for complex tasks and delegate independent work to enabled sub-agent models. Sub-agent chats stay out of normal history and return only final results.</string>
     <string name="label_sub_agent_models">Sub-agent models</string>
     <string name="label_sub_agent_max_tasks">Max tasks per batch</string>
     <string name="label_sub_agent_max_concurrency">Max concurrent sub-agents</string>
@@ -1221,7 +1221,7 @@
     <string name="action_increase">Increase</string>
     <string name="label_sub_agent_default_name">Sub-agent model</string>
     <string name="sub_agent_default_desc">Good at code review, bug checks, source verification, or independent solution analysis.</string>
-    <string name="sub_agent_empty_hint">When no dedicated model is enabled, sub-agents use the current conversation model.</string>
+    <string name="sub_agent_empty_hint">No sub-agent models yet. Choose a model from existing model services and describe what it is good at.</string>
     <string name="notice_sub_agent_deleted">Sub-agent deleted</string>
     <string name="notice_sub_agent_saved">Sub-agent saved</string>
     <string name="title_delete_sub_agent">Delete sub-agent model</string>
@@ -1342,7 +1342,6 @@
     <string name="todo_marked_as">Marked As %1$s %2$s</string>
     <!-- AppShell.kt — TopAppBar / Remaining -->
     <string name="cd_menu">Menu</string>
-    <string name="cd_close_drawer">Close sidebar</string>
     <string name="date_format_year_month">MMM yyyy</string>
     <string name="action_checking_update">Checking for updates...</string>
     <!-- Workspace @ picker, tool detail, and streaming output -->
@@ -1693,7 +1692,7 @@
     <string name="ui_sent">Sent</string>
     <string name="ui_generating">Generating</string>
     <string name="ui_cache_hit">Cache hit</string>
-    <string name="deepseek_cache_hit_rate">Cache hit %1$.1f%%</string>
+    <string name="deepseek_cache_hit_rate">%1$.1f%%</string>
     <string name="ui_model_completed">Model completed</string>
     <string name="ui_tool_complete">Tool complete: </string>
     <string name="ui_request_interrupted_after_1_s_automatic_retries_this_turn">Request interrupted after %1$s automatic retries. This turn\'s reasoning and response have been preserved; switch models or continue the task after the API recovers.</string>
@@ -2147,13 +2146,6 @@
     <string name="log_search">Search model, URL, command or fields</string>
     <string name="log_filter_all">All</string>
     <string name="log_load_more">Load more</string>
-    <string name="log_loading">Loading logs…</string>
-    <string name="log_deleting">Deleting log…</string>
-    <string name="log_clearing">Clearing logs…</string>
-    <string name="log_deleted">Log deleted</string>
-    <string name="log_cleared">Logs cleared</string>
-    <string name="log_load_failed">Could not load logs. Tap Refresh to retry.</string>
-    <string name="log_delete_failed">Could not delete logs. Please try again.</string>
     <string name="log_raw_text">Raw text</string>
     <string name="log_previous">Previous</string>
     <string name="log_next">Next</string>
@@ -2238,23 +2230,7 @@
     <string name="deepseek_fetch_title">DeepSeek Fetch</string>
     <string name="deepseek_backend_enabled">Enabled · takes over this web tool</string>
     <string name="deepseek_backend_disabled">Disabled · uses the built-in backend</string>
-    <string name="web_search_blacklist_scope">Applies to built-in search, page reading and browsing</string>
-    <string name="native_web_settings">Built-in browser</string>
-    <string name="native_web_settings_summary">Ad filtering and browser sign-in</string>
-    <string name="native_web_ad_blocking">Filter ads and trackers</string>
-    <string name="native_web_login_hint">Open an HTTPS site and sign in manually. Allow reuse to let the assistant use the session for that exact origin. Authorizing a different site replaces the current authorization.</string>
-    <string name="native_web_login_unsupported">Browser sign-in requires an Android System WebView version that supports isolated profiles.</string>
-    <string name="native_web_login_authorized">Authorized site: %1$s</string>
-    <string name="native_web_login_revoke">Revoke assistant access</string>
-    <string name="native_web_login_url">HTTPS sign-in URL</string>
-    <string name="native_web_login_invalid">Enter a valid HTTPS URL.</string>
-    <string name="native_web_login_open">Open sign-in browser</string>
-    <string name="native_web_login_close">Close</string>
-    <string name="native_web_login_allow">Allow reuse for %1$s</string>
-    <string name="tool_browser_page">Browser page</string>
-    <string name="tool_browser_page_desc">Navigate, inspect and operate a page in the built-in browser.</string>
-    <string name="approval_browser_page">Browser action %1$s on “%2$s”</string>
-    <string name="approval_browser_page_risk">This action can send data or change state on %1$s. Review the target and arguments.</string>
+    <string name="web_search_blacklist_scope">Applies only to built-in search and page reading</string>
     <string name="deepseek_enable_search">Enable DeepSeek Search</string>
     <string name="deepseek_enable_fetch">Enable DeepSeek Fetch</string>
     <string name="deepseek_search_description">When enabled, web_search uses DeepSeek Search and ignores the website blacklist.</string>

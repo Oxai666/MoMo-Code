@@ -24,14 +24,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -67,7 +65,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
@@ -78,9 +75,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import com.yukisoffd.lyracode.data.AppSettings
 import com.yukisoffd.lyracode.data.FontLibraryItem
-import com.yukisoffd.lyracode.plugins.CapabilityRegistry
-import com.yukisoffd.lyracode.plugins.LocalPluginExtensions
-import com.yukisoffd.lyracode.plugins.PluginExtensions
 import com.yukisoffd.lyracode.ssh.TerminalPalette
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -121,17 +115,7 @@ internal fun ThemeSettings(
             Switch(checked = dynamicColorEnabled, onCheckedChange = onDynamicColorChange)
         }
         KimiDivider()
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(
-                    value = predictiveBackEnabled,
-                    role = Role.Switch,
-                    onValueChange = onPredictiveBackChange,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Default.Gesture,
                 contentDescription = null,
@@ -143,7 +127,7 @@ internal fun ThemeSettings(
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
             )
-            Switch(checked = predictiveBackEnabled, onCheckedChange = null)
+            Switch(checked = predictiveBackEnabled, onCheckedChange = onPredictiveBackChange)
         }
         KimiDivider()
         KimiMenuRow(Icons.Default.Palette, uiText(R.string.title_theme_mode), if (settings.customThemeColorEnabled) uiText(R.string.custom_theme_color_value, settings.customThemeColor) else themeName(themeMode), onClick = onOpenThemeModeSettings)
@@ -534,9 +518,6 @@ internal fun LanguageSettings(
     languageMode: String,
     onLanguageModeChange: (String) -> Unit,
 ) {
-    val extensions = LocalPluginExtensions.current
-    val pluginLanguages = remember(extensions) { CapabilityRegistry(extensions).languages }
-    val locale = LocalContext.current.resources.configuration.locales[0] ?: Locale.getDefault()
     KimiCardBox {
         Text(uiText(R.string.detail_language), style = MaterialTheme.typography.titleMedium)
         Text(
@@ -552,10 +533,6 @@ internal fun LanguageSettings(
         LanguageOptionRow(uiText(R.string.language_autonym_traditional_chinese), uiText(R.string.ui_traditional_chinese), AppSettings.LANGUAGE_ZH_TW, languageMode, onLanguageModeChange)
         KimiDivider()
         LanguageOptionRow(uiText(R.string.language_autonym_english), uiText(R.string.ui_english), AppSettings.LANGUAGE_EN, languageMode, onLanguageModeChange)
-        for (language in pluginLanguages) {
-            KimiDivider()
-            LanguageOptionRow(language.label.resolve(locale), language.locale, language.locale, languageMode, onLanguageModeChange)
-        }
     }
 }
 
@@ -1019,9 +996,7 @@ internal fun languageName(mode: String): String = when (AppSettings.normalizeLan
     AppSettings.LANGUAGE_ZH_CN -> uiText(R.string.ui_simplified_chinese)
     AppSettings.LANGUAGE_ZH_TW -> uiText(R.string.ui_traditional_chinese)
     AppSettings.LANGUAGE_EN -> uiText(R.string.ui_english)
-    AppSettings.LANGUAGE_SYSTEM -> uiText(R.string.theme_name_system)
-    else -> PluginExtensions.registry.translations(AppSettings.normalizeLanguageMode(mode)).firstOrNull()?.label
-        ?.resolve(Locale.forLanguageTag(mode)) ?: uiText(R.string.ui_english)
+    else -> uiText(R.string.theme_name_system)
 }
 
 internal fun refreshRateName(mode: String): String = when (mode) {

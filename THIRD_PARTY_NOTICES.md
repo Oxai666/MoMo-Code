@@ -8,16 +8,13 @@ This document summarizes the main third-party components used by Lyra Code. It i
 | --- | --- | --- |
 | Android Gradle Plugin | Apache License 2.0 | Build tool. |
 | Kotlin / Kotlin Gradle tooling | Apache License 2.0 | Language and build tooling. |
-| ComboLite | Apache License 2.0 | Android plugin runtime by 贵州君城网络科技有限公司. Built from the pinned [LyraCode fork](https://github.com/lyracode-app/ComboLite). License in `third_party/ComboLite/LICENSE`. |
 | AndroidX Core KTX | Apache License 2.0 | Runtime Android support library. |
 | AndroidX Activity Compose | Apache License 2.0 | Compose Activity integration. |
 | Jetpack Compose UI / Material 3 / Icons Extended | Apache License 2.0 | UI framework and icons. |
 | AndroidX DocumentFile | Apache License 2.0 | Storage Access Framework helper. |
-| AndroidX WebKit | Apache License 2.0 | WebView compatibility and isolated browsing profiles. |
 | AndroidX Security Crypto | Apache License 2.0 | Encrypted preferences. |
 | Kotlinx Coroutines Android | Apache License 2.0 | Coroutine runtime. |
 | OkHttp | Apache License 2.0 | HTTP client. |
-| jsoup | MIT | Parses search results and extracts text from the built-in HTTP fallback. |
 | Lobe Icons | MIT | Selected light and dark WebP logos. The upstream license is packaged in `app/src/main/assets/licenses/lobe-icons-LICENSE.txt`. |
 | Android Mail / Jakarta Mail API for Android 1.6.7 (`com.sun.mail:android-mail`) | Eclipse Public License 2.0 | Controls Lyra Code's IMAP message reading, folder and draft management, SMTP sending, and MIME processing. The packaged JAR retains its `META-INF/LICENSE.md` and `META-INF/NOTICE.md`. |
 | Jakarta Activation fork for Android (`com.sun.mail:android-activation`) | Eclipse Public License 2.0 | MIME data handlers used by mail attachments. The packaged JAR retains its license and notice resources. |
@@ -37,12 +34,6 @@ This document summarizes the main third-party components used by Lyra Code. It i
 | PRoot for Android | GNU GPL 2.0 or later; GPL v3 selected for this distribution | Every APK packages the repository-local ARM64 and x86_64 executables and loaders in `app/src/debianRuntime/jniLibs`, built from Soffd/proot main commit c5350123d8646fbd844241e81e754ddd009789be with NDK 29.0.14206865, API 24, and static talloc 2.5.0. Builds never fetch these artifacts from the network and fail if their fixed SHA-256 values do not match. Corresponding source is maintained at `Soffd/proot`; its immediate upstream is `termux/proot`, whose upstream is `proot-me/proot`. PRoot source notices permit GPL version 2 or any later version, and Lyra Code exercises the GPLv3 option when distributing it with this AGPL-v3 application. The in-app Open Source Licenses page contains the source chain, artifact hashes, copyright notice, and complete GPLv3 terms. |
 | RikkaHub workspace runtime artifacts | GNU AGPL 3.0 | The pinned PRoot binaries and the Android `nativeLibraryDir` execution approach were obtained from RikkaHub's workspace module. The PRoot binaries retain their own GPL-2.0-or-later terms; RikkaHub's AGPL-3.0 license covers its own project material and does not replace the PRoot license. |
 | Debian Trixie ARM64 / amd64 root filesystems (on-demand download) | Per-package Debian licenses | The pinned rootfs is produced by the official `debuerreotype/docker-debian-artifacts` project. It is not stored in the APK; supported users can request a verified download. It contains many independently licensed Debian packages whose package copyright/license information must be preserved. |
-
-## Design References
-
-| Project | License | Notes |
-| --- | --- | --- |
-| [PageKit](https://github.com/Ken-u/PageKit#license) | Apache-2.0 | Design reference for the built-in WebView search, page extraction, and browser interaction. The license text is available offline in the app. |
 
 ## Test-Only Dependencies
 

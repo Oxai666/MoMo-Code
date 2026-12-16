@@ -184,7 +184,7 @@
     <string name="label_reasoning">推理深度</string>
     <string name="label_sub_agent_orchestration">子代理編排</string>
     <string name="subtitle_sub_agent_orchestration">複雜任務允許主模型分派獨立子代理</string>
-    <string name="subtitle_sub_agent_no_models">預設使用目前對話的模型</string>
+    <string name="subtitle_sub_agent_no_models">請先在設定中新增並啟用子代理模型</string>
     <string name="reasoning_low">低</string>
     <string name="reasoning_medium">中</string>
     <string name="reasoning_high">高</string>
@@ -750,7 +750,7 @@
     <string name="detail_default">設定</string>
 
     <!-- Profile -->
-    <string name="profile_hint">點選編輯頭像和暱稱</string>
+    <string name="profile_hint">頭像和暱稱可在側邊欄頂部點選編輯。</string>
     <string name="default_user_name">Lyra 使用者</string>
 
 
@@ -1278,7 +1278,7 @@
 
     <!-- Sub Agents -->
     <string name="title_sub_agent_orchestration">子代理編排</string>
-    <string name="sub_agent_settings_desc">主模型可委派獨立任務並指定推理等級。可從執行狀態或歷史對話查看子代理對話。</string>
+    <string name="sub_agent_settings_desc">開啟後，主模型可在複雜任務中呼叫 run_sub_agents，將獨立子任務交給已啟用的子代理模型執行。子代理對話不進入普通曆史，只把最終結果返回主模型。</string>
     <string name="label_sub_agent_models">子代理模型</string>
     <string name="label_sub_agent_max_tasks">每批最大任務數</string>
     <string name="label_sub_agent_max_concurrency">最大併發子代理數</string>
@@ -1287,7 +1287,7 @@
     <string name="action_increase">增加</string>
     <string name="label_sub_agent_default_name">子代理模型</string>
     <string name="sub_agent_default_desc">擅長程式碼審查、Bug 檢查、資料核驗或獨立方案分析。</string>
-    <string name="sub_agent_empty_hint">未啟用專用子代理模型時，子代理使用目前對話的模型。</string>
+    <string name="sub_agent_empty_hint">暫無子代理模型。請從已新增的模型服務中選擇模型，並填寫它擅長的任務說明。</string>
     <string name="notice_sub_agent_deleted">子代理已刪除</string>
     <string name="notice_sub_agent_saved">子代理已儲存</string>
     <string name="title_delete_sub_agent">刪除子代理模型</string>
@@ -1426,7 +1426,6 @@
 
     <!-- ==================== AppShell.kt — TopAppBar / Remaining ==================== -->
     <string name="cd_menu">選單</string>
-    <string name="cd_close_drawer">關閉側邊欄</string>
     <string name="date_format_year_month">yyyy年M月</string>
     <!-- Workspace @ picker, tool detail, and streaming output -->
     <string name="workspace_file_picker_title">選擇工作區檔案（可多選）</string>
@@ -1776,7 +1775,7 @@
     <string name="ui_sent">已傳送</string>
     <string name="ui_generating">輸出中</string>
     <string name="ui_cache_hit">快取命中</string>
-    <string name="deepseek_cache_hit_rate">快取命中 %1$.1f%%</string>
+    <string name="deepseek_cache_hit_rate">%1$.1f%%</string>
     <string name="ui_model_completed">模型完成</string>
     <string name="ui_tool_complete">工具完成：</string>
     <string name="ui_request_interrupted_after_1_s_automatic_retries_this_turn">請求中斷：已自動重試 %1$s 次，仍無法繼續。已保留本輪已輸出的思維鏈和正文；可切換模型，或待 API 恢復後繼續任務。</string>
@@ -2230,13 +2229,6 @@
     <string name="log_search">搜尋模型、網址、命令或欄位</string>
     <string name="log_filter_all">全部</string>
     <string name="log_load_more">載入更多</string>
-    <string name="log_loading">正在載入日誌…</string>
-    <string name="log_deleting">正在刪除日誌…</string>
-    <string name="log_clearing">正在清空日誌…</string>
-    <string name="log_deleted">日誌已刪除</string>
-    <string name="log_cleared">日誌已清空</string>
-    <string name="log_load_failed">無法載入日誌，請點選重新整理再試一次。</string>
-    <string name="log_delete_failed">無法刪除日誌，請再試一次。</string>
     <string name="log_raw_text">原始文字</string>
     <string name="log_previous">上一頁</string>
     <string name="log_next">下一頁</string>
@@ -2321,23 +2313,7 @@
     <string name="deepseek_fetch_title">DeepSeek Fetch</string>
     <string name="deepseek_backend_enabled">已啟用 · 接管對應聯網工具</string>
     <string name="deepseek_backend_disabled">未啟用 · 使用應用內建實作</string>
-    <string name="web_search_blacklist_scope">適用於內建搜尋、網頁讀取與瀏覽器操作</string>
-    <string name="native_web_settings">內建瀏覽器</string>
-    <string name="native_web_settings_summary">廣告過濾與網站登入</string>
-    <string name="native_web_ad_blocking">過濾廣告和追蹤請求</string>
-    <string name="native_web_login_hint">開啟 HTTPS 網站並手動登入。允許沿用後，助理可使用該網站的登入工作階段。授權其他網站會取代目前的授權。</string>
-    <string name="native_web_login_unsupported">網站登入需要支援獨立工作階段的 Android 系統 WebView，請更新後重試。</string>
-    <string name="native_web_login_authorized">已授權網站：%1$s</string>
-    <string name="native_web_login_revoke">撤銷助理存取權</string>
-    <string name="native_web_login_url">HTTPS 登入網址</string>
-    <string name="native_web_login_invalid">請輸入有效的 HTTPS 網址。</string>
-    <string name="native_web_login_open">開啟登入瀏覽器</string>
-    <string name="native_web_login_close">關閉</string>
-    <string name="native_web_login_allow">允許沿用 %1$s 的登入狀態</string>
-    <string name="tool_browser_page">瀏覽器操作</string>
-    <string name="tool_browser_page_desc">在內建瀏覽器開啟、檢視和操作網頁。</string>
-    <string name="approval_browser_page">瀏覽器操作 %1$s · %2$s</string>
-    <string name="approval_browser_page_risk">此操作可能向 %1$s 送出資料或變更網站狀態。請檢查目標和參數。</string>
+    <string name="web_search_blacklist_scope">僅對應用內建搜尋和網頁讀取生效</string>
     <string name="deepseek_enable_search">啟用 DeepSeek Search</string>
     <string name="deepseek_enable_fetch">啟用 DeepSeek Fetch</string>
     <string name="deepseek_search_description">啟用後，web_search 將使用 DeepSeek Search，網站黑名單不生效。</string>

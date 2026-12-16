@@ -274,14 +274,6 @@ class AppSettings(context: Context) {
         get() = plainPrefs.getBoolean(KEY_PREDICTIVE_BACK_ENABLED, false)
         set(value) = plainPrefs.edit().putBoolean(KEY_PREDICTIVE_BACK_ENABLED, value).apply()
 
-    internal fun observePredictiveBackEnabled(onChange: () -> Unit): () -> Unit {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == null || key == KEY_PREDICTIVE_BACK_ENABLED) onChange()
-        }
-        plainPrefs.registerOnSharedPreferenceChangeListener(listener)
-        return { plainPrefs.unregisterOnSharedPreferenceChangeListener(listener) }
-    }
-
     var deviceInteractionExperimentalEnabled: Boolean
         get() = plainPrefs.getBoolean(KEY_DEVICE_INTERACTION_EXPERIMENTAL_ENABLED, false)
         set(value) = plainPrefs.edit()
@@ -845,15 +837,6 @@ class AppSettings(context: Context) {
         set(value) = plainPrefs.edit()
             .putString(KEY_WEB_SEARCH_BLACKLIST, normalizeWebSearchBlacklistText(value))
             .apply()
-
-    var nativeWebAdBlocking: Boolean
-        get() = plainPrefs.getBoolean("native_web_ad_blocking", true)
-        set(value) = plainPrefs.edit().putBoolean("native_web_ad_blocking", value).apply()
-
-    // The user's local authorization to reuse a WebView login is device-specific.
-    var nativeWebLoginOrigin: String
-        get() = plainPrefs.getString("native_web_login_origin", "").orEmpty()
-        set(value) = plainPrefs.edit().putString("native_web_login_origin", value).apply()
 
     fun webSearchBlockedHosts(): Set<String> =
         webSearchBlacklistText
@@ -2633,7 +2616,7 @@ class AppSettings(context: Context) {
             LANGUAGE_ZH_CN -> LANGUAGE_ZH_CN
             LANGUAGE_ZH_TW -> LANGUAGE_ZH_TW
             LANGUAGE_EN -> LANGUAGE_EN
-            else -> com.yukisoffd.lyracode.plugins.pluginLanguageTag(value.trim()) ?: LANGUAGE_SYSTEM
+            else -> LANGUAGE_SYSTEM
         }
 
         fun normalizeFileTransferProtocol(value: String): String = when (value.trim().lowercase()) {

@@ -1,12 +1,16 @@
 package com.yukisoffd.lyracode
 
-import com.yukisoffd.lyracode.plugins.PluginContentOutlet
-
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -32,12 +36,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -116,16 +122,18 @@ internal fun SettingsScreen(
     updateAvailable: Boolean,
     onUpdateAvailabilityChange: (Boolean) -> Unit,
     updateDownload: UpdateDownload,
+    settingsBackRequest: Int,
+    externalAccountTarget: String?,
+    onExternalAccountOpened: () -> Unit,
     externalGitHubAccelerationUrl: String?,
     onExternalGitHubAccelerationClosed: () -> Unit,
-    onExit: () -> Unit,
-    windowDetail: String?,
-    onOpenPageWindow: (String) -> Unit,
+    onDetailTitleChange: (String?) -> Unit,
+    onOpenDrawer: () -> Unit,
     onToggleSkill: (String, Boolean) -> Unit,
     onDeleteSkill: (String) -> Unit,
 ) {
     var showUnsupportedDevice by rememberSaveable { mutableStateOf(false) }
-    var detail by rememberSaveable { mutableStateOf(windowDetail) }
+    var detail by rememberSaveable { mutableStateOf<String?>(null) }
     var accountNotice by rememberSaveable { mutableStateOf("") }
     var newApiSelectedId by rememberSaveable { mutableStateOf("session") }
     var harnessSelectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -135,6 +143,7 @@ internal fun SettingsScreen(
     var chatGptAccountNotice by rememberSaveable { mutableStateOf("") }
     var chatGptAccountNoticeFailed by rememberSaveable { mutableStateOf(false) }
     var showChatGptInformation by rememberSaveable { mutableStateOf(false) }
+    var handledBackRequest by remember { mutableIntStateOf(settingsBackRequest) }
     var mcpToolServerId by rememberSaveable { mutableStateOf("") }
     var mcpToolName by rememberSaveable { mutableStateOf("") }
     var gitHubAccelerationTestUrl by rememberSaveable { mutableStateOf(GITHUB_CONNECTIVITY_TEST_URL) }
@@ -144,16 +153,10 @@ internal fun SettingsScreen(
     var modelNestedTitle by rememberSaveable { mutableStateOf("") }
     var modelBackRequest by rememberSaveable { mutableIntStateOf(0) }
     var settingsQuery by rememberSaveable { mutableStateOf("") }
+    var skipNextTransition by remember { mutableStateOf(false) }
     val settingsListScroll = rememberScrollState()
     val aboutScrollState = rememberScrollState()
     val context = LocalContext.current
-    fun openDetail(target: String) {
-        if (predictiveBackEnabled) {
-            onOpenPageWindow(target)
-        } else {
-            detail = target
-        }
-    }
     if (showChatGptInformation && detail == "chatgpt_account") ChatGptInformationDialog(
         codex = chatGptSelectedAccountId.startsWith("codex:"), onDismiss = { showChatGptInformation = false })
     if (showUnsupportedDevice) {
@@ -174,7 +177,7 @@ internal fun SettingsScreen(
         "chatgpt_sign_in" -> if (chatGptSignInFromDetail) "chatgpt_account" else "chatgpt_accounts"
         "mcp_tools" -> "mcp"
         "mcp_tool_detail" -> "mcp_tools"
-        "web_search_blacklist", "deepseek_search", "deepseek_fetch", "native_web" -> "web_search"
+        "web_search_blacklist", "deepseek_search", "deepseek_fetch" -> "web_search"
         "github_acceleration" -> if (externalGitHubAccelerationUrl != null) gitHubAccelerationReturnDetail else gitHubAccelerationReturnDetail ?: "update_management"
         "update_channels", "update_manifest", "update_prompts" -> "update_management"
         "update_management" -> "about"
@@ -209,10 +212,6 @@ internal fun SettingsScreen(
             modelBackRequest++
             return
         }
-        if (detail != null && detail == windowDetail) {
-            onExit()
-            return
-        }
         val closingExternalAcceleration = detail == "github_acceleration" && externalGitHubAccelerationUrl != null
         detail = previousDetail(detail)
         if (closingExternalAcceleration) onExternalGitHubAccelerationClosed()
@@ -224,11 +223,30 @@ internal fun SettingsScreen(
             detail = "github_acceleration"
         }
     }
-    BackHandler(enabled = detail != windowDetail && detail != null, onBack = ::navigateBackFromDetail)
-    LaunchedEffect(detail) {
-        if (detail == "predictive_back") detail = "theme"
+    LaunchedEffect(externalAccountTarget) {
+        if (externalAccountTarget != null) {
+            detail = externalAccountTarget
+            onExternalAccountOpened()
+        }
+    }
+    val predictiveBackState = rememberPredictiveBackGestureState(
+        enabled = predictiveBackEnabled && detail != null,
+        onBack = {
+            skipNextTransition = true
+            navigateBackFromDetail()
+        },
+    )
+    BackHandler(enabled = !predictiveBackEnabled && detail != null) { navigateBackFromDetail() }
+    LaunchedEffect(detail, context) {
         if (detail != "chatgpt_account") showChatGptInformation = false
         if (detail != "model") modelNestedPageActive = false
+        onDetailTitleChange(detail?.let { settingsDetailTitle(context, it) })
+        skipNextTransition = false
+    }
+    LaunchedEffect(settingsBackRequest) {
+        val hasNewBackRequest = settingsBackRequest > handledBackRequest
+        handledBackRequest = settingsBackRequest
+        if (hasNewBackRequest && detail != null) navigateBackFromDetail()
     }
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme,
@@ -256,12 +274,12 @@ internal fun SettingsScreen(
                         ),
                         navigationIcon = {
                             IconButton(
-                                onClick = if (target == null) onExit else ::navigateBackFromDetail,
+                                onClick = if (target == null) onOpenDrawer else ::navigateBackFromDetail,
                                 modifier = Modifier.size(56.dp),
                             ) {
                                 Icon(
-                                    Icons.Default.ArrowBack,
-                                    contentDescription = context.getString(R.string.cd_back),
+                                    if (target == null) Icons.Default.Menu else Icons.Default.ArrowBack,
+                                    contentDescription = context.getString(if (target == null) R.string.cd_menu else R.string.cd_back),
                                 )
                             }
                         },
@@ -288,8 +306,7 @@ internal fun SettingsScreen(
                     Modifier
                         .padding(pagePadding)
                         .fillMaxSize(),
-                ) {
-                PluginContentOutlet("settings.${target ?: "index"}", page = true) pageContent@{
+                ) pageContent@{
             if (target in setOf("device_interaction", "device_interaction_control", "floating_page") && !com.yukisoffd.lyracode.interaction.DeviceInteractionAvailability.isSupported()) {
                 Text(context.getString(R.string.device_interaction_status_unsupported), Modifier.padding(18.dp))
                 return@pageContent
@@ -300,7 +317,7 @@ internal fun SettingsScreen(
                     scroll = target !in setOf("model", "prompts", "memories", "licenses", "about", "developer_wall", "device", "font", "font_library", "github_acceleration", "floating_page"),
                 ) {
                     when (target) {
-                    "profile" -> ProfileSettingsSummary(settings, ::openDetail)
+                    "profile" -> ProfileSettingsSummary(settings) { detail = it }
                     "new_api_accounts" -> NewApiAccountList(settings, controller.settingsRevision.intValue, controller::reloadProfiles) { id, notice ->
                         newApiSelectedId = id
                         accountNotice = notice
@@ -321,9 +338,11 @@ internal fun SettingsScreen(
                         chatGptSignInFromDetail = false
                         chatGptSignInAccountId = ""
                         detail = "chatgpt_sign_in"
-                    }) { id ->
+                    }) { id, signedIn ->
                         chatGptSelectedAccountId = id
-                        detail = "chatgpt_account"
+                        chatGptSignInAccountId = id
+                        chatGptSignInFromDetail = false
+                        detail = if (signedIn) "chatgpt_account" else "chatgpt_sign_in"
                     }
                     "chatgpt_account" -> ChatGptAccountPage(
                         settings = settings, onServicesChanged = controller::reloadProfiles,
@@ -346,19 +365,23 @@ internal fun SettingsScreen(
                     "model" -> ModelServiceSettings(
                         settings = settings,
                         controller = controller,
+                        predictiveBackEnabled = predictiveBackEnabled,
                         externalBackRequest = modelBackRequest,
                         onBack = ::navigateBackFromDetail,
                         onNestedPageChanged = { active, title ->
                             modelNestedPageActive = active
                             modelNestedTitle = title
+                            onDetailTitleChange(
+                                if (active) title else settingsDetailTitle(context, "model"),
+                            )
                         },
                     )
                     "topic_summary_model" -> TopicSummaryModelSettings(
-                        onOpenTopic = { openDetail("topic_summary_model_topic") },
-                        onOpenCompression = { openDetail("topic_summary_model_compression") },
-                        onOpenVision = { openDetail("topic_summary_model_vision") },
-                        onOpenOcr = { openDetail("topic_summary_model_ocr") },
-                        onOpenMedia = { kind -> openDetail("topic_summary_model_media_${kind.value}") },
+                        onOpenTopic = { detail = "topic_summary_model_topic" },
+                        onOpenCompression = { detail = "topic_summary_model_compression" },
+                        onOpenVision = { detail = "topic_summary_model_vision" },
+                        onOpenOcr = { detail = "topic_summary_model_ocr" },
+                        onOpenMedia = { kind -> detail = "topic_summary_model_media_${kind.value}" },
                     )
                     "topic_summary_model_topic" -> TopicSummaryModelEditor(settings, controller)
                     "topic_summary_model_compression" -> HistoryCompressionModelEditor(settings, controller)
@@ -381,19 +404,19 @@ internal fun SettingsScreen(
                         onRefreshRateModeChange = onRefreshRateModeChange,
                         fontScaleMode = fontScaleMode,
                         customFontScale = customFontScale,
-                        onOpenThemeModeSettings = { openDetail("theme_mode") },
-                        onOpenFontSettings = { openDetail("font") },
-                        onOpenRefreshRateSettings = { openDetail("refresh_rate") },
-                        onOpenChatBackgroundSettings = { openDetail("chat_background") },
-                        onOpenAppIconSettings = { openDetail("app_icon") },
-                        onOpenStreamingOutputSettings = { openDetail("streaming_output") },
-                        onOpenFoldedRepliesSettings = { openDetail("folded_replies") },
+                        onOpenThemeModeSettings = { detail = "theme_mode" },
+                        onOpenFontSettings = { detail = "font" },
+                        onOpenRefreshRateSettings = { detail = "refresh_rate" },
+                        onOpenChatBackgroundSettings = { detail = "chat_background" },
+                        onOpenAppIconSettings = { detail = "app_icon" },
+                        onOpenStreamingOutputSettings = { detail = "streaming_output" },
+                        onOpenFoldedRepliesSettings = { detail = "folded_replies" },
                     )
                     "theme_mode" -> ThemeModeSettings(
                         settings = settings,
                         controller = controller,
                         themeMode = themeMode,
-                        onOpenCustomThemeColor = { openDetail("custom_theme_color") },
+                        onOpenCustomThemeColor = { detail = "custom_theme_color" },
                         onThemeModeChange = onThemeModeChange,
                     )
                     "custom_theme_color" -> CustomThemeColorSettings(settings, controller)
@@ -416,16 +439,16 @@ internal fun SettingsScreen(
                         customFontScale = customFontScale,
                         onFontScaleModeChange = onFontScaleModeChange,
                         onCustomFontScaleChange = onCustomFontScaleChange,
-                        onOpenFontLibrary = { openDetail("font_library") },
+                        onOpenFontLibrary = { detail = "font_library" },
                     )
                     "font_library" -> FontLibrarySettings(settings, controller)
                     "permissions" -> PermissionSettings(termuxExecutor)
                     "system_permissions" -> SystemPermissionSettings(settings, systemCommandExecutor)
                     "device_interaction" -> DeviceInteractionSettings(
                         settings = settings,
-                        onOpenManualControl = { openDetail("device_interaction_control") },
+                        onOpenManualControl = { detail = "device_interaction_control" },
                     )
-                    "device_interaction_control" -> ManualControlDebugScreen(settings, onOpenFloatingPageSettings = { openDetail("floating_page") })
+                    "device_interaction_control" -> ManualControlDebugScreen(settings, onOpenFloatingPageSettings = { detail = "floating_page" })
                     "floating_page" -> FloatingPageSettings()
                     "tools" -> AgentToolSettings(settings, termuxExecutor, controller.settingsRevision.intValue)
                     "termux" -> TermuxSettings(settings, termuxExecutor, workspaceManager)
@@ -449,18 +472,16 @@ internal fun SettingsScreen(
                         settings,
                         miniServerManager,
                         controller.settingsRevision.intValue,
-                        onOpenLogs = { openDetail("mini_server_logs") },
+                        onOpenLogs = { detail = "mini_server_logs" },
                     )
                     "mini_server_logs" -> MiniServerLogSettings(miniServerManager)
                     "web_search" -> WebSearchSettings(
                         settings = settings,
                         externalRevision = controller.settingsRevision.intValue,
-                        onOpenBlacklist = { openDetail("web_search_blacklist") },
-                        onOpenDeepSeekSearch = { openDetail("deepseek_search") },
-                        onOpenDeepSeekFetch = { openDetail("deepseek_fetch") },
-                        onOpenNativeBrowser = { openDetail("native_web") },
+                        onOpenBlacklist = { detail = "web_search_blacklist" },
+                        onOpenDeepSeekSearch = { detail = "deepseek_search" },
+                        onOpenDeepSeekFetch = { detail = "deepseek_fetch" },
                     )
-                    "native_web" -> NativeWebSettings(settings)
                     "web_search_blacklist" -> WebSearchBlacklistSettings(
                         settings = settings,
                         externalRevision = controller.settingsRevision.intValue,
@@ -498,32 +519,32 @@ internal fun SettingsScreen(
                     "about" -> AboutSoftwareScreen(
                         updateAvailable = updateAvailable,
                         onUpdateAvailabilityChange = onUpdateAvailabilityChange,
-                        onOpenDeviceInfo = { openDetail("device") },
-                        onOpenServiceAgreements = { openDetail(CompliancePageIds.INDEX) },
-                        onOpenLicenses = { openDetail("licenses") },
-                        onOpenSponsorDevelopment = { openDetail("sponsor_development") },
-                        onOpenDeveloperWall = { openDetail("developer_wall") },
+                        onOpenDeviceInfo = { detail = "device" },
+                        onOpenServiceAgreements = { detail = CompliancePageIds.INDEX },
+                        onOpenLicenses = { detail = "licenses" },
+                        onOpenSponsorDevelopment = { detail = "sponsor_development" },
+                        onOpenDeveloperWall = { detail = "developer_wall" },
                         onOpenGitHubAcceleration = { url ->
                             gitHubAccelerationTestUrl = url
                             gitHubAccelerationReturnDetail = "about"
                             detail = "github_acceleration"
                         },
-                        onOpenUpdateManagement = { openDetail("update_management") },
+                        onOpenUpdateManagement = { detail = "update_management" },
                         updateInfoState = aboutUpdateInfoState,
                         showUpdateDialog = detail == "about",
                         scrollState = aboutScrollState,
                         updateDownload = updateDownload,
                     )
                     "update_management" -> UpdateManagementScreen(
-                        onOpenChannels = { openDetail("update_channels") },
-                        onOpenManifest = { openDetail("update_manifest") },
+                        onOpenChannels = { detail = "update_channels" },
+                        onOpenManifest = { detail = "update_manifest" },
                         onOpenAcceleration = {
                             gitHubAccelerationTestUrl = UpdateManager(context).latestAvailableUpdate()?.apkUrl
                                 ?: GITHUB_CONNECTIVITY_TEST_URL
                             gitHubAccelerationReturnDetail = "update_management"
                             detail = "github_acceleration"
                         },
-                        onOpenPrompts = { openDetail("update_prompts") },
+                        onOpenPrompts = { detail = "update_prompts" },
                     )
                     "update_channels" -> UpdateChannelsScreen {
                         aboutUpdateInfoState.value = null
@@ -538,7 +559,7 @@ internal fun SettingsScreen(
                     "device" -> DeviceInfoScreen()
                     "sponsor_development" -> SponsorDevelopmentScreen()
                     "developer_wall" -> DeveloperWallScreen()
-                    CompliancePageIds.INDEX -> ServiceAgreementScreen(onOpenDocument = ::openDetail)
+                    CompliancePageIds.INDEX -> ServiceAgreementScreen(onOpenDocument = { detail = it })
                     CompliancePageIds.USER_AGREEMENT,
                     CompliancePageIds.PRIVACY_POLICY,
                     CompliancePageIds.PERSONAL_INFO,
@@ -591,7 +612,6 @@ internal fun SettingsScreen(
             SettingsMenuEntry(Icons.Default.Send, context.getString(R.string.menu_composer), context.getString(R.string.menu_composer_desc), "composer"),
         )
         val generalEntries = listOf(
-            SettingsMenuEntry(Icons.Default.Extension, context.getString(R.string.plugins_title), context.getString(R.string.plugins_manager_description), "plugins"),
             SettingsMenuEntry(Icons.Default.Construction, context.getString(R.string.menu_agent_tools), context.getString(R.string.menu_agent_tools_desc), "tools"),
             SettingsMenuEntry(Icons.Default.Storage, context.getString(R.string.menu_storage), context.getString(R.string.menu_storage_desc), "storage"),
             SettingsMenuEntry(Icons.Default.Backup, context.getString(R.string.menu_backup), context.getString(R.string.menu_backup_desc), "backup"),
@@ -644,9 +664,7 @@ internal fun SettingsScreen(
                             KimiMenuRow(entry.icon, entry.title, entry.description,
                                 enabled = entry.target != "device_interaction" || com.yukisoffd.lyracode.interaction.DeviceInteractionAvailability.isSupported(),
                                 onDisabledClick = { showUnsupportedDevice = true }) {
-                                if (entry.target == "plugins") {
-                                    context.startActivity(com.yukisoffd.lyracode.plugins.PluginManagerActivity.managementIntent(context))
-                                } else openDetail(entry.target)
+                                detail = entry.target
                             }
                             if (index != entries.lastIndex) KimiDivider()
                         }
@@ -663,50 +681,72 @@ internal fun SettingsScreen(
             }
             }
                 }
-                }
             }
         }
-        AnimatedContent(
-            targetState = detail,
-            modifier = Modifier.fillMaxSize(),
-            transitionSpec = {
-                val forward = when {
-                    initialState != null && previousDetail(initialState) == targetState -> false
-                    initialState == "github_acceleration" -> false
-                    initialState == "update_management" && targetState == "about" -> false
-                    initialState in setOf("update_channels", "update_manifest", "update_prompts") && targetState == "update_management" -> false
-                    initialState == "device" && targetState == "about" -> false
-                    initialState == "about" && targetState == "device" -> true
-                    initialState == "developer_wall" && targetState == "about" -> false
-                    initialState == "about" && targetState == "developer_wall" -> true
-                    initialState == "licenses" && targetState == "about" -> false
-                    initialState == "about" && targetState == "licenses" -> true
-                    initialState == CompliancePageIds.INDEX && targetState == "about" -> false
-                    initialState == "about" && targetState == CompliancePageIds.INDEX -> true
-                    isComplianceDocument(initialState) && targetState == CompliancePageIds.INDEX -> false
-                    initialState == CompliancePageIds.INDEX && isComplianceDocument(targetState) -> true
-                    initialState == "custom_theme_color" && targetState == "theme_mode" -> false
-                    initialState == "font_library" && targetState == "font" -> false
-                    initialState == "device_interaction_control" && targetState == "device_interaction" -> false
-                    initialState == "floating_page" && targetState == "device_interaction_control" -> false
-                    initialState == "theme_mode" && targetState == "custom_theme_color" -> true
-                    initialState == "font" && targetState == "font_library" -> true
-                    initialState == "device_interaction" && targetState == "device_interaction_control" -> true
-                    initialState == "device_interaction_control" && targetState == "floating_page" -> true
-                    initialState in ADDITIONAL_MODEL_DETAIL_IDS && targetState == "topic_summary_model" -> false
-                    initialState == "topic_summary_model" && targetState in ADDITIONAL_MODEL_DETAIL_IDS -> true
-                    initialState in setOf("theme_mode", "font", "refresh_rate", "chat_background", "streaming_output", "folded_replies", "app_icon") && targetState == "theme" -> false
-                    initialState == "theme" && targetState in setOf("theme_mode", "font", "refresh_rate", "chat_background", "streaming_output", "folded_replies", "app_icon") -> true
-                    initialState == "mini_server_logs" && targetState == "mini_server" -> false
-                    initialState == "mini_server" && targetState == "mini_server_logs" -> true
-                    targetState == null -> false
-                    else -> true
+        Box(Modifier.fillMaxSize()) {
+            if (predictiveBackEnabled && detail != null && predictiveBackState.isInProgress) {
+                Box(Modifier.fillMaxSize()) {
+                    renderPage(previousDetail(detail))
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(
+                                Color.Black.copy(
+                                    alpha = 0.22f * (1f - predictiveBackState.progress),
+                                ),
+                            ),
+                    )
                 }
-                pageSlideTransition(forward)
-            },
-            label = "settings-detail",
-        ) { target ->
-            renderPage(target)
+            }
+            AnimatedContent(
+                targetState = detail,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .predictiveBackTransform(predictiveBackState),
+                transitionSpec = {
+                    if (skipNextTransition) {
+                        EnterTransition.None togetherWith ExitTransition.None
+                    } else {
+                        val forward = when {
+                            initialState != null && previousDetail(initialState) == targetState -> false
+                            initialState == "github_acceleration" -> false
+                            initialState == "update_management" && targetState == "about" -> false
+                            initialState in setOf("update_channels", "update_manifest", "update_prompts") && targetState == "update_management" -> false
+                            initialState == "device" && targetState == "about" -> false
+                            initialState == "about" && targetState == "device" -> true
+                            initialState == "developer_wall" && targetState == "about" -> false
+                            initialState == "about" && targetState == "developer_wall" -> true
+                            initialState == "licenses" && targetState == "about" -> false
+                            initialState == "about" && targetState == "licenses" -> true
+                            initialState == CompliancePageIds.INDEX && targetState == "about" -> false
+                            initialState == "about" && targetState == CompliancePageIds.INDEX -> true
+                            isComplianceDocument(initialState) && targetState == CompliancePageIds.INDEX -> false
+                            initialState == CompliancePageIds.INDEX && isComplianceDocument(targetState) -> true
+                            initialState == "custom_theme_color" && targetState == "theme_mode" -> false
+                            initialState == "font_library" && targetState == "font" -> false
+                            initialState == "device_interaction_control" && targetState == "device_interaction" -> false
+                            initialState == "floating_page" && targetState == "device_interaction_control" -> false
+                            initialState == "theme_mode" && targetState == "custom_theme_color" -> true
+                            initialState == "font" && targetState == "font_library" -> true
+                            initialState == "device_interaction" && targetState == "device_interaction_control" -> true
+                            initialState == "device_interaction_control" && targetState == "floating_page" -> true
+                            initialState in ADDITIONAL_MODEL_DETAIL_IDS && targetState == "topic_summary_model" -> false
+                            initialState == "topic_summary_model" && targetState in ADDITIONAL_MODEL_DETAIL_IDS -> true
+                            initialState in setOf("theme_mode", "font", "refresh_rate", "chat_background", "streaming_output", "folded_replies", "app_icon") && targetState == "theme" -> false
+                            initialState == "theme" && targetState in setOf("theme_mode", "font", "refresh_rate", "chat_background", "streaming_output", "folded_replies", "app_icon") -> true
+                            initialState == "mini_server_logs" && targetState == "mini_server" -> false
+                            initialState == "mini_server" && targetState == "mini_server_logs" -> true
+                            targetState == null -> false
+                            else -> true
+                        }
+                        slideInHorizontally(animationSpec = tween(260)) { fullWidth -> if (forward) fullWidth else -fullWidth / 3 } togetherWith
+                            slideOutHorizontally(animationSpec = tween(260)) { fullWidth -> if (forward) -fullWidth / 3 else fullWidth }
+                    }
+                },
+                label = "settings-detail-transition",
+            ) { target ->
+                renderPage(target)
+            }
         }
     }
 }
@@ -758,7 +798,6 @@ internal fun settingsDetailTitle(context: Context, detail: String): String = whe
     "sub_agents" -> context.getString(R.string.detail_sub_agents)
     "web_search" -> context.getString(R.string.detail_web_search)
     "web_search_blacklist" -> context.getString(R.string.title_domain_blacklist)
-    "native_web" -> context.getString(R.string.native_web_settings)
     "deepseek_search" -> context.getString(R.string.deepseek_search_title)
     "deepseek_fetch" -> context.getString(R.string.deepseek_fetch_title)
     "workspace" -> context.getString(R.string.detail_workspace)

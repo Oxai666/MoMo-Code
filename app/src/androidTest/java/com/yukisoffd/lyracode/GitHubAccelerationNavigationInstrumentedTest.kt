@@ -1,16 +1,12 @@
 package com.yukisoffd.lyracode
 
-import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.SystemClock
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.getOrNull
+import androidx.activity.BackEventCompat
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
-import androidx.test.runner.lifecycle.Stage
 import com.yukisoffd.lyracode.data.AppSettings
 import com.yukisoffd.lyracode.data.AppUpdateInfo
 import com.yukisoffd.lyracode.data.GitHubAccelerationSettings
@@ -95,26 +91,14 @@ class GitHubAccelerationNavigationInstrumentedTest {
         }
     }
 
-    private fun openSettings() {
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.cd_menu)).performClick()
-        val settings = compose.activity.getString(R.string.title_settings)
-        compose.onNode(SemanticsMatcher(settings) {
-            it.config.getOrNull(SemanticsActions.OnClick)?.label == settings
-        }).performClick()
-    }
-
-    private fun systemBack(destination: String) {
-        assertTrue(InstrumentationRegistry.getInstrumentation().uiAutomation
-            .performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
-        compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(destination).fetchSemanticsNodes().size == 1 &&
-                compose.onNodeWithText(destination).isDisplayed()
+    private fun systemBack() {
+        compose.runOnUiThread {
+            compose.activity.onBackPressedDispatcher.dispatchOnBackStarted(BackEventCompat(0f, 300f, 0f, BackEventCompat.EDGE_LEFT))
+            compose.activity.onBackPressedDispatcher.dispatchOnBackProgressed(BackEventCompat(100f, 300f, 0.4f, BackEventCompat.EDGE_LEFT))
         }
-    }
-
-    private fun resumedSettingsWindow(): AppPageActivity? = compose.runOnUiThread {
-        ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
-            .filterIsInstance<AppPageActivity>().singleOrNull()
+        compose.waitForIdle()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
     }
 
     private fun screenshot(name: String) {
@@ -128,7 +112,8 @@ class GitHubAccelerationNavigationInstrumentedTest {
     }
 
     @Test fun aboutEntryUsesSettingsSubpageAndBothBackActionsReturnToUpdateManagement() {
-        openSettings()
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.cd_menu)).performClick()
+        compose.onNodeWithText(compose.activity.getString(R.string.title_settings)).performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.detail_about)).performScrollTo().performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.update_management_title)).performScrollTo().performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.github_acceleration_title)).performScrollTo().performClick()
@@ -139,16 +124,15 @@ class GitHubAccelerationNavigationInstrumentedTest {
         screenshot("github-acceleration-routes.png")
         compose.onNode(hasScrollToIndexAction() and hasAnyDescendant(hasText("GH-Proxy"))).performScrollToIndex(0)
         AppSettings(context).themeMode = "dark"
-        val page = checkNotNull(resumedSettingsWindow())
-        compose.runOnUiThread { page.recreate() }
-        compose.waitUntil(10_000) { resumedSettingsWindow()?.let { it !== page } == true }
+        compose.activityRule.scenario.recreate()
         assertSubpage()
         screenshot("github-acceleration-subpage-dark.png")
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.cd_back)).performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.update_management_title)).assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.github_acceleration_title)).performScrollTo().performClick()
         assertSubpage()
-        systemBack(compose.activity.getString(R.string.update_management_title))
+        systemBack()
+        compose.onNodeWithText(compose.activity.getString(R.string.update_management_title)).assertIsDisplayed()
     }
 
     @Test fun startupUpdateEntryReturnsToOriginalPromptAndRetainsSettings() {
@@ -167,14 +151,16 @@ class GitHubAccelerationNavigationInstrumentedTest {
         compose.onNodeWithText("GitHub acceleration links").performClick()
         assertSubpage()
         assertFalse(GitHubAccelerationSettings(context).load().enabled)
-        systemBack(title)
+        systemBack()
+        compose.onNodeWithText(title).assertIsDisplayed()
         compose.onNodeWithText(compose.activity.getString(R.string.action_later)).performClick()
         compose.onNodeWithContentDescription("Menu").assertIsDisplayed()
         compose.onNodeWithText("GitHub acceleration links").assertDoesNotExist()
     }
 
     @Test fun channelsCanBeReorderedAndReducedToOne() {
-        openSettings()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText(compose.activity.getString(R.string.title_settings)).performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.detail_about)).performScrollTo().performClick()
         compose.onNodeWithText("Update management").performScrollTo().performClick()
         compose.onNodeWithText("Update check channels").performClick()
@@ -184,21 +170,22 @@ class GitHubAccelerationNavigationInstrumentedTest {
         compose.onNodeWithContentDescription("Update manifest (JSON)").performClick()
         compose.onNodeWithContentDescription("Official GitHub").assertIsOn().assertIsNotEnabled()
         assertEquals(listOf(UpdateCheckChannel.GITHUB), manager.checkChannels())
-        systemBack("Update management")
+        systemBack()
         compose.onNodeWithText("Update prompts").performClick()
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.label_no_update_prompt)).performClick()
         assertTrue(manager.updatePromptDisabled())
     }
 
     @Test fun canSelectAndReopenTheBackupManifest() {
-        openSettings()
+        compose.onNodeWithContentDescription("Menu").performClick()
+        compose.onNodeWithText(compose.activity.getString(R.string.title_settings)).performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.detail_about)).performScrollTo().performClick()
         compose.onNodeWithText("Update management").performScrollTo().performClick()
         compose.onNodeWithText("Update manifest").performClick()
         compose.onNodeWithText("Default manifest").assertIsSelected()
         compose.onNodeWithText("Backup manifest").performClick().assertIsSelected()
         assertEquals("https://www.lyracode.cn/api/lcupdate.json", UpdateManager(context).manifestUrl())
-        systemBack("Update management")
+        systemBack()
         compose.onNodeWithText("Update management").assertIsDisplayed()
         compose.onNodeWithText("Update manifest").performClick()
         compose.onNodeWithText("Backup manifest").assertIsSelected()

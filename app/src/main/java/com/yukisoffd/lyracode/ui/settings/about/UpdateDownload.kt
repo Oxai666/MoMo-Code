@@ -1,8 +1,6 @@
 package com.yukisoffd.lyracode
 
 import android.content.Context
-import android.content.Intent
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +48,6 @@ import com.yukisoffd.lyracode.data.DownloadedUpdate
 import com.yukisoffd.lyracode.data.GitHubDownloadTarget
 import com.yukisoffd.lyracode.data.UpdateDownloadProgress
 import com.yukisoffd.lyracode.data.UpdateManager
-import com.yukisoffd.lyracode.filemanager.AndroidPackageInstaller
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -60,22 +57,15 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
-internal fun rememberUpdateDownload(
-    manager: UpdateManager,
-    packageInstaller: AndroidPackageInstaller? = null,
-): UpdateDownload {
+internal fun rememberUpdateDownload(manager: UpdateManager): UpdateDownload {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val awaitingPermission = rememberSaveable { mutableStateOf<String?>(null) }
-    val download = remember(context, manager, packageInstaller, scope) {
-        UpdateDownload(context, manager, scope, awaitingPermission, packageInstaller)
-    }
+    val download = remember(context, manager, scope) { UpdateDownload(context, manager, scope, awaitingPermission) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         download.resumeInstall()
     }
-    download.requestPermission = {
-        permission.launch(manager.installPermissionIntent().apply { removeFlags(Intent.FLAG_ACTIVITY_NEW_TASK) })
-    }
+    download.requestPermission = { permission.launch(manager.installPermissionIntent()) }
     return download
 }
 
@@ -84,7 +74,6 @@ internal class UpdateDownload(
     private val manager: UpdateManager,
     private val scope: CoroutineScope,
     private val permissionPath: MutableState<String?>,
-    private val packageInstaller: AndroidPackageInstaller?,
 ) {
     var pending by mutableStateOf<DownloadedUpdate?>(null)
         private set
@@ -148,45 +137,34 @@ internal class UpdateDownload(
         if (manager.needsInstallPermission()) {
             message = uiText(R.string.notice_auth_pending_install_later)
         } else {
-            verifyAndInstall(File(path), tryPrivilegedInstall = false)
+            verifyAndInstall(File(path))
         }
     }
 
-    private fun verifyAndInstall(file: File, tryPrivilegedInstall: Boolean = true) {
+    private fun verifyAndInstall(file: File) {
         installing = true
         message = uiText(R.string.update_apk_verifying)
         scope.launch {
             try {
                 val result = withContext(Dispatchers.IO) { manager.verifyPendingApk(file) }
                 refreshPending()
-                val apk = result.getOrElse {
-                    message = it.message.orEmpty().ifBlank { uiText(R.string.update_apk_invalid) }
-                    return@launch
-                }
-                if (tryPrivilegedInstall && packageInstaller != null) {
-                    message = uiText(R.string.apk_installing)
-                    val attempt = packageInstaller.install(apk, expectedPackageName = context.packageName)
-                    if (attempt.installed) {
-                        refreshPending()
-                        message = uiText(R.string.apk_install_success, attempt.mode?.displayName.orEmpty())
-                        return@launch
-                    }
-                    if (attempt.diagnostics.isNotEmpty()) {
-                        Log.w("UpdateInstall", attempt.diagnostics.joinToString("\n"))
-                    }
-                }
-                message = ""
-                runCatching {
-                    if (manager.needsInstallPermission()) {
-                        awaitingPermission = apk.absolutePath
-                        requestPermission()
-                    } else {
-                        context.startActivity(manager.installIntent(apk))
-                    }
-                }.onFailure {
-                    awaitingPermission = null
-                    message = it.message.orEmpty().ifBlank { uiText(R.string.notice_cannot_open_installer) }
-                }
+                result.fold(
+                    onSuccess = { apk ->
+                        message = ""
+                        runCatching {
+                            if (manager.needsInstallPermission()) {
+                                awaitingPermission = apk.absolutePath
+                                requestPermission()
+                            } else {
+                                context.startActivity(manager.installIntent(apk))
+                            }
+                        }.onFailure {
+                            awaitingPermission = null
+                            message = it.message.orEmpty().ifBlank { uiText(R.string.notice_cannot_open_installer) }
+                        }
+                    },
+                    onFailure = { message = it.message.orEmpty().ifBlank { uiText(R.string.update_apk_invalid) } },
+                )
             } finally {
                 installing = false
             }

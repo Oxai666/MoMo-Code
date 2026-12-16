@@ -22,7 +22,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.Settings
-import android.util.Log
 import android.webkit.MimeTypeMap
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -30,6 +29,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.snap
@@ -151,6 +152,8 @@ import com.yukisoffd.lyracode.ChatController
 import com.yukisoffd.lyracode.ChatScreen
 import com.yukisoffd.lyracode.R
 import com.yukisoffd.lyracode.ToolApprovalDialog
+import com.yukisoffd.lyracode.predictiveBackTransform
+import com.yukisoffd.lyracode.rememberPredictiveBackGestureState
 import com.yukisoffd.lyracode.ai.ChatRecord
 import com.yukisoffd.lyracode.ai.AgentFileEditResult
 import com.yukisoffd.lyracode.data.AppSettings
@@ -173,7 +176,6 @@ internal fun FileManagerScreen(
     settings: AppSettings,
     termuxExecutor: TermuxExecutor,
     onExit: () -> Unit,
-    nativeWindow: Boolean,
 ) {
     val context = LocalContext.current
     val systemCommandExecutor = remember(context, settings) { SystemCommandExecutor(context, settings) }
@@ -221,14 +223,14 @@ internal fun FileManagerScreen(
         }
         Unit
     }
-    BackHandler(enabled = !nativeWindow, onBack = onExit)
+    BackHandler(enabled = !settings.predictiveBackEnabled, onBack = onExit)
 
     var openFile by remember { mutableStateOf<Pair<File, TextFileContent>?>(null) }
     var previewFile by remember { mutableStateOf<Pair<File, MediaPreviewKind>?>(null) }
     var pendingPackageInstall by remember { mutableStateOf<File?>(null) }
     val scope = rememberCoroutineScope()
-    val packageInstaller = remember(settings, systemCommandExecutor, termuxExecutor) {
-        AndroidPackageInstaller(settings, systemCommandExecutor, termuxExecutor)
+    val packageInstaller = remember(context, settings, systemCommandExecutor, termuxExecutor) {
+        AndroidPackageInstaller(context, settings, systemCommandExecutor, termuxExecutor)
     }
     LaunchedEffect(openFile?.first?.absolutePath) {
         controller.setEditorContextPath(openFile?.first?.absolutePath)
@@ -261,7 +263,6 @@ internal fun FileManagerScreen(
             settings = settings,
             systemCommandExecutor = systemCommandExecutor,
             onExit = onExit,
-            nativeWindow = nativeWindow,
             externalRefreshRevision = aiFileChangeRevision,
             prootInstancesDirectory = prootInstancesDirectory,
             prootInstances = prootLinuxState.instances,
@@ -335,9 +336,6 @@ internal fun FileManagerScreen(
                                         Toast.LENGTH_LONG,
                                     ).show()
                                 } else {
-                                    if (result.diagnostics.isNotEmpty()) {
-                                        Log.w("AndroidPackageInstaller", result.diagnostics.joinToString("\n"))
-                                    }
                                     val readableFile = withContext(Dispatchers.IO) {
                                         fileOperations.prepareReadableCopy(packageFile).getOrElse { packageFile }
                                     }
@@ -413,7 +411,6 @@ internal fun FileManagerScreen(
                         settings = settings,
                         termuxExecutor = termuxExecutor,
                         fileOperations = fileOperations,
-                        previewRoots = prootLinuxState.instances.map { it.rootfsDir },
                         onClose = { openFile = null },
                     )
                 }
@@ -544,7 +541,6 @@ private fun DualPaneFileManager(
     onOpenFile: (File) -> Unit,
     onOpenFileAs: (File, FileOpenMode) -> Unit,
     onExit: () -> Unit,
-    nativeWindow: Boolean,
     externalRefreshRevision: Int,
     prootInstancesDirectory: File,
     prootInstances: List<ProotLinuxInstance>,
@@ -553,7 +549,7 @@ private fun DualPaneFileManager(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val openPreview = rememberFilePreviewOpener(prootInstances.map { it.rootfsDir })
+    val openPreview = rememberFilePreviewOpener()
     val root = LocalFileOperations.storageRoot.absolutePath
     val privateRoot = prootInstances.firstOrNull()?.rootfsDir ?: prootInstancesDirectory
     val initialPath = if (sharedStorageGranted) root else privateRoot.absolutePath
@@ -592,6 +588,8 @@ private fun DualPaneFileManager(
     var privilegedDialogOpen by rememberSaveable { mutableStateOf(false) }
     var privilegedRevision by remember { mutableIntStateOf(0) }
     var privilegedStatus by remember { mutableStateOf("") }
+    var skipNextLeftTransition by remember { mutableStateOf(false) }
+    var skipNextRightTransition by remember { mutableStateOf(false) }
     var instancesWarningPane by remember { mutableStateOf<Int?>(null) }
     val shizukuPermissionListener = remember {
         Shizuku.OnRequestPermissionResultListener { requestCode, _ ->
@@ -701,8 +699,18 @@ private fun DualPaneFileManager(
         }
     }
 
-    val canNavigateUp = !isFileManagerNavigationRoot(File(activePath), File(activeNavigationRootPath))
-    BackHandler(enabled = canNavigateUp || !nativeWindow, onBack = ::navigateActivePaneBack)
+    val predictiveBackState = rememberPredictiveBackGestureState(
+        // At the storage root the app shell owns the gesture so it can draw the
+        // conversation page underneath the complete file-manager surface.
+        enabled = settings.predictiveBackEnabled && !isFileManagerNavigationRoot(File(activePath), File(activeNavigationRootPath)),
+        onBack = {
+            if (activePane == 0) skipNextLeftTransition = true else skipNextRightTransition = true
+            navigateActivePaneBack()
+        },
+    )
+    BackHandler(enabled = !settings.predictiveBackEnabled, onBack = ::navigateActivePaneBack)
+    LaunchedEffect(leftPath) { skipNextLeftTransition = false }
+    LaunchedEffect(rightPath) { skipNextRightTransition = false }
 
     if (privilegedDialogOpen) {
         PrivilegedFileAccessDialog(
@@ -799,7 +807,7 @@ private fun DualPaneFileManager(
             },
             onPreview = {
                 action = null
-                openPreview(selected.file, previewLanguageFor(selected.file)) {
+                openPreview(previewLanguageFor(selected.file)) {
                     val readable = fileOperations.prepareReadableCopy(selected.file).getOrThrow()
                     try {
                         readable.inputStream().readPreviewHtml()
@@ -978,11 +986,15 @@ private fun DualPaneFileManager(
                 Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .clipToBounds(),
+                    .clipToBounds()
+                    .then(if (activePane == 0) Modifier.predictiveBackTransform(predictiveBackState) else Modifier),
             ) {
                 AnimatedContent(
                     targetState = leftPath,
-                    transitionSpec = { fileNavigationTransition(initialState, targetState) },
+                    transitionSpec = {
+                        if (skipNextLeftTransition) EnterTransition.None togetherWith ExitTransition.None
+                        else fileNavigationTransition(initialState, targetState)
+                    },
                     label = "left-directory-transition",
                     modifier = Modifier.fillMaxSize(),
                 ) { animatedPath ->
@@ -1018,11 +1030,15 @@ private fun DualPaneFileManager(
                 Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .clipToBounds(),
+                    .clipToBounds()
+                    .then(if (activePane == 1) Modifier.predictiveBackTransform(predictiveBackState) else Modifier),
             ) {
                 AnimatedContent(
                     targetState = rightPath,
-                    transitionSpec = { fileNavigationTransition(initialState, targetState) },
+                    transitionSpec = {
+                        if (skipNextRightTransition) EnterTransition.None togetherWith ExitTransition.None
+                        else fileNavigationTransition(initialState, targetState)
+                    },
                     label = "right-directory-transition",
                     modifier = Modifier.fillMaxSize(),
                 ) { animatedPath ->
@@ -1858,12 +1874,11 @@ private fun FileEditorScreen(
     settings: AppSettings,
     termuxExecutor: TermuxExecutor,
     fileOperations: PrivilegedFileOperations,
-    previewRoots: List<File>,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val openPreview = rememberFilePreviewOpener(previewRoots)
+    val openPreview = rememberFilePreviewOpener()
     val languages = remember { EditorLanguages(context.assets) }
     var syntax by rememberSaveable(file.absolutePath) { mutableStateOf(languages.forFile(file)?.id) }
     var syntaxDialog by remember { mutableStateOf(false) }
@@ -2136,7 +2151,7 @@ private fun FileEditorScreen(
                 if (syntax in setOf("html", "svg", "markdown", "latex")) {
                     IconButton(onClick = {
                         val snapshot = handle.text()
-                        openPreview(file, syntax.orEmpty()) { snapshot }
+                        openPreview(syntax.orEmpty()) { snapshot }
                     }) {
                         Icon(Icons.Default.OpenInBrowser, contentDescription = context.getString(R.string.ui_preview))
                     }
@@ -2633,7 +2648,7 @@ private fun hasFileManagerPermission(context: Context): Boolean = runCatching {
     }
 }.getOrDefault(false)
 
-internal fun openExternalFile(context: Context, file: File) {
+private fun openExternalFile(context: Context, file: File) {
     runCatching {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val extension = file.extension.lowercase()

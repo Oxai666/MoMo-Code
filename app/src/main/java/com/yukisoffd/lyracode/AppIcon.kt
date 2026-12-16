@@ -10,7 +10,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.yukisoffd.lyracode.data.AppSettings
-import com.yukisoffd.lyracode.plugins.publishPluginLauncherShortcut
 
 enum class AppIcon(val id: String, val alias: String, val preview: Int, val title: Int, val splashTheme: Int) {
     DEFAULT("default", "DefaultLauncher", R.mipmap.ic_launcher, R.string.app_icon_default, R.style.Theme_LyraCode_Splash_Default),
@@ -115,7 +114,6 @@ internal object AppIconManager {
                     )
                 }
             }
-        }.onSuccess { publishPluginLauncherShortcut(context) }
-            .onFailure { Log.e("AppIconManager", "Unable to apply saved launcher icon; will retry next launch", it) }
+        }.onFailure { Log.e("AppIconManager", "Unable to apply saved launcher icon; will retry next launch", it) }
     }
 }

@@ -49,14 +49,7 @@ internal fun syncNewApiAccountServices(settings: AppSettings, account: NewApiAcc
 }
 
 @Composable
-internal fun NewApiLoginDialog(
-    settings: AppSettings,
-    account: NewApiAccountClient,
-    onServicesChanged: () -> Unit,
-    onAuthenticated: (String) -> Unit,
-    onDismiss: () -> Unit,
-    rememberedAccounts: @Composable (enabled: Boolean) -> Unit = {},
-) {
+internal fun NewApiLoginDialog(settings: AppSettings, account: NewApiAccountClient, onServicesChanged: () -> Unit, onAuthenticated: (String) -> Unit, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
     var registering by remember { mutableStateOf(false) }
@@ -110,7 +103,6 @@ internal fun NewApiLoginDialog(
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (!registering && flowToken == null) rememberedAccounts(!busy)
                 OutlinedTextField(
                     value = siteUrl,
                     onValueChange = { value ->

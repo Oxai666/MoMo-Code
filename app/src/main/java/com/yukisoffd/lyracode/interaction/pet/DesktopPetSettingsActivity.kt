@@ -22,6 +22,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.yukisoffd.lyracode.LyraCodeTheme
 import com.yukisoffd.lyracode.R
 import com.yukisoffd.lyracode.localizedContext
+import com.yukisoffd.lyracode.rememberPredictiveBackGestureState
+import com.yukisoffd.lyracode.predictiveBackTransform
 import androidx.activity.compose.BackHandler
 import com.yukisoffd.lyracode.data.AppSettings
 import org.json.JSONObject
@@ -55,9 +57,7 @@ class DesktopPetSettingsActivity : ComponentActivity() {
                 AppSettings.FONT_SCALE_CUSTOM -> settings.customFontScale
                 else -> resources.configuration.fontScale
             }.coerceIn(AppSettings.MIN_FONT_SCALE, AppSettings.MAX_FONT_SCALE)
-            LyraCodeTheme(dark, settings.dynamicColorEnabled, scale, settings, 0, 0) {
-                SettingsPage(settings.predictiveBackEnabled)
-            }
+            LyraCodeTheme(dark, settings.dynamicColorEnabled, scale, settings, 0, 0) { SettingsPage(settings.predictiveBackEnabled) }
         }
     }
     private fun save(key: String, value: Any) {
@@ -75,10 +75,16 @@ class DesktopPetSettingsActivity : ComponentActivity() {
         val active = remember(revision) { DevicePetStore.activeKey(this) }
         var picker by remember { mutableStateOf(false) }
         var removing by remember { mutableStateOf<DevicePetStore.PetEntry?>(null) }
+        val backState = rememberPredictiveBackGestureState(enabled = predictiveEnabled && !picker && removing == null && !editing, retainCompletedState = true) {
+            finish()
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
         BackHandler(enabled = !predictiveEnabled && !picker && removing == null && !editing) { finish() }
         val snackbar = remember { SnackbarHostState() }
         LaunchedEffect(notice) { if (notice.isNotEmpty()) { snackbar.showSnackbar(notice); notice = "" } }
         Scaffold(
+            modifier = Modifier.predictiveBackTransform(backState),
             topBar = { TopAppBar(title = { Text(getString(R.string.pet_settings_title), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = { IconButton(onClick = { finish() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, getString(R.string.cd_back)) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },

@@ -280,10 +280,7 @@ internal fun AgentToolSettings(settings: AppSettings, termuxExecutor: TermuxExec
     var disabled by remember(externalRevision) { mutableStateOf(settings.disabledTools()) }
     var query by rememberSaveable { mutableStateOf("") }
     var showReachabilityPage by rememberSaveable { mutableStateOf(false) }
-    val pluginTools = com.yukisoffd.lyracode.plugins.LocalPluginExtensions.current.flatMap { plugin ->
-        plugin.tools.map { tool -> AgentToolInfo(tool.name, "${plugin.name} · ${tool.key}", tool.function.getString("description")) }
-    }
-    val localTools = (agentToolCatalog() + pluginTools).filter {
+    val localTools = agentToolCatalog().filter {
         it.name != "proot_command" || prootState.instances.any { instance -> instance.enabled }
     }
     val mcpTools = remember(disabled, externalRevision) { settings.enabledMcpTools() }
@@ -747,7 +744,6 @@ internal fun agentToolCatalog(): List<AgentToolInfo> = listOf(
     AgentToolInfo("run_command", uiText(R.string.tool_run_command), uiText(R.string.tool_run_command_desc)),
     AgentToolInfo("web_search", uiText(R.string.tool_web_search), uiText(R.string.tool_web_search_desc)),
     AgentToolInfo("read_web_page", uiText(R.string.tool_read_web_page), uiText(R.string.tool_read_web_page_desc)),
-    AgentToolInfo("browser_page", uiText(R.string.tool_browser_page), uiText(R.string.tool_browser_page_desc)),
     AgentToolInfo("mark_web_sources", uiText(R.string.tool_mark_web_sources), uiText(R.string.tool_mark_web_sources_desc)),
     AgentToolInfo("create_widget", uiText(R.string.widget_title), uiText(R.string.widget_tool_description)),
     AgentToolInfo("create_chart", uiText(R.string.tool_create_chart), uiText(R.string.tool_create_chart_desc)),

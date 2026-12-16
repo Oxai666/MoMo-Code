@@ -83,27 +83,6 @@ val generateTokenizerAssets by tasks.registering(GenerateTokenizerAssets::class)
     outputDirectory.set(layout.buildDirectory.dir("generated/deepseekV4Assets"))
 }
 
-@CacheableTask
-abstract class GeneratePluginShortcuts : DefaultTask() {
-    @get:Input abstract val packageName: Property<String>
-    @get:OutputDirectory abstract val outputDirectory: DirectoryProperty
-
-    @TaskAction fun generate() {
-        val output = outputDirectory.file("xml/plugin_shortcuts.xml").get().asFile
-        output.parentFile.mkdirs()
-        // Android reads the intent's package as a literal while parsing static shortcuts.
-        output.writeText("""
-            <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-                <shortcut android:shortcutId="disable-all-plugins" android:enabled="true"
-                    android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/plugins_disable_all">
-                    <intent android:action="android.intent.action.VIEW" android:targetPackage="${packageName.get()}"
-                        android:targetClass="com.yukisoffd.lyracode.plugins.PluginRecoveryActivity" />
-                </shortcut>
-            </shortcuts>
-        """.trimIndent())
-    }
-}
-
 tasks.withType<Test>().configureEach {
     val tokenizerAsset = generateTokenizerAssets.flatMap { it.outputDirectory.file("deepseek-v4.bin") }
     dependsOn(generateTokenizerAssets)
@@ -131,8 +110,8 @@ android {
         applicationId = "com.yukisoffd.lyracode"
         minSdk = 26
         targetSdk = 37
-        versionCode = 97
-        versionName = "4.4.0"
+        versionCode = 94
+        versionName = "4.3.2"
 
         if (!enableAbiSplits) {
             ndk {
@@ -233,11 +212,6 @@ android {
 
 androidComponents {
     onVariants { variant ->
-        val shortcuts = tasks.register<GeneratePluginShortcuts>("generate${variant.name.replaceFirstChar { it.uppercaseChar() }}PluginShortcuts") {
-            packageName.set(variant.applicationId)
-            outputDirectory.set(layout.buildDirectory.dir("generated/shortcuts/${variant.name}"))
-        }
-        variant.sources.res?.addGeneratedSourceDirectory(shortcuts, GeneratePluginShortcuts::outputDirectory)
         variant.sources.assets?.addGeneratedSourceDirectory(
             generateTokenizerAssets,
             GenerateTokenizerAssets::outputDirectory,
@@ -276,12 +250,9 @@ val verifyBundledProotRuntime by tasks.registering {
 tasks.named("preBuild").configure { dependsOn(verifyBundledProotRuntime) }
 
 dependencies {
-    implementation(project(":combolite"))
     implementation(project(":lyra_x11"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.browser)
-    implementation(libs.androidx.webkit)
-    implementation(libs.jsoup)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

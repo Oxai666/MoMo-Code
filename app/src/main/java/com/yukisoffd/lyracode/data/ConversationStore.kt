@@ -5,7 +5,6 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.net.Uri
-import androidx.core.database.sqlite.transaction
 import com.yukisoffd.lyracode.R
 import com.yukisoffd.lyracode.workspace.UploadedFileManager
 import com.yukisoffd.lyracode.workspace.externalizeInlineAttachmentDataUrls
@@ -34,7 +33,6 @@ data class Conversation(
     val autoCompressionTurnThreshold: Int = ConversationStore.DEFAULT_AUTO_COMPRESSION_TURNS,
     val autoCompressionTokenThreshold: Long = ConversationStore.DEFAULT_AUTO_COMPRESSION_TOKENS,
     val projectId: Long = 0L,
-    val parentConversationId: Long = 0L,
 )
 
 data class ChatProject(
@@ -111,8 +109,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                 auto_compression_mode TEXT NOT NULL DEFAULT 'off',
                 auto_compression_turn_threshold INTEGER NOT NULL DEFAULT 20,
                 auto_compression_token_threshold INTEGER NOT NULL DEFAULT 131072,
-                project_id INTEGER NOT NULL DEFAULT 0,
-                parent_conversation_id INTEGER NOT NULL DEFAULT 0
+                project_id INTEGER NOT NULL DEFAULT 0
             )
             """.trimIndent(),
         )
@@ -262,23 +259,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         if (oldVersion < 12) createUsageTokenIndex(db)
         if (oldVersion < 13) createSubAgentTaskTable(db)
         if (oldVersion in 13 until 14) db.execSQL(SubAgentTaskSchema.UPGRADE_13_TO_14)
-        if (oldVersion < 15) {
-            if (oldVersion >= 13) db.execSQL("ALTER TABLE sub_agent_tasks ADD COLUMN reasoning_effort TEXT NOT NULL DEFAULT ''")
-            db.execSQL("ALTER TABLE conversations ADD COLUMN parent_conversation_id INTEGER NOT NULL DEFAULT 0")
-            // Recover links while the old batch rows still exist. Delivered rows are eventually pruned.
-            db.execSQL("""
-                UPDATE conversations SET parent_conversation_id = COALESCE(
-                    (SELECT parent_conversation_id FROM sub_agent_tasks WHERE child_conversation_id = conversations.id LIMIT 1), 0
-                ) WHERE mode = 'subagent'
-            """.trimIndent())
-            db.execSQL("""
-                UPDATE conversations SET
-                    title = COALESCE((SELECT task_text FROM sub_agent_tasks WHERE child_conversation_id = conversations.id LIMIT 1), title),
-                    workspace_uri = COALESCE((SELECT workspace_uri FROM conversations p WHERE p.id = conversations.parent_conversation_id), workspace_uri),
-                    project_id = COALESCE((SELECT project_id FROM conversations p WHERE p.id = conversations.parent_conversation_id), project_id)
-                WHERE mode = 'subagent' AND parent_conversation_id > 0
-            """.trimIndent())
-        }
     }
 
     fun createConversation(
@@ -288,7 +268,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         mode: String = MODE_NORMAL,
         workspaceUri: String = "",
         projectId: Long = 0L,
-        parentConversationId: Long = 0L,
     ): Long {
         val now = System.currentTimeMillis()
         return writableDatabase.insert(
@@ -303,7 +282,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                 put("updated_at", now)
                 put("mode", mode)
                 put("workspace_uri", workspaceUri)
-                put("parent_conversation_id", parentConversationId)
                 put("project_id", projectId.coerceAtLeast(0L))
             },
         )
@@ -341,7 +319,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                         put("expected_output", task.expectedOutput)
                         put("capability_hint", task.capabilityHint)
                         put("preferred_agent", task.preferredAgent)
-                        put("reasoning_effort", task.reasoningEffort)
                         put("user_message_id", userMessageId)
                         put("tool_call_id", toolCallId)
                         put("status", SubAgentTaskStatus.PENDING)
@@ -534,7 +511,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         batchId = getString(SUB_AGENT_TASK_BATCH_ID).orEmpty(),
         preferredAgent = getString(SUB_AGENT_TASK_PREFERRED_AGENT).orEmpty(),
         updatedAt = getLong(SUB_AGENT_TASK_UPDATED_AT),
-        reasoningEffort = getString(SUB_AGENT_TASK_REASONING_EFFORT).orEmpty(),
     )
 
     fun createConversationBranch(
@@ -619,11 +595,11 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         autoCompressionTokenThreshold: Long,
         projectId: Long,
     ): Long {
-        return writableDatabase.insertOrThrow(
+        return writableDatabase.insert(
             "conversations",
             null,
             ContentValues().apply {
-                put("title", if (mode == MODE_SUBAGENT) title else title.take(120))
+                put("title", title.take(120))
                 put("status", status)
                 put("profile_id", profileId)
                 put("model", model)
@@ -650,13 +626,8 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         val clauses = mutableListOf<String>()
         val args = mutableListOf<String>()
         mode?.let {
-            if (it == MODE_NORMAL && includeSubAgents) {
-                clauses += "mode IN (?, ?)"
-                args += listOf(MODE_NORMAL, MODE_SUBAGENT)
-            } else {
-                clauses += "mode=?"
-                args += it
-            }
+            clauses += "mode=?"
+            args += it
         }
         if (mode == null && !includeSubAgents) {
             clauses += "mode<>?"
@@ -699,7 +670,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                             autoCompressionMode = it.getString(13),
                             autoCompressionTurnThreshold = it.getInt(14),
                             autoCompressionTokenThreshold = it.getLong(15),
-                            projectId = it.getLong(16), parentConversationId = it.getLong(17),
+                            projectId = it.getLong(16),
                         ),
                     )
                 }
@@ -725,7 +696,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                 mode = it.getString(9), workspaceUri = it.getString(10), compressedContext = it.getString(11),
                 compressedThroughMessageId = it.getLong(12), autoCompressionMode = it.getString(13),
                 autoCompressionTurnThreshold = it.getInt(14), autoCompressionTokenThreshold = it.getLong(15),
-                projectId = it.getLong(16), parentConversationId = it.getLong(17),
+                projectId = it.getLong(16),
             )
         }
     }
@@ -809,7 +780,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         updatedAt: Long,
         pinnedAt: Long,
         archivedAt: Long,
-    ): Long = writableDatabase.insertOrThrow(
+    ): Long = writableDatabase.insert(
         "projects",
         null,
         ContentValues().apply {
@@ -1057,7 +1028,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         createdAt: Long,
     ): Long {
         val storedContent = messageContentForStorage(content)
-        val id = writableDatabase.insertOrThrow(
+        val id = writableDatabase.insert(
             "messages",
             null,
             ContentValues().apply {
@@ -1459,7 +1430,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                 }
             })
             .put("conversations", JSONArray().also { array ->
-                conversations(includeSubAgents = true, archived = null).forEach { conversation ->
+                conversations(archived = null).forEach { conversation ->
                     array.put(
                         JSONObject()
                             .put("id", conversation.id)
@@ -1474,7 +1445,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                             .put("mode", conversation.mode)
                             .put("workspaceUri", conversation.workspaceUri)
                             .put("projectId", conversation.projectId)
-                            .put("parentConversationId", conversation.parentConversationId)
                             .put("compressedContext", conversation.compressedContext)
                             .put("compressedMessageCount", messages(conversation.id).count { it.id <= conversation.compressedThroughMessageId })
                             .put("autoCompressionMode", conversation.autoCompressionMode)
@@ -1504,17 +1474,13 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
 
     fun importJson(root: JSONObject, mode: String): String {
         val array = root.optJSONArray("conversations") ?: return appContext.getString(R.string.notice_no_compatible_data)
-        return writableDatabase.transaction { importConversations(root, array, mode) }
-    }
-
-    private fun SQLiteDatabase.importConversations(root: JSONObject, array: JSONArray, mode: String): String {
         if (mode == "replace") {
-            delete("usage_model_requests", null, null)
-            delete("usage_message_events", null, null)
-            delete("sub_agent_tasks", null, null)
-            delete("messages", null, null)
-            delete("conversations", null, null)
-            delete("projects", null, null)
+            writableDatabase.delete("usage_model_requests", null, null)
+            writableDatabase.delete("usage_message_events", null, null)
+            writableDatabase.delete("sub_agent_tasks", null, null)
+            writableDatabase.delete("messages", null, null)
+            writableDatabase.delete("conversations", null, null)
+            writableDatabase.delete("projects", null, null)
         }
         val importedProjectIds = mutableMapOf<Long, Long>()
         val projectArray = root.optJSONArray("projects") ?: JSONArray()
@@ -1540,9 +1506,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             )
             if (exportedId > 0L && importedId > 0L) importedProjectIds[exportedId] = importedId
         }
-        // Backups are ordered by activity, so a child may precede its parent.
-        val conversationIds = mutableMapOf<Long, Long>()
-        val childParents = mutableMapOf<Long, Long>()
         var importedConversations = 0
         var importedMessages = 0
         var skippedConversations = 0
@@ -1558,8 +1521,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             val exportedUpdatedAt = item.optLong("updatedAt", exportedCreatedAt)
             val messages = item.optJSONArray("messages") ?: JSONArray()
             val mappedProjectId = importedProjectIds[item.optLong("projectId", 0L)] ?: 0L
-            val exportedId = item.optLong("id")
-            val existingId = if (mode == "replace") null else matchingConversationId(
+            if (mode != "replace" && importedConversationExists(
                     title = title,
                     profileId = item.optString("profileId"),
                     model = item.optString("model"),
@@ -1570,8 +1532,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                     projectId = mappedProjectId,
                     messages = messages,
                 )
-            if (existingId != null) {
-                if (exportedId > 0L) conversationIds[exportedId] = existingId
+            ) {
                 skippedConversations++
                 continue
             }
@@ -1592,8 +1553,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
                 autoCompressionTokenThreshold = item.optLong("autoCompressionTokenThreshold", DEFAULT_AUTO_COMPRESSION_TOKENS),
                 projectId = mappedProjectId,
             )
-            if (exportedId > 0L) conversationIds[exportedId] = conversationId
-            if (importedMode == MODE_SUBAGENT) childParents[conversationId] = item.optLong("parentConversationId")
             for (messageIndex in 0 until messages.length()) {
                 val message = messages.optJSONObject(messageIndex) ?: continue
                 addImportedMessage(
@@ -1619,18 +1578,13 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             }
             importedConversations++
         }
-        childParents.forEach { (child, exportedParent) ->
-            val parent = conversationIds[exportedParent] ?: return@forEach
-            update("conversations", ContentValues().apply { put("parent_conversation_id", parent) },
-                "id=?", arrayOf(child.toString()))
-        }
         return buildString {
             append(appContext.getString(R.string.import_result_conversations, importedConversations, importedMessages))
             if (skippedConversations > 0) append(appContext.getString(R.string.import_result_skipped, skippedConversations))
         }
     }
 
-    private fun matchingConversationId(
+    private fun importedConversationExists(
         title: String,
         profileId: String,
         model: String,
@@ -1640,14 +1594,14 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         archivedAt: Long,
         projectId: Long,
         messages: JSONArray,
-    ): Long? {
+    ): Boolean {
         val exportedSignature = importedMessagesSignature(messages)
         return readableDatabase.query(
             "conversations",
             arrayOf("id"),
             "title=? AND profile_id=? AND model=? AND created_at=? AND updated_at=? AND mode=? AND archived_at=? AND project_id=?",
             arrayOf(
-                if (mode == MODE_SUBAGENT) title else title.take(120),
+                title.take(120),
                 profileId,
                 model,
                 createdAt.toString(),
@@ -1661,9 +1615,9 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             null,
         ).use { cursor ->
             while (cursor.moveToNext()) {
-                if (storedMessagesSignature(cursor.getLong(0)) == exportedSignature) return@use cursor.getLong(0)
+                if (storedMessagesSignature(cursor.getLong(0)) == exportedSignature) return@use true
             }
-            null
+            false
         }
     }
 
@@ -1740,10 +1694,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
 
     private fun ChatMessage.toOpenAiJson(): JSONObject {
         val raw = rawJson?.takeIf { it.isNotBlank() }?.let { runCatching { JSONObject(it) }.getOrNull() }
-            ?.also {
-                sanitizeAssistantRaw(it)
-                it.remove(com.yukisoffd.lyracode.ai.LYRA_USAGE_KEY)
-            }
+            ?.also { sanitizeAssistantRaw(it) }
         return raw ?: JSONObject()
             .put("role", role)
             .put("content", if (role == "assistant") cleanGeneratedText(content) else content)
@@ -1815,7 +1766,7 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             "id", "title", "status", "profile_id", "model", "created_at", "updated_at",
             "pinned_at", "archived_at", "mode", "workspace_uri", "compressed_context",
             "compressed_through_message_id", "auto_compression_mode",
-            "auto_compression_turn_threshold", "auto_compression_token_threshold", "project_id", "parent_conversation_id",
+            "auto_compression_turn_threshold", "auto_compression_token_threshold", "project_id",
         )
         private val PROJECT_COLUMNS = arrayOf(
             "id", "name", "workspace_uri", "created_at", "updated_at", "pinned_at", "archived_at",
@@ -1845,7 +1796,6 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
             "preferred_agent",
             "tool_call_id",
             "updated_at",
-            "reasoning_effort",
         )
         private const val SUB_AGENT_TASK_INDEX = 0
         private const val SUB_AGENT_TASK_TEXT = 1
@@ -1860,6 +1810,5 @@ class ConversationStore(private val appContext: Context, inMemory: Boolean = fal
         private const val SUB_AGENT_TASK_PREFERRED_AGENT = 10
         private const val SUB_AGENT_TASK_TOOL_CALL_ID = 11
         private const val SUB_AGENT_TASK_UPDATED_AT = 12
-        private const val SUB_AGENT_TASK_REASONING_EFFORT = 13
     }
 }

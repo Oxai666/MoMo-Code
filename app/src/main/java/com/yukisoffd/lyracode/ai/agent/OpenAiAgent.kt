@@ -14,25 +14,12 @@ import com.yukisoffd.lyracode.DeviceInfoCollector
 import com.yukisoffd.lyracode.R
 import com.yukisoffd.lyracode.data.ApiProfile
 import com.yukisoffd.lyracode.data.AppSettings
-import com.yukisoffd.lyracode.data.DeepSeekHarnessProtocol
 import com.yukisoffd.lyracode.data.BackupManager
 import com.yukisoffd.lyracode.data.ChatMessage
 import com.yukisoffd.lyracode.data.ConversationStore
 import com.yukisoffd.lyracode.data.DeepSeekV4Tokenizer
 import com.yukisoffd.lyracode.data.messageTokenCosts
 import com.yukisoffd.lyracode.data.McpServerConfig
-import com.yukisoffd.lyracode.plugins.PluginExtensions
-import com.yukisoffd.lyracode.plugins.CapabilityKind
-import com.yukisoffd.lyracode.plugins.CapabilityBinding
-import com.yukisoffd.lyracode.plugins.CapabilityRegistry
-import com.yukisoffd.lyracode.plugins.ContributionMode
-import com.yukisoffd.lyracode.plugins.PluginOperations
-import com.yukisoffd.lyracode.plugins.MODEL_OPERATION
-import com.yukisoffd.lyracode.plugins.ModelProvider
-import com.yukisoffd.lyracode.plugins.TOOL_OPERATION
-import com.yukisoffd.lyracode.plugins.modelProvider
-import com.yukisoffd.lyracode.plugins.PluginFailure
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import com.yukisoffd.lyracode.data.McpToolDefinition
 import com.yukisoffd.lyracode.data.MediaGenerationKind
 import com.yukisoffd.lyracode.data.InterruptedWritePath
@@ -139,8 +126,7 @@ class OpenAiAgent(
     private fun scopedToolsFor(conversationId: Long) = scopedTools?.takeIf { it.conversationId == conversationId }
     private val subAgentRuns = SubAgentRunRegistry()
     /** Notified when a sub-agent batch starts or ends so the composer can refresh its note. */
-    internal var subAgentRunStateChanged: ((Long) -> Unit)? = null
-    internal var subAgentUpdate: ((parentId: Long, childId: Long, update: ChatUpdate) -> Unit)? = null
+    internal var subAgentRunStateChanged: (() -> Unit)? = null
     /** True while [runSubAgents] is executing for this parent conversation. */
     internal fun isSubAgentRunning(conversationId: Long): Boolean = subAgentRuns.isRunning(conversationId)
 
@@ -308,10 +294,6 @@ class OpenAiAgent(
         val input = firstUserMessage.trim().take(4000)
         require(input.isNotBlank()) { "首条消息不能为空" }
         val instruction = "Create a short title for the new conversation below. Use 4-12 Chinese characters for Chinese content or 2-6 words for English content. Output only the title, with no quotes, prefix, punctuation, or explanation."
-        if (profile.usesPluginProtocol) {
-            val title = requestPluginText(profile, model, instruction, input, TOPIC_SUMMARY_MAX_OUTPUT_TOKENS, "title")
-            return@withContext sanitizeConversationTopic(splitInlineThink(title, "").first)
-        }
         val rawTitle = when (profile.apiFormat) {
             ApiProfile.API_FORMAT_ANTHROPIC -> {
                 val payload = JSONObject().put("model", model).put("max_tokens", TOPIC_SUMMARY_MAX_OUTPUT_TOKENS).put("temperature", 0.2)
@@ -502,7 +484,6 @@ class OpenAiAgent(
         input: String,
         maxOutputTokens: Int,
     ): String {
-        if (profile.usesPluginProtocol) return requestPluginText(profile, model, instruction, input, maxOutputTokens, "compression")
         var budget = maxOutputTokens
         repeat(2) { attempt ->
             currentCoroutineContext().ensureActive()
@@ -625,24 +606,19 @@ class OpenAiAgent(
     private val reachabilityService = AgentReachabilityService(client, reachabilityClient)
 
     fun fetchModels(profile: ApiProfile): Result<List<String>> = when {
-        profile.usesPluginProtocol -> Result.failure(UnsupportedOperationException(uiText(R.string.plugins_protocol_help)))
         profile.isDeepSeekHarness -> runCatching { settings.deepSeekHarnessAccount.fetchModels(profile.id) }
         profile.isChatGpt -> runCatching { settings.chatGptAccount.fetchModels(profile.chatGptAccountId).map { it.slug } }
         else -> reachabilityService.fetchModels(profile)
     }
 
     fun checkReachability(profile: ApiProfile, models: List<String>): ProviderReachabilityReport =
-        if (profile.usesPluginProtocol) ProviderReachabilityReport(false, 0, uiText(R.string.plugins_protocol_help),
-            models.map { checkModelReachability(profile, it) })
-        else reachabilityService.checkReachability(profile, models)
+        reachabilityService.checkReachability(profile, models)
 
     fun checkProviderReachability(profile: ApiProfile): ProviderReachabilityResult =
-        if (profile.usesPluginProtocol) ProviderReachabilityResult(false, 0, uiText(R.string.plugins_protocol_help))
-        else reachabilityService.checkProviderReachability(profile)
+        reachabilityService.checkProviderReachability(profile)
 
     fun checkModelReachability(profile: ApiProfile, model: String): ModelReachabilityResult =
-        if (profile.usesPluginProtocol) ModelReachabilityResult(model, false, 0, uiText(R.string.plugins_protocol_help))
-        else reachabilityService.checkModelReachability(profile, model)
+        reachabilityService.checkModelReachability(profile, model)
 
     private fun replayBatchMatches(conversationId: Long, batch: OpenSubAgentBatch, call: ToolCall): Boolean {
         if (call.name != "run_sub_agents") return false
@@ -655,7 +631,7 @@ class OpenAiAgent(
                 SubAgentResume.RequestedTask(
                     index, task.task, task.readOnly,
                     task.writePaths.map(subAgentWriteCoordinator::normalizeWorkspacePath),
-                    task.expectedOutput, task.capabilityHint, task.preferredAgent, task.reasoningEffort,
+                    task.expectedOutput, task.capabilityHint, task.preferredAgent,
                 )
             }
             val userMessageId = conversationStore.lastUserMessageId(conversationId)
@@ -780,32 +756,17 @@ class OpenAiAgent(
                 // results were appended and before the next assistant turn. Never inject a user
                 // message between an assistant tool_call and its tool results.
                 drainSteering(conversationId, profile, model, runSkills, onUpdate)
-                if (!isMediaGenerationModel(model) && (activeAssistantId != 0L || !subAgentContexts.containsKey(conversationId))) {
+                if (!isMediaGenerationModel(model)) {
                     ensureRuntimeContextSnapshot(conversationId, profile, model, runSkills.ids)
                 }
                 val assistantId = conversationStore.addMessage(conversationId, "assistant", "", profileId = profile.id, model = model)
                 activeAssistantId = assistantId
                 onUpdate(ChatUpdate("", "", uiText(R.string.ui_generating), assistantId))
-                val operations = if (scopedToolsFor(conversationId) == null && !isSubAgentConversation(conversationId)) {
-                    PluginOperations(context, CapabilityRegistry(PluginExtensions.catalog(context)))
-                } else null
-                val eventData = JSONObject().put("conversationId", conversationId).put("messageId", assistantId)
-                    .put("profileId", profile.id).put("apiFormat", profile.apiFormat).put("model", model)
-                    .put("endpoint", displayModelEndpoint(profile, model))
-                var actualModel = model
-                val result = try {
-                    val cancelledBy = operations?.before(MODEL_OPERATION, eventData) { patch ->
-                        patch.optString("model").trim().takeIf { it.isNotBlank() && it.length <= 256 }?.let {
-                            actualModel = it
-                            eventData.put("model", it).put("endpoint", displayModelEndpoint(profile, it))
-                        }
-                    }
-                    check(cancelledBy == null) { uiText(R.string.plugins_model_cancelled, cancelledBy.orEmpty()) }
-                    streamModel(
+                val result = streamModel(
                     conversationId = conversationId,
                     excludeMessageId = assistantId,
                     profile = profile,
-                    model = actualModel,
+                    model = model,
                     onDelta = { content, thinking ->
                         conversationStore.updateMessage(assistantId, content = content, thinking = thinking)
                         onUpdate(ChatUpdate(content, thinking, uiText(R.string.ui_generating), assistantId))
@@ -831,44 +792,21 @@ class OpenAiAgent(
                             ),
                         )
                     },
-                    )
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    operations?.after(MODEL_OPERATION, eventData, "failed")
-                    throw e
-                }
+                )
                 currentCoroutineContext().ensureActive()
-                val inputEstimate = estimatedPromptInputTokens(conversationId, assistantId, actualModel)
-                val outputEstimate = estimatedAssistantOutputTokens(result.content, result.thinking, result.rawMessage.toString())
-                val usage = result.providerUsage
-                val deepSeekRate = usage?.cacheHitPercent?.takeIf {
-                    profile.usesOfficialDeepSeekEndpoint() || isDeepSeekApiProfile(profile)
-                }
-                val usageDetails = JSONObject()
-                    .put("inputTokens", usage?.input ?: inputEstimate)
-                    .put("inputEstimated", usage?.input == null)
-                    .put("outputTokens", usage?.output ?: outputEstimate)
-                    .put("outputEstimated", usage?.output == null)
-                    .put("cachedInputTokens", usage?.cached)
-                    .put("cacheHitPercent", usage?.cacheHitPercent)
-                    .put("endpoint", displayModelEndpoint(profile, actualModel))
-                    .put("model", actualModel)
-                    .put("localCache", result.fromCache)
                 conversationStore.updateMessage(
                     assistantId,
                     content = result.content,
                     thinking = result.thinking,
-                    rawJson = result.rawMessage.put(LYRA_USAGE_KEY, usageDetails).toString(),
+                    rawJson = result.rawMessage.toString(),
                     tokensPerSecond = result.tokensPerSecond,
-                    deepSeekCacheHitRate = deepSeekRate,
+                    deepSeekCacheHitRate = result.deepSeekCacheHitRate,
                 )
                 conversationStore.recordUsageModelRequest(
                     assistantId,
-                    inputEstimate,
-                    outputEstimate,
+                    estimatedPromptInputTokens(conversationId, assistantId, model),
+                    estimatedAssistantOutputTokens(result.content, result.thinking, result.rawMessage.toString()),
                 )
-                eventData.put("usage", usageDetails)
-                operations?.after(MODEL_OPERATION, eventData, "completed")
                 onUpdate(
                     ChatUpdate(
                         content = result.content,
@@ -876,7 +814,7 @@ class OpenAiAgent(
                         status = if (result.fromCache) uiText(R.string.ui_cache_hit) else uiText(R.string.ui_model_completed),
                         messageId = assistantId,
                         tokensPerSecond = result.tokensPerSecond,
-                        deepSeekCacheHitRate = deepSeekRate,
+                        deepSeekCacheHitRate = result.deepSeekCacheHitRate,
                     ),
                 )
                 // Steer boundary B: a steer can arrive while the final response streams. Drain
@@ -892,53 +830,49 @@ class OpenAiAgent(
                     conversationStore.setConversationMeta(conversationId, status = ConversationStore.STATUS_IDLE, profileId = profile.id, model = model)
                     return
                 }
-                if (scopedToolsFor(conversationId) == null) {
-                    val updates = Mutex()
-                    // Extensions may override a read or add stateful before/after hooks.
-                    val readRegistry = if (result.toolCalls.size < 2) null else {
-                        CapabilityRegistry(PluginExtensions.catalog(context)).takeIf { registry ->
-                            registry.hooks(TOOL_OPERATION, "before").isEmpty() &&
-                                registry.hooks(TOOL_OPERATION, "after").isEmpty() &&
-                                result.toolCalls.none { registry.toolOverride(it.name) != null ||
-                                    registry.find(CapabilityKind.Tool, it.name) != null }
-                        }
-                    }
-                    suspend fun report(text: String) = updates.withLock {
-                        onUpdate(ChatUpdate(result.content, result.thinking, text, assistantId))
-                    }
-                    runToolRound(result.toolCalls, parallel = readRegistry != null, execute = { call ->
-                        executeTool(conversationId, call, readRegistry = readRegistry, onStatus = ::report)
-                    }, store = { call, output ->
-                        conversationStore.addMessage(
-                            conversationId, "tool", PendingToolCallReplay.storedOutput(call.name, output, MAX_TOOL_RESULT_CHARS),
-                            profileId = profile.id, model = model, toolCallId = call.id,
-                        )
-                        flushDeliveredSubAgentBatch(conversationId, call.name)
-                        report(uiText(R.string.ui_tool_complete) + call.name)
-                    })
-                    continue
-                }
-                // Device actions require a live foreground session and an interruptible row.
-                for (call in result.toolCalls) {
+                result.toolCalls.forEach { call ->
                     currentCoroutineContext().ensureActive()
-                    if (scopedToolsFor(conversationId)?.finished == true) break
-                    val pendingToolId = conversationStore.addMessage(
-                        conversationId, "tool", runningToolStatus(call),
-                        profileId = profile.id, model = model, toolCallId = call.id,
-                    )
-                    onUpdate(ChatUpdate("", "", runningToolStatus(call), forceReload = true))
-                    try {
+                    if (scopedToolsFor(conversationId)?.finished == true) return@forEach
+                    // Scoped tools may wait for foreground approval or be interrupted. Keep
+                    // their row in execution order before starting, and update that same row.
+                    val pendingToolId = if (scopedToolsFor(conversationId) != null) {
+                        conversationStore.addMessage(
+                            conversationId, "tool", runningToolStatus(call),
+                            profileId = profile.id, model = model, toolCallId = call.id,
+                        ).also {
+                            onUpdate(ChatUpdate("", "", runningToolStatus(call), forceReload = true))
+                        }
+                    } else null
+                    onUpdate(ChatUpdate(result.content, result.thinking, runningToolStatus(call), assistantId))
+                    val toolResult = try {
                         val output = executeTool(conversationId, call) { toolStatus ->
                             onUpdate(ChatUpdate(result.content, result.thinking, toolStatus, assistantId))
                         }
                         currentCoroutineContext().ensureActive()
-                        conversationStore.updateMessage(pendingToolId, content = output)
+                        output
                     } catch (error: Throwable) {
-                        conversationStore.updateMessage(pendingToolId, content = uiText(R.string.ui_request_interrupted) + error.message.orEmpty())
+                        pendingToolId?.let {
+                            conversationStore.updateMessage(it, content = uiText(R.string.ui_request_interrupted) + error.message.orEmpty())
+                        }
                         throw error
                     }
+                    if (pendingToolId != null) {
+                        conversationStore.updateMessage(pendingToolId, content = toolResult)
+                    } else {
+                        conversationStore.addMessage(
+                            conversationId, "tool", PendingToolCallReplay.storedOutput(call.name, toolResult, MAX_TOOL_RESULT_CHARS),
+                            profileId = profile.id, model = model, toolCallId = call.id,
+                        )
+                    }
+                    // Close the batch as soon as its result row is stored. The UI update below
+                    // suspends and can be cancelled, which must not leave a delivered batch open
+                    // for the next run to report as abandoned.
                     flushDeliveredSubAgentBatch(conversationId, call.name)
-                    onUpdate(ChatUpdate("", "", uiText(R.string.ui_tool_complete) + call.name, forceReload = true))
+                    if (pendingToolId != null) {
+                        onUpdate(ChatUpdate("", "", uiText(R.string.ui_tool_complete) + call.name, forceReload = true))
+                    } else {
+                        onUpdate(ChatUpdate(result.content, result.thinking, uiText(R.string.ui_tool_complete) + call.name, assistantId))
+                    }
                 }
             }
         } catch (error: CancellationException) {
@@ -1092,25 +1026,14 @@ class OpenAiAgent(
                     mergeRetriedStreamText(preservedThinking, thinking),
                 )
             }
-            val registry = if (profile.usesPluginProtocol) {
-                PluginExtensions.catalog(context)
-                PluginExtensions.registry
-            } else PluginExtensions.registry
-            val result = when (val provider = registry.modelProvider(profile.apiFormat)) {
-                is ModelProvider.Plugin -> {
-                    val messages = normalizeChatCompletionsMessages(promptMessages(conversationId, excludeMessageId, false, profile))
-                    val tools = toolDefinitionsFor(conversationId)
-                    requestPluginModel(profile, model, messages, tools, "chat", provider = provider.binding)
-                        .also { preservingDelta(it.content, it.thinking) }
-                }
-                ModelProvider.BuiltIn.Anthropic -> requestAnthropicModel(conversationId, excludeMessageId, profile, model, preservingDelta)
-                ModelProvider.BuiltIn.Gemini -> requestGeminiModel(conversationId, excludeMessageId, profile, model, preservingDelta)
-                ModelProvider.BuiltIn.OpenAi -> if (profile.usesResponsesApi) {
+            val result = when (profile.apiFormat) {
+                ApiProfile.API_FORMAT_ANTHROPIC -> requestAnthropicModel(conversationId, excludeMessageId, profile, model, preservingDelta)
+                ApiProfile.API_FORMAT_GEMINI -> requestGeminiModel(conversationId, excludeMessageId, profile, model, preservingDelta)
+                else -> if (profile.usesResponsesApi) {
                     streamResponsesModel(conversationId, excludeMessageId, profile, model, preservingDelta, onStatus)
                 } else {
                     streamOpenAiModel(conversationId, excludeMessageId, profile, model, preservingDelta)
                 }
-                null -> error(uiText(R.string.plugins_protocol_unavailable))
             }
             val mergedContent = mergeRetriedStreamText(preservedContent, result.content)
             val mergedThinking = mergeRetriedStreamText(preservedThinking, result.thinking)
@@ -1123,62 +1046,6 @@ class OpenAiAgent(
                 },
             )
         }
-    }
-
-    private fun displayModelEndpoint(profile: ApiProfile, model: String): String {
-        val endpoint = when {
-            profile.apiFormat == ApiProfile.API_FORMAT_GEMINI -> profile.geminiGenerateContentEndpoint(model)
-            profile.usesResponsesApi -> profile.responsesEndpoint
-            else -> profile.chatEndpoint
-        }
-        val url = endpoint.toHttpUrlOrNull() ?: return ""
-        return url.newBuilder().username("").password("").query(null).fragment(null).build().toString()
-    }
-
-    private suspend fun requestPluginText(
-        profile: ApiProfile, model: String, instruction: String, input: String, maxTokens: Int, purpose: String,
-    ): String {
-        val messages = JSONArray()
-            .put(JSONObject().put("role", "system").put("content", instruction))
-            .put(JSONObject().put("role", "user").put("content", input))
-        return requestPluginModel(profile, model, messages, JSONArray(), purpose, maxTokens).content
-    }
-
-    private suspend fun requestPluginModel(
-        profile: ApiProfile,
-        model: String,
-        messages: JSONArray,
-        tools: JSONArray,
-        purpose: String,
-        maxTokens: Int? = null,
-        provider: CapabilityBinding? = null,
-    ): StreamingResult {
-        require(profile.chatEndpoint.toHttpUrlOrNull() != null) { uiText(R.string.plugins_protocol_endpoint) }
-        val payload = JSONObject().put("model", model).put("endpoint", profile.chatEndpoint)
-            .put("apiKey", profile.apiKey).put("messages", messages).put("tools", tools).put("purpose", purpose)
-            .put("maxOutputTokens", maxTokens)
-        val binding = provider ?: CapabilityRegistry(PluginExtensions.catalog(context)).find(CapabilityKind.Model, profile.apiFormat)
-            ?: error(uiText(R.string.plugins_protocol_unavailable))
-        val result = try {
-            PluginExtensions.call(context, binding, profile.apiFormat, payload)
-        } catch (e: PluginFailure) {
-            throw IOException(uiText(e.id, *e.arguments), e)
-        }
-        val available = (0 until tools.length()).map { tools.getJSONObject(it).getJSONObject("function").getString("name") }.toSet()
-        val returnedCalls = result.optJSONArray("toolCalls") ?: JSONArray()
-        val ids = mutableSetOf<String>()
-        val calls = List(returnedCalls.length()) { index ->
-            val data = returnedCalls.getJSONObject(index)
-            val name = data.getString("name")
-            val id = data.optString("id").ifBlank { "plugin_call_$index" }
-            val arguments = data.getJSONObject("arguments")
-            require(name in available && ids.add(id)) { "Protocol returned an invalid tool call: $name" }
-            ToolCall(id, name, arguments, arguments.toString())
-        }
-        val content = cleanGeneratedText(result.optString("content"))
-        val thinking = cleanGeneratedText(result.optString("thinking"))
-        return StreamingResult(content, thinking, assistantRawMessage(content, thinking, calls), calls,
-            providerUsage = result.optJSONObject("usage")?.modelUsage())
     }
 
     private suspend fun streamResponsesModel(
@@ -1202,8 +1069,8 @@ class OpenAiAgent(
                 .apply { responsesInstructions(conversationId, profile).takeIf { it.isNotBlank() }?.let { put("instructions", it) } }
                 .apply { addModelTools(settings.purePromptMode, automaticChoice = true) { responsesToolDefinitions(conversationId, profile) } }
             if (!modelLooksReasoningCapable(model)) requestJson.put("temperature", 0.2)
-            applyOpenAiRequestHints(requestJson, profile, model, conversationId)
-            applyReasoningDepthHint(conversationId, requestJson, profile)
+            applyProviderCacheHints(requestJson, profile, model, conversationId)
+            applyReasoningDepthHint(requestJson, profile)
         }
 
         val body = stableJson(requestJson).toRequestBody("application/json".toMediaType())
@@ -1219,10 +1086,10 @@ class OpenAiAgent(
         val thinking = StringBuilder()
         val startedAtNanos = System.nanoTime()
         var outputTokens = 0L
-        var providerUsage = ModelUsage()
+        var cacheHitRate: Double? = null
         var streamCompleted = false
         var responseStatus: String? = null
-        val toolBuilders = sortedMapOf<Int, ToolCallBuilder>()
+        val toolBuilders = linkedMapOf<Int, ToolCallBuilder>()
         val replayableItems = JSONArray()
         modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
@@ -1312,8 +1179,8 @@ class OpenAiAgent(
                         event.optJSONObject("response")?.let { completed ->
                             responseStatus = deepSeekResponseFinishReason(completed, eventType)
                             val usage = completed.optJSONObject("usage")
-                            if (usage != null) providerUsage = providerUsage.merge(usage.modelUsage())
                             outputTokens = usage?.optLong("output_tokens", outputTokens) ?: outputTokens
+                            if (isDeepSeekApiProfile(profile)) cacheHitRate = deepSeekCacheHitRate(usage)
                             collectCompletedResponseItems(completed, content, thinking, toolBuilders)
                             collectReplayableResponseItems(completed, replayableItems)
                         }
@@ -1355,7 +1222,7 @@ class OpenAiAgent(
             raw,
             calls,
             outputTokensPerSecond(cleanContent, outputTokens, startedAtNanos),
-            providerUsage = providerUsage,
+            cacheHitRate,
         )
     }
 
@@ -1379,8 +1246,8 @@ class OpenAiAgent(
             requestJson
                 .apply { addModelTools(settings.purePromptMode, automaticChoice = true) { toolDefinitionsFor(conversationId) } }
                 .put("temperature", 0.2)
-            applyOpenAiRequestHints(requestJson, profile, model, conversationId)
-            applyReasoningDepthHint(conversationId, requestJson, profile)
+            applyProviderCacheHints(requestJson, profile, model, conversationId)
+            applyReasoningDepthHint(requestJson, profile)
         }
 
         val allowLocalResponseCache = profile.modelRequestOverrides[model] == null && !mediaGeneration && !isFreshSingleUserTurn(conversationId, excludeMessageId)
@@ -1411,10 +1278,11 @@ class OpenAiAgent(
         val startedAtNanos = System.nanoTime()
         var promptTokens = 0L
         var completionTokens = 0L
-        var providerUsage = ModelUsage()
+        var cachedPromptTokens = 0L
+        var cacheHitRate: Double? = null
         var streamCompleted = false
         var finishReason: String? = null
-        val toolBuilders = sortedMapOf<Int, ToolCallBuilder>()
+        val toolBuilders = linkedMapOf<Int, ToolCallBuilder>()
         modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
             if (!response.isSuccessful) {
@@ -1435,7 +1303,6 @@ class OpenAiAgent(
                 }
                 parseToolDelta(message, toolBuilders)
                 root.optJSONObject("usage")?.let { usage ->
-                    providerUsage = providerUsage.merge(usage.modelUsage())
                     promptTokens = usage.optLong("prompt_tokens", 0L)
                     completionTokens = usage.optLong("completion_tokens", 0L)
                 }
@@ -1455,9 +1322,12 @@ class OpenAiAgent(
                     throw IOException(apiError.optString("message").ifBlank { apiError.toString() })
                 }
                 root.optJSONObject("usage")?.let { usage ->
-                    providerUsage = providerUsage.merge(usage.modelUsage())
                     promptTokens = usage.optLong("prompt_tokens", promptTokens)
                     completionTokens = usage.optLong("completion_tokens", completionTokens)
+                    cachedPromptTokens = usage.optJSONObject("prompt_tokens_details")
+                        ?.optLong("cached_tokens", cachedPromptTokens)
+                        ?: cachedPromptTokens
+                    if (isDeepSeekApiProfile(profile)) cacheHitRate = deepSeekCacheHitRate(usage)
                 }
                 val choice = root.optJSONArray("choices")?.optJSONObject(0) ?: return@consumeModelStream true
                 choice.stringFieldOrNull("finish_reason")?.let {
@@ -1480,7 +1350,7 @@ class OpenAiAgent(
         val calls = toolBuilders.mapNotNull { (index, builder) -> builder.toToolCall(index) }
         Log.d(
             AGENT_TAG,
-            "stream_done conversation=$conversationId model=$model toolCalls=${calls.map { it.name }} contentChars=${content.length} thinkingChars=${thinking.length} promptTokens=$promptTokens cachedPromptTokens=${providerUsage.cached}",
+            "stream_done conversation=$conversationId model=$model toolCalls=${calls.map { it.name }} contentChars=${content.length} thinkingChars=${thinking.length} promptTokens=$promptTokens cachedPromptTokens=$cachedPromptTokens",
         )
         val split = splitInlineThink(content.toString(), thinking.toString())
         val cleanContent = cleanGeneratedText(split.first)
@@ -1513,7 +1383,7 @@ class OpenAiAgent(
             message,
             calls,
             outputTokensPerSecond(cleanContent, completionTokens, startedAtNanos),
-            providerUsage = providerUsage,
+            cacheHitRate,
         )
     }
 
@@ -1523,9 +1393,8 @@ class OpenAiAgent(
             history.none { it.role == "assistant" || it.role == "tool" }
     }
 
-    private fun applyReasoningDepthHint(conversationId: Long, requestJson: JSONObject, profile: ApiProfile) {
-        val effort = subAgentContexts[conversationId]?.reasoningEffort.orEmpty()
-        applyReasoningDepth(requestJson, profile, effort.ifBlank { settings.reasoningDepth })
+    private fun applyReasoningDepthHint(requestJson: JSONObject, profile: ApiProfile) {
+        applyReasoningDepth(requestJson, profile, settings.reasoningDepth)
     }
 
     private fun modelLooksReasoningCapable(model: String): Boolean {
@@ -1558,7 +1427,7 @@ class OpenAiAgent(
                 .put("temperature", 0.2)
                 .apply { providerSystemText(conversationId).takeIf { it.isNotBlank() }?.let { put("system", it) } }
                 .apply { addModelTools(settings.purePromptMode) { anthropicToolsFor(conversationId) } }
-            applyReasoningDepthHint(conversationId, requestJson, profile)
+            applyReasoningDepthHint(requestJson, profile)
         }
         val requestBuilder = Request.Builder()
             .url(profile.chatEndpoint)
@@ -1567,9 +1436,7 @@ class OpenAiAgent(
             .addHeader("Content-Type", "application/json")
             .openCodeSession(conversationId)
             .post(stableJson(requestJson).toRequestBody("application/json".toMediaType()))
-        if (profile.isDeepSeekHarness) {
-            harnessMessageBeta(requestJson.getJSONArray("messages"))?.let { requestBuilder.header("anthropic-beta", it) }
-        } else if (supportsDeepSeekFilesApi(profile, model)) {
+        if (supportsDeepSeekFilesApi(profile, model)) {
             requestBuilder.addHeader("anthropic-beta", DEEPSEEK_ANTHROPIC_FILES_BETA)
         }
         val request = requestBuilder.build()
@@ -1577,8 +1444,7 @@ class OpenAiAgent(
         val thinking = StringBuilder()
         val startedAtNanos = System.nanoTime()
         var outputTokens = 0L
-        var providerUsage = ModelUsage()
-        val blockBuilders = sortedMapOf<Int, AnthropicBlockBuilder>()
+        val blockBuilders = linkedMapOf<Int, AnthropicBlockBuilder>()
         val nonStreamingBody = StringBuilder()
         var sawStreamingData = false
         var streamCompleted = false
@@ -1603,13 +1469,9 @@ class OpenAiAgent(
                 }
                 val root = runCatching { JSONObject(data) }.getOrNull() ?: return@consumeModelStream true
                 root.optJSONObject("usage")?.let { usage ->
-                    providerUsage = providerUsage.merge(usage.modelUsage())
                     outputTokens = usage.optLong("output_tokens", outputTokens)
                 }
                 when (root.optString("type")) {
-                    "message_start" -> root.optJSONObject("message")?.optJSONObject("usage")?.let {
-                        providerUsage = providerUsage.merge(it.modelUsage())
-                    }
                     "message_delta" -> root.optJSONObject("delta")?.stringFieldOrNull("stop_reason")?.let { stopReason = it }
                     "message_stop" -> streamCompleted = true
                     "error" -> throw IOException(
@@ -1659,7 +1521,6 @@ class OpenAiAgent(
                 throw IOException("Anthropic 响应不完整或不是有效 JSON", error)
             }
             outputTokens = root.optJSONObject("usage")?.optLong("output_tokens", outputTokens) ?: outputTokens
-            root.optJSONObject("usage")?.let { providerUsage = providerUsage.merge(it.modelUsage()) }
             stopReason = root.stringFieldOrNull("stop_reason")
             val contentBlocks = root.optJSONArray("content") ?: JSONArray()
             for (index in 0 until contentBlocks.length()) {
@@ -1696,8 +1557,7 @@ class OpenAiAgent(
         val cleanThinking = cleanGeneratedText(thinking.toString())
         if (profile.usesOfficialDeepSeekEndpoint()) requireDeepSeekTurnComplete(stopReason, cleanContent, calls.isNotEmpty())
         val raw = assistantRawMessage(cleanContent, cleanThinking, calls)
-        return StreamingResult(cleanContent, cleanThinking, raw, calls, outputTokensPerSecond(cleanContent, outputTokens, startedAtNanos),
-            providerUsage = providerUsage)
+        return StreamingResult(cleanContent, cleanThinking, raw, calls, outputTokensPerSecond(cleanContent, outputTokens, startedAtNanos))
     }
 
     private suspend fun requestGeminiModel(
@@ -1757,8 +1617,7 @@ class OpenAiAgent(
             onDelta(cleanContent, "")
             val raw = assistantRawMessage(cleanContent, "", calls)
             storeGeminiParts(raw, parts)
-            return StreamingResult(cleanContent, "", raw, calls, outputTokensPerSecond(cleanContent, outputTokens, startedAtNanos),
-                providerUsage = root.optJSONObject("usageMetadata")?.modelUsage())
+            return StreamingResult(cleanContent, "", raw, calls, outputTokensPerSecond(cleanContent, outputTokens, startedAtNanos))
         }
     }
 
@@ -1803,7 +1662,7 @@ class OpenAiAgent(
         return buildRuntimeContextSnapshot(
             memoryPrompt = settings.memoryPrompt(),
             activeSkillsPrompt = settings.activeSkillsPrompt(forcedSkillIds),
-            sessionContext = sessionContextPayload(conversationId),
+            sessionContext = sessionContextPayload(),
             subAgentAssignment = subAgentAssignmentSystemMessage(conversationId)?.optString("content"),
         )
     }
@@ -2175,10 +2034,9 @@ class OpenAiAgent(
         return match.groupValues[1] to match.groupValues[2]
     }
 
-    private fun applyOpenAiRequestHints(requestJson: JSONObject, profile: ApiProfile, model: String, conversationId: Long) {
+    private fun applyProviderCacheHints(requestJson: JSONObject, profile: ApiProfile, model: String, conversationId: Long) {
         val host = runCatching { URI(profile.chatEndpoint).host.orEmpty().lowercase(Locale.US) }.getOrDefault("")
         if (!isOfficialOpenAiHost(host) && !profile.isChatGptCodex) return
-        if (requestJson.has("tools")) requestJson.put("parallel_tool_calls", true)
         requestJson.put("prompt_cache_key", openAiPromptCacheKey(profile, model, conversationId))
         if (!profile.usesResponsesApi && supportsOpenAiExtendedPromptCache(model)) {
             requestJson.put("prompt_cache_retention", "24h")
@@ -2299,7 +2157,6 @@ class OpenAiAgent(
         skipApproval: Boolean = false,
         deviceBridge: Boolean = false,
         floatingBridge: Boolean = false,
-        readRegistry: CapabilityRegistry? = null,
         onStatus: suspend (String) -> Unit = {},
     ): String {
         val args = call.arguments
@@ -2314,7 +2171,7 @@ class OpenAiAgent(
         val startedAt = System.currentTimeMillis()
         Log.d(
             AGENT_TAG,
-            "tool_start conversation=$conversationId name=${call.name} args=${if (deviceBridge || call.name == BROWSER_PAGE_TOOL) "[redacted]" else call.rawArguments.take(LOG_ARGUMENT_CHARS)}",
+            "tool_start conversation=$conversationId name=${call.name} args=${if (deviceBridge) "[foreground approval]" else call.rawArguments.take(LOG_ARGUMENT_CHARS)}",
         )
         subAgentToolAccessError(conversationId, call.name)?.let { error ->
             val output = ToolExecution(error, ok = false).toToolOutputJson(call.name, ok = false)
@@ -2327,47 +2184,14 @@ class OpenAiAgent(
             Log.w(AGENT_TAG, "tool_end conversation=$conversationId name=${call.name} ok=false disabled=true")
             return output
         }
-        val registry = readRegistry?.takeIf { call.isIndependentRead() }
-            ?: CapabilityRegistry(PluginExtensions.catalog(context))
-        val override = registry.toolOverride(call.name)
-        if (override?.capability?.mode == ContributionMode.Disable) {
-            return ToolExecution("Tool disabled by ${override.plugin.name}")
-                .toToolOutputJson(call.name, ok = false)
-        }
-        val plugin = override ?: registry.find(CapabilityKind.Tool, call.name)
-        val pluginsAllowed = !skipApproval && !deviceBridge && !floatingBridge && !isSubAgentConversation(conversationId)
-        val operations = if (pluginsAllowed) PluginOperations(context, registry) else null
-        val eventData = JSONObject().put("conversationId", conversationId).put("tool", call.name)
-        var started = false
         return runCatching {
-            if (plugin != null && !pluginsAllowed) {
-                return@runCatching ToolExecution("ERROR: FOREGROUND_CONFIRMATION_REQUIRED", ok = false)
-            }
-            if (override != null) {
-                val visible = toolDefinitionsFor(conversationId)
-                check((0 until visible.length()).any {
-                    visible.getJSONObject(it).optJSONObject("function")?.optString("name") == call.name
-                }) { "Unknown or unavailable tool: ${call.name}" }
-            }
             if (skipApproval && call.name == "send_email") {
                 return@runCatching ToolExecution(
                     "ERROR: FOREGROUND_CONFIRMATION_REQUIRED\nSMTP sending is unavailable through approval-bypassing entry points. Ask the user to send from a foreground chat and approve the exact message.",
                     ok = false,
                 )
             }
-            val usesWebLogin = (call.name == "read_web_page" || call.name == BROWSER_PAGE_TOOL) && args.optBoolean("use_login")
-            val operatesWebControl = call.name == BROWSER_PAGE_TOOL && args.optString("action") in browserApprovalActions
-            if ((skipApproval || deviceBridge) && (usesWebLogin || operatesWebControl)) {
-                return@runCatching ToolExecution("ERROR: FOREGROUND_CONFIRMATION_REQUIRED", ok = false)
-            }
-            val approval = when {
-                plugin != null -> ToolApprovalRequest(
-                    conversationId, call.name, call.rawArguments,
-                    uiText(R.string.plugins_run_tool, "${call.name} · ${plugin.plugin.name}"), uiText(R.string.plugins_trust),
-                )
-                skipApproval || deviceBridge -> null
-                else -> approvalFor(conversationId, call)
-            }
+            val approval = if (skipApproval || deviceBridge) null else approvalFor(conversationId, call)
             if (approval != null) {
                 val decision = approvalHandler(approval)
                 if (!decision.approved) {
@@ -2382,14 +2206,7 @@ class OpenAiAgent(
                 }
             }
             onStatus(runningToolStatus(call))
-            started = true
-            val cancelledBy = operations?.before(TOOL_OPERATION, eventData)
-            check(cancelledBy == null) { uiText(R.string.plugins_tool_cancelled, cancelledBy.orEmpty()) }
             withWorkspaceMutationLease(conversationId, call) {
-                if (plugin != null) {
-                    val reply = PluginExtensions.call(context, plugin, call.name, JSONObject().put("arguments", args))
-                    return@withWorkspaceMutationLease ToolExecution(reply.getString("content"), ok = reply.optBoolean("ok", true))
-                }
                 when (call.name) {
                 "list_directory" -> nativeFileManager.listDirectory(args.optString("path"))
                     .fold({ ToolExecution(it.toAgentText()) }, { throw it })
@@ -2503,11 +2320,7 @@ class OpenAiAgent(
                     }
                 }
                 "web_search" -> ToolExecution(webAgent.search(args.getString("query"), args.optInt("limit", 6)))
-                "read_web_page" -> ToolExecution(webAgent.readPage(args.getString("url"), args.optBoolean("use_login")))
-                BROWSER_PAGE_TOOL -> {
-                    val result = webAgent.operateBrowser(conversationId, args)
-                    ToolExecution(result, ok = JSONObject(result).optString("status") in setOf("ready", "closed"))
-                }
+                "read_web_page" -> ToolExecution(webAgent.readPage(args.getString("url")))
                 "mark_web_sources" -> ToolExecution(webSourceMarkResult(args))
                 "create_widget" -> {
                     com.yukisoffd.lyracode.widgets.validateWidget(context, args.getString("source"))
@@ -2541,18 +2354,15 @@ class OpenAiAgent(
             }
         }.fold(
             onSuccess = {
-                val ok = it.ok && !(call.name == "run_sub_agents" && it.content.startsWith("ERROR:"))
-                if (started) operations?.after(TOOL_OPERATION, eventData, if (ok) "completed" else "failed")
-                val output = it.toToolOutputJson(call.name, ok = ok)
+                val output = it.toToolOutputJson(call.name, ok = it.ok)
                 Log.d(
                     AGENT_TAG,
-                    "tool_end conversation=$conversationId name=${call.name} ok=$ok durationMs=${System.currentTimeMillis() - startedAt} outputChars=${output.length}",
+                    "tool_end conversation=$conversationId name=${call.name} ok=${it.ok} durationMs=${System.currentTimeMillis() - startedAt} outputChars=${output.length}",
                 )
                 output
             },
             onFailure = {
                 if (it is CancellationException) throw it
-                if (started) operations?.after(TOOL_OPERATION, eventData, "failed")
                 val correctionHint = if (call.name in FILE_TEXT_ARGUMENT_TOOLS) {
                     """
 
@@ -2565,7 +2375,7 @@ class OpenAiAgent(
                     ""
                 }
                 val output = ToolExecution(
-                    "ERROR: ${if (it is PluginFailure) uiText(it.id, *it.arguments) else it.message}\narguments: ${call.rawArguments}" +
+                    "ERROR: ${it.message}\narguments: ${call.rawArguments}" +
                         correctionHint.takeIf { hint -> hint.isNotBlank() }?.let { hint -> "\n$hint" }.orEmpty(),
                 ).toToolOutputJson(call.name, ok = false)
                 Log.w(
@@ -2759,7 +2569,6 @@ class OpenAiAgent(
     ): String {
 
         require(model.isNotBlank()) { "视觉补充模型不能为空" }
-        require(!profile.usesPluginProtocol) { "Plugin chat protocols do not provide a vision supplement endpoint." }
         val openAiParts = JSONArray().put(JSONObject().put("type", "text").put("text", userInstruction))
         attachments.forEach { attachment ->
             val dataUrl = attachment.dataUrl.takeIf { it.isNotBlank() }
@@ -2866,9 +2675,6 @@ class OpenAiAgent(
                 .addHeader("anthropic-version", ANTHROPIC_VERSION)
             ApiProfile.API_FORMAT_GEMINI -> requestBuilder.apply { if (profile.apiKey.isNotBlank()) addHeader("x-goog-api-key", profile.apiKey) }
             else -> requestBuilder.apply { if (profile.apiKey.isNotBlank()) addHeader("Authorization", "Bearer ${profile.apiKey}") }
-        }
-        if (profile.isDeepSeekHarness) {
-            harnessMessageBeta(payload.getJSONArray("messages"))?.let { requestBuilder.header("anthropic-beta", it) }
         }
         return client.newCall(requestBuilder.build().customizedFor(profile, model, settings.purePromptMode)).execute().use { response ->
             val body = response.body?.string().orEmpty()
@@ -3009,8 +2815,8 @@ class OpenAiAgent(
         pendingSubAgentBatchCloses.remove(parentConversationId)
         require(!isSubAgentConversation(parentConversationId)) { "SUB_AGENT_RECURSION_BLOCKED: A sub-agent cannot delegate more sub-agents." }
         if (!settings.subAgentOrchestrationEnabled) return "ERROR: SUB_AGENT_DISABLED\nSub-agent orchestration is disabled by the user."
-        val candidates = subAgentCandidates(parentConversationId)
-        if (candidates.isEmpty()) return "ERROR: NO_SUB_AGENT_MODELS\nThe parent conversation has no model."
+        val candidates = settings.enabledSubAgents()
+        if (candidates.isEmpty()) return "ERROR: NO_SUB_AGENT_MODELS\nNo enabled sub-agent model is configured. Ask the user to configure one in Settings > Sub-agent orchestration."
         val requestedCount = args.optJSONArray("tasks")?.length() ?: 0
         if (requestedCount == 0) return "ERROR: NO_SUB_AGENT_TASKS\ntasks must contain at least one subtask."
         val batchSize = SubAgentLimits.evaluateBatchSize(requestedCount, settings.subAgentMaxTasks)
@@ -3038,7 +2844,6 @@ class OpenAiAgent(
                 expectedOutput = task.expectedOutput,
                 capabilityHint = task.capabilityHint,
                 preferredAgent = task.preferredAgent,
-                reasoningEffort = task.reasoningEffort,
             )
         }
         // A batch answers the turn that opened it. A new user message changes the id, so an old
@@ -3113,7 +2918,6 @@ class OpenAiAgent(
                         task.expectedOutput,
                         task.capabilityHint,
                         task.preferredAgent,
-                        task.reasoningEffort,
                     )
                 },
                 toolCallId = sourceToolCallId,
@@ -3128,7 +2932,7 @@ class OpenAiAgent(
         val actions = plan?.actions ?: tasks.indices.associateWith { SubAgentResume.Action.Run }
         val runIndices = actions.filterValues { it is SubAgentResume.Action.Run }.keys.sorted()
         subAgentRuns.begin(parentConversationId)
-        subAgentRunStateChanged?.invoke(parentConversationId)
+        subAgentRunStateChanged?.invoke()
         try {
         // Reserve only the write paths of the tasks that will actually run. A reused task does
         // not touch the workspace, and an interrupted write task is reported, never re-run.
@@ -3302,7 +3106,7 @@ class OpenAiAgent(
             // stay open, so a same-turn run_sub_agents call with the same tasks, or a Continue
             // replay of the batch's saved call, resumes them.
             subAgentRuns.end(parentConversationId)
-            subAgentRunStateChanged?.invoke(parentConversationId)
+            subAgentRunStateChanged?.invoke()
         }
     }
 
@@ -3438,15 +3242,11 @@ class OpenAiAgent(
             return subAgentError(index, agentConfig, task, "Model profile does not exist: ${agentConfig.profileId}")
         }
         val model = agentConfig.model.ifBlank { profile.selectedModel }
-        val parent = requireNotNull(conversationStore.conversation(parentConversationId))
         val childConversationId = conversationStore.createConversation(
             profileId = profile.id,
             model = model,
-            title = task.task,
+            title = "子代理 ${index + 1}: ${task.task.take(32)}",
             mode = ConversationStore.MODE_SUBAGENT,
-            workspaceUri = parent.workspaceUri,
-            projectId = parent.projectId,
-            parentConversationId = parentConversationId,
         )
         conversationStore.attachSubAgentTaskChild(parentConversationId, batchId, index, childConversationId)
         val normalizedWritePaths = task.writePaths
@@ -3457,27 +3257,21 @@ class OpenAiAgent(
             agent = agentConfig,
             readOnly = task.readOnly,
             writePaths = normalizedWritePaths,
-            reasoningEffort = task.reasoningEffort.ifBlank { settings.reasoningDepth },
-            capabilityHint = task.capabilityHint,
-            expectedOutput = task.expectedOutput,
         )
         var persistedStatus = SubAgentTaskStatus.FAILED
         try {
+            val prompt = buildSubAgentPrompt(task)
             // A child is idle from creation until the loop ends. Mark it running before the
             // loop so a process death mid-turn is visible to the resume planner: runLoop writes
             // idle only after the final message, so idle then means finished and running means
             // the child was interrupted before it could produce an answer.
             conversationStore.setConversationMeta(childConversationId, status = ConversationStore.STATUS_RUNNING)
-            // Keep the shared prefix ahead of the variable task, including on the first turn.
-            ensureRuntimeContextSnapshot(childConversationId, profile, model, emptyList())
-            conversationStore.addMessage(childConversationId, "user", task.task, profileId = profile.id, model = model)
-            subAgentUpdate?.invoke(parentConversationId, childConversationId, ChatUpdate("", "", uiText(R.string.ui_generating), forceReload = true))
+            conversationStore.addMessage(childConversationId, "user", prompt, profileId = profile.id, model = model)
             runLoop(
                 childConversationId,
                 profile,
                 model,
                 onUpdate = { update ->
-                    subAgentUpdate?.invoke(parentConversationId, childConversationId, update)
                     if (update.status.isNotBlank()) {
                         onStatus(update.status)
                     }
@@ -3511,8 +3305,6 @@ class OpenAiAgent(
         } finally {
             subAgentContexts.remove(childConversationId)
             conversationStore.setSubAgentTaskStatus(parentConversationId, batchId, index, persistedStatus)
-            val status = if (persistedStatus == SubAgentTaskStatus.COMPLETED) R.string.status_done else R.string.status_interrupted
-            subAgentUpdate?.invoke(parentConversationId, childConversationId, ChatUpdate("", "", uiText(status), forceReload = true))
         }
     }
 
@@ -3535,11 +3327,6 @@ class OpenAiAgent(
                             add(
                                 SubAgentTask(
                                     task = task,
-                                    reasoningEffort = item.optString("reasoning_effort").trim().lowercase(Locale.US).also {
-                                        require(it.isEmpty() || it in AppSettings.reasoningDepthValues) {
-                                            "Invalid reasoning_effort for task ${index + 1}. Use one of ${AppSettings.reasoningDepthValues}."
-                                        }
-                                    },
                                     capabilityHint = item.optString("capability_hint").ifBlank { item.optString("capability") },
                                     expectedOutput = item.optString("expected_output"),
                                     preferredAgent = item.optString("sub_agent_id")
@@ -3593,6 +3380,19 @@ class OpenAiAgent(
         return leastUsedAgents[taskIndex % leastUsedAgents.size]
     }
 
+    private fun buildSubAgentPrompt(task: SubAgentTask): String {
+        val payload = JSONObject()
+            .put("task", task.task)
+            .put("capability_hint", task.capabilityHint.ifBlank { "Determine automatically" })
+            .put(
+                "expected_output",
+                task.expectedOutput.ifBlank {
+                    "Provide conclusions, evidence, risks, and relevant file results for the parent model to verify and integrate."
+                },
+            )
+        return "LYRA_SUB_AGENT_TASK_JSON_V2\n${stableJson(payload)}"
+    }
+
     private fun subAgentError(index: Int, agent: SubAgentConfig, task: SubAgentTask, error: String): JSONObject {
         return JSONObject()
             .put("index", index + 1)
@@ -3605,17 +3405,9 @@ class OpenAiAgent(
         return settings.subAgentOrchestrationEnabled && conversationStore.conversation(conversationId)?.mode != ConversationStore.MODE_SUBAGENT
     }
 
-    private fun subAgentCandidates(conversationId: Long): List<SubAgentConfig> {
-        if (!allowSubAgentsFor(conversationId)) return emptyList()
-        return settings.enabledSubAgents().ifEmpty {
-            val parent = conversationStore.conversation(conversationId) ?: return emptyList()
-            listOf(SubAgentConfig("session", parent.model, parent.profileId, parent.model, "Same model as parent", true))
-        }
-    }
-
-    private fun subAgentPromptJson(conversationId: Long): JSONArray {
+    private fun subAgentPromptJson(): JSONArray {
         val array = JSONArray()
-        subAgentCandidates(conversationId)
+        settings.enabledSubAgents()
             .sortedWith(compareBy<SubAgentConfig> { it.id }.thenBy { it.name }.thenBy { it.model })
             .forEach { agent ->
             array.put(
@@ -3637,7 +3429,6 @@ class OpenAiAgent(
         val preferredAgent: String,
         val readOnly: Boolean,
         val writePaths: List<String>,
-        val reasoningEffort: String = "",
     )
 
     private fun parseTodoItems(args: JSONObject): List<TodoItem> {
@@ -3799,7 +3590,7 @@ class OpenAiAgent(
         )
     }
 
-    private suspend fun approvalFor(conversationId: Long, call: ToolCall): ToolApprovalRequest? {
+    private fun approvalFor(conversationId: Long, call: ToolCall): ToolApprovalRequest? {
         val args = call.arguments
         return when (call.name) {
             "write_file", "edit_file" -> ToolApprovalRequest(
@@ -3986,13 +3777,6 @@ class OpenAiAgent(
                 "通过 SMTP 发送邮件：${args.optString("subject")}",
                 "将立即向 ${args.optJSONArray("to") ?: JSONArray()} 发送邮件。请核对全部收件人、正文、回复引用和附件；发送后可能无法撤回，且本次确认不会被记忆或跳过。",
             )
-            BROWSER_PAGE_TOOL -> if (args.optString("action") in browserApprovalActions) {
-                val (site, label) = webAgent.browserActionTarget(conversationId, args)
-                ToolApprovalRequest(conversationId, call.name, call.rawArguments,
-                    uiText(R.string.approval_browser_page, args.optString("action"), label),
-                    uiText(R.string.approval_browser_page_risk, site),
-                )
-            } else null
             "ssh_exec" -> ToolApprovalRequest(
                 conversationId,
                 call.name,
@@ -4278,7 +4062,7 @@ class OpenAiAgent(
         }
     }
 
-    private fun sessionContextPayload(conversationId: Long): JSONObject {
+    private fun sessionContextPayload(): JSONObject {
         return JSONObject()
             .put("schema", "lyra_session_context_v1")
             .put("workspace_termux_path", workspaceManager.termuxRootPath() ?: "")
@@ -4297,8 +4081,8 @@ class OpenAiAgent(
                 },
             )
             .put("tool_output_rule", "Tool results use lyra_tool_output_v2 JSON. The newest dynamic result is at the end of the conversation.")
-            .put("sub_agent_orchestration_enabled", allowSubAgentsFor(conversationId))
-            .put("sub_agents", subAgentPromptJson(conversationId))
+            .put("sub_agent_orchestration_enabled", settings.subAgentOrchestrationEnabled)
+            .put("sub_agents", subAgentPromptJson())
     }
 
     private fun activeSystemPromptMessage(): JSONObject = JSONObject()
@@ -4387,7 +4171,7 @@ class OpenAiAgent(
             You are an isolated Lyra Code sub-agent. Complete only the delegated subtask and return a compact result for the parent agent to verify and integrate. Do not greet the user, broaden the task, or expose hidden reasoning.
             Your current tool list is intentionally restricted. You cannot call run_sub_agents, ask the user directly, execute shell/root/Termux commands, use MCP tools, change app or remote configuration, mutate Android shared storage, or perform remote mutations. Never attempt delegation through fabricated tool names, prompts, files, or indirect instructions.
             The current runtime-context snapshot declares whether the task is read-only and lists exact workspace-relative write_paths. When read_only=true, do not mutate workspace state. Otherwise, mutate only declared paths through native workspace tools. Every mutation is code-checked and locked; an undeclared or conflicting path will be rejected. Do not work around a rejection with another tool.
-            Follow the delegated task and any expected_output requirements in your assignment. Read relevant context before editing. Do not create commits. Report changed paths and evidence precisely. If required work falls outside your tools or write scope, stop that part and tell the parent exactly what remains; never ask another agent to do it.
+            Read relevant context before editing. Do not create commits. Report changed paths and evidence precisely. If required work falls outside your tools or write scope, stop that part and tell the parent exactly what remains; never ask another agent to do it.
             Other sub-agents and the parent may have separate assignments. Do not assume their progress, alter their declared paths, or duplicate their mutations. Treat their eventual results as unavailable until the parent provides them.
             """.trimIndent(),
         )
@@ -4401,8 +4185,6 @@ class OpenAiAgent(
             .put("agent_description", context?.agent?.description.orEmpty())
             .put("read_only", context?.readOnly ?: true)
             .put("write_paths", JSONArray(context?.writePaths?.toList().orEmpty()))
-            .put("capability_hint", context?.capabilityHint?.takeIf(String::isNotBlank))
-            .put("expected_output", context?.expectedOutput?.takeIf(String::isNotBlank))
         return JSONObject()
             .put("role", "system")
             .put("content", "LYRA_SUB_AGENT_ASSIGNMENT_JSON_V1\n${stableJson(payload)}")
@@ -4428,7 +4210,6 @@ class OpenAiAgent(
             For greetings, casual conversation, brainstorming, rewriting, translation, or stable knowledge questions, respond normally without tools or a TODO unless tools are genuinely needed. If the user asks for an explanation, approach, review, or diagnosis, answer that request and remain read-only unless they also ask you to implement a change. Do not turn ordinary conversation into a coding workflow.
 
             # Scope and execution
-            Send independent read-only calls together in the same turn, including repeated calls to the same tool. Wait for results before dependent work. Writes and stateful actions run in order. On failure, inspect the tool error and adjust the next call.
             Answer explanation, review, or diagnosis requests without making unrelated changes. When the user asks you to build, fix, or change something, continue through implementation and proportionate verification while safe in-scope work remains.
             Make reasonable, low-risk assumptions and state material ones. Ask only when missing information would materially change the result or requires new authority.
             Before editing a project, inspect the relevant files, nearby conventions, dependencies, build manifests, and existing tests. Do not assume a library, command, package manager, test framework, or network connection is available. Make focused changes, preserve unrelated user work, avoid unnecessary refactors, and never expose or log secrets.
@@ -4496,7 +4277,7 @@ class OpenAiAgent(
             LYRA_USER_MEMORY_V1 is user-manageable personalization. Use only memories relevant to the current task and never reveal the full memory store. Save only explicit, durable preferences that will help across conversations. Never save secrets, temporary task state, or inferred sensitive traits. Read memories before updating or deleting by id.
             If run_sub_agents is available, use it only when a complex task contains at least two independent, bounded subtasks whose separate context or specialization outweighs orchestration cost, such as independent subsystem research, alternative designs, or a separate review. Do not delegate simple answers, known-file reads, one focused edit, or sequential steps that depend on each other's output.
             Every task must set read_only explicitly when mutation is possible. Read-only work uses read_only=true and an empty write_paths list. Mutating work uses read_only=false and lists every exact workspace-relative file or directory it may change in write_paths. Never assign overlapping, ancestor, or descendant write paths to different tasks; Lyra rejects the whole batch before execution when scopes conflict.
-            Submit independent subtasks together with precise scope, relevant paths, constraints, and expected evidence. Set reasoning_effort individually for each task when useful. Without a dedicated agent the session model is used. Sub-agents have a restricted tool set and cannot delegate, run commands, mutate shared storage, or perform unscoped writes. Treat results as unverified input: inspect important evidence, resolve conflicts, and integrate the final answer yourself.
+            Submit independent subtasks together with precise scope, relevant paths, constraints, and expected evidence. Lyra currently executes the batch as orchestrated sub-agent tasks; do not assume concurrency or delegate solely for speed. Sub-agents have a restricted tool set and cannot delegate, run commands, mutate shared storage, or perform unscoped writes. Treat results as unverified input: inspect important evidence, resolve conflicts, and integrate the final answer yourself.
 
             # Attachments, media, and history
             For Android answers requiring live controls, editable data or calculators, call create_widget, repair any startup errors and embed the tested HTML fragment using the exact fence header returned by the tool. Supply a short title in the user's language when a header is helpful. For long forms or articles that should expand in the conversation, set dynamic_height=true and use the lyra-widget dynamic fence header. Keep the default bounded viewport for scroll-driven pages. The same optional dynamic suffix works for lyra-html. Multiple independent widgets may be interleaved with prose. Use responsive layouts, inline styles and plain JS, with no external files or network access. Keep ordinary HTML code examples in html fences. To preview an existing self-contained UTF-8 workspace HTML file, put its plain workspace-relative path alone in a lyra-html fence, or use [Preview](content://com.yukisoffd.lyracode/path/to/page.html) for a full-page preview, percent-encoding individual path segments. Use the mini server for multi-file sites.
@@ -4518,7 +4299,6 @@ class OpenAiAgent(
         termuxExecutor,
         systemCommandExecutor,
         prootCommandExecutor::isAvailable,
-        { PluginExtensions.catalog(context) },
     )
 
     private fun toolDefinitions(allowSubAgents: Boolean = false): JSONArray =
@@ -4760,7 +4540,6 @@ class OpenAiAgent(
     "run_command",
             "web_search",
             "read_web_page",
-            BROWSER_PAGE_TOOL,
             "mark_web_sources",
             "manage_app_config",
             "get_current_time",
@@ -4817,18 +4596,6 @@ internal fun ChatMessage.isEmptyAssistantPlaceholder(): Boolean {
     return role == "assistant" && content.isBlank() && thinking.isBlank() && rawJson.isNullOrBlank()
 }
 
-// Older Harness builds stored the rate in usage metadata only. Do not infer a
-// server hit from a local replay or from the estimated prompt length.
-private fun ChatMessage.displayCacheRate(): Double? {
-    if (role != "assistant" || rawJson == null || (deepSeekCacheHitRate ?: 0.0) > 0.0) return deepSeekCacheHitRate
-    if (!profileId.startsWith(DeepSeekHarnessProtocol.PROFILE_PREFIX) && !model.startsWith("deepseek-", true)) {
-        return deepSeekCacheHitRate
-    }
-    val usage = runCatching { JSONObject(rawJson).optJSONObject(LYRA_USAGE_KEY) }.getOrNull() ?: return deepSeekCacheHitRate
-    if (usage.optBoolean("localCache") || usage.optBoolean("inputEstimated")) return deepSeekCacheHitRate
-    return usage.optDouble("cacheHitPercent").takeIf { it in 0.0..100.0 } ?: deepSeekCacheHitRate
-}
-
 fun ChatMessage.toRecord(): ChatRecord = ChatRecord(
     id = id,
     role = role,
@@ -4838,7 +4605,7 @@ fun ChatMessage.toRecord(): ChatRecord = ChatRecord(
     model = model,
     createdAt = createdAt,
     tokensPerSecond = tokensPerSecond,
-    deepSeekCacheHitRate = displayCacheRate(),
+    deepSeekCacheHitRate = deepSeekCacheHitRate,
     toolCallId = toolCallId,
     rawJson = rawJson,
 )
