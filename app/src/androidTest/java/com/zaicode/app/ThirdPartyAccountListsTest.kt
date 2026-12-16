@@ -21,7 +21,7 @@ class ThirdPartyAccountListsTest {
     @Test fun onlyTheNewApiListShowsItsSavedAccountsAndOpensTheSelectedRow() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         AppStrings.initialize(context)
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val prefs = EncryptedSharedPreferences.create(context, "claude_new_api_account",
             MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,

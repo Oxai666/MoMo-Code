@@ -38,7 +38,7 @@ internal class DeviceChatPanel(
     onClearContext: () -> Unit = {},
     private val onConfigure: (String) -> Unit = {},
     private val onCompactChanged: (Boolean) -> Unit = {},
-) : LinearLayout(baseContext.localizedContext(AppSettings(baseContext).languageMode)) {
+) : LinearLayout(baseContext.localizedContext(AppSettings.get(baseContext).languageMode)) {
     private val palette = OverlayPalette(context)
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     private val body = LinearLayout(context).apply { orientation = VERTICAL }

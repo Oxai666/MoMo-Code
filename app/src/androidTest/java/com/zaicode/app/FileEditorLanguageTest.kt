@@ -50,7 +50,7 @@ class FileEditorLanguageTest {
         val file = File.createTempFile("share-test", ".txt", context.cacheDir)
         try {
             file.writeText("shared bytes")
-            val settings = AppSettings(context)
+            val settings = AppSettings.get(context)
             val operations = PrivilegedFileOperations(context, settings, SystemCommandExecutor(context, settings))
             val intent = fileShareIntent(context, file, operations)
             assertEquals(Intent.ACTION_SEND, intent.action)

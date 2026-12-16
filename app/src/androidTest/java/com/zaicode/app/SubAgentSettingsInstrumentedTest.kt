@@ -28,7 +28,7 @@ class SubAgentSettingsInstrumentedTest {
                 return base.getSharedPreferences(prefix + name, mode)
             }
         }
-        try { block(isolated, AppSettings(isolated)) }
+        try { block(isolated, AppSettings.get(isolated)) }
         finally {
             names.forEach { base.deleteSharedPreferences(it) }
             files.deleteRecursively()
@@ -41,13 +41,13 @@ class SubAgentSettingsInstrumentedTest {
         settings.subAgentMaxTasks = 99
         settings.subAgentMaxConcurrency = 99
         assertTrue(context.getSharedPreferences("claude_settings", Context.MODE_PRIVATE).edit().commit())
-        AppSettings(context).let {
+        AppSettings.get(context).let {
             assertEquals(12, it.subAgentMaxTasks)
             assertEquals(12, it.subAgentMaxConcurrency)
             it.subAgentMaxTasks = 2
             it.subAgentMaxTasks = 10
         }
-        AppSettings(context).let {
+        AppSettings.get(context).let {
             assertEquals(10, it.subAgentMaxTasks)
             assertEquals(2, it.subAgentMaxConcurrency)
             it.subAgentMaxTasks = 0
@@ -64,7 +64,7 @@ class SubAgentSettingsInstrumentedTest {
         assertEquals(3, exported.getInt("subAgentMaxConcurrency"))
         settings.subAgentMaxTasks = 2
         settings.importSettingsJson(exported, "replace")
-        AppSettings(context).let {
+        AppSettings.get(context).let {
             assertEquals(10, it.subAgentMaxTasks)
             assertEquals(3, it.subAgentMaxConcurrency)
             it.importSettingsJson(JSONObject(), "replace")

@@ -25,7 +25,7 @@ class DeepSeekWebInstrumentedTest {
     private lateinit var oldBlacklist: String
 
     @Before fun setUp() {
-        settings = AppSettings(context)
+        settings = AppSettings.get(context)
         oldSearch = settings.deepSeekSearchConfig
         oldFetch = settings.deepSeekFetchConfig
         oldBlacklist = settings.webSearchBlacklistText
@@ -96,7 +96,7 @@ class DeepSeekWebInstrumentedTest {
     }
 
     @Test fun settingsPersistAndExportsRespectIncludeSecrets() {
-        val reloaded = AppSettings(context)
+        val reloaded = AppSettings.get(context)
         assertEquals(settings.deepSeekSearchConfig, reloaded.deepSeekSearchConfig)
         assertEquals(settings.deepSeekFetchConfig, reloaded.deepSeekFetchConfig)
         val publicExport = settings.exportSettingsJson(false)
@@ -111,7 +111,7 @@ class DeepSeekWebInstrumentedTest {
         assertEquals("fetch-test-key", settings.deepSeekFetchConfig.apiKey)
         settings.deepSeekSearchConfig = DeepSeekWebConfig(enabled = true)
         settings.deepSeekFetchConfig = DeepSeekWebConfig(enabled = true, baseUrl = "invalid-url", apiKey = "test-key")
-        assertFalse(AppSettings(context).deepSeekSearchConfig.enabled)
-        assertFalse(AppSettings(context).deepSeekFetchConfig.enabled)
+        assertFalse(AppSettings.get(context).deepSeekSearchConfig.enabled)
+        assertFalse(AppSettings.get(context).deepSeekFetchConfig.enabled)
     }
 }

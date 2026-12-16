@@ -22,14 +22,22 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.ZipInputStream
 
 
-class AppSettings(context: Context) {
+/**
+ * Process-wide settings facade. Creating this used to build an EncryptedSharedPreferences
+ * master key and an OkHttp client every time; both are now lazy and the instance is a singleton,
+ * so `get(context)` is cheap enough for composables and per-request call sites.
+ */
+class AppSettings private constructor(context: Context) {
     internal val appContext = context.applicationContext
     internal val plainPrefs = appContext.getSharedPreferences("claude_settings", Context.MODE_PRIVATE)
-    private val securePrefs = createSecurePrefs()
-    private val skillImportClient = OkHttpClient.Builder()
-        .connectTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(60, TimeUnit.SECONDS)
-        .build()
+    private val securePrefs by lazy { createSecurePrefs() }
+    private val skillImportClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .build()
+    }
+
 
     /** App-private OpenSSH known_hosts file used by both exec and interactive SSH. */
     fun sshKnownHostsFile(): File {
@@ -2249,6 +2257,13 @@ class AppSettings(context: Context) {
     }
 
     companion object {
+        @Volatile private var instance: AppSettings? = null
+
+        fun get(context: Context): AppSettings =
+            instance ?: synchronized(this) {
+                instance ?: AppSettings(context).also { instance = it }
+            }
+
         private const val KEY_WORKSPACE_URI = "workspace_uri"
         private const val KEY_API_KEY = "api_key"
         private const val KEY_API_ENDPOINT = "api_endpoint"

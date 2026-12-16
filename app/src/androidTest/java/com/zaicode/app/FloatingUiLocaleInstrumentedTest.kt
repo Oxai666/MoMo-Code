@@ -22,7 +22,7 @@ class FloatingUiLocaleInstrumentedTest {
     private fun windows() = android.view.inspector.WindowInspector.getGlobalWindowViews().flatMap(::descendants)
 
     @Test fun hostLanguageAndCompactToggleReplaceWorkspaceMenu() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val old = settings.languageMode
         try {
             for ((language, hint, sendLabel) in listOf(

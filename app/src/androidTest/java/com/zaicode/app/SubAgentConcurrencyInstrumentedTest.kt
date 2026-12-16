@@ -26,7 +26,7 @@ import org.junit.Test
 class SubAgentConcurrencyInstrumentedTest {
     @Test fun configuredLimitBoundsRealRequestsAndResultsRemainInTaskOrder() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val profiles = settings.profiles()
         val selected = settings.selectedApiProfileId
         val agents = settings.subAgents()

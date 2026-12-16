@@ -300,7 +300,7 @@ internal class DeepSeekHarnessAccountClient(
                 DeepSeekHarnessAccountClient(
                     EncryptedAccountStore(app, "deepseek-harness", "claude_deepseek_harness_v1", "ZaiCode.DeepSeekHarness.v1"),
                     DeepSeekHarnessHttp(OkHttpClient(), BuildConfig.VERSION_NAME) {
-                        AppSettings(app).languageMode.takeUnless { it == AppSettings.LANGUAGE_SYSTEM }
+                        AppSettings.get(app).languageMode.takeUnless { it == AppSettings.LANGUAGE_SYSTEM }
                             ?: Locale.getDefault().toLanguageTag()
                     },
                     "android-${Build.SUPPORTED_ABIS.firstOrNull().orEmpty()}",

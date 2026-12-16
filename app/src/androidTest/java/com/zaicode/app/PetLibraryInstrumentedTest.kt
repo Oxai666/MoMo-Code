@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit
 class PetLibraryInstrumentedTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
-    private fun switchLabel() = context.localizedContext(com.zaicode.app.data.AppSettings(context).languageMode).getString(R.string.pet_switch)
+    private fun switchLabel() = context.localizedContext(com.zaicode.app.data.AppSettings.get(context).languageMode).getString(R.string.pet_switch)
     @Test fun oldSinglePetStoreMigratesWithoutLosingLegacyOrRetainedPackages() {
         val directory = java.io.File(context.cacheDir, "pet-migration-${System.nanoTime()}").apply { mkdirs() }
         val isolated = object : android.content.ContextWrapper(context) { override fun getFilesDir() = directory }
@@ -130,7 +130,7 @@ class PetLibraryInstrumentedTest {
                 java.io.File(context.externalCacheDir, "pet-settings-md3.png").outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }; bitmap.recycle()
             }
             clickText(switchLabel())
-            clickText(context.localizedContext(com.zaicode.app.data.AppSettings(context).languageMode).getString(R.string.pet_builtin_name))
+            clickText(context.localizedContext(com.zaicode.app.data.AppSettings.get(context).languageMode).getString(R.string.pet_builtin_name))
             awaitCondition("Picker did not select default pet") { DevicePetStore.activeKey(context) == "builtin" }
             clickText(switchLabel())
             clickText("Minty · 薄荷")

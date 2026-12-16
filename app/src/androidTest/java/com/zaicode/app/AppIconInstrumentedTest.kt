@@ -95,7 +95,7 @@ class AppIconInstrumentedTest {
 
     @Test
     fun restartButtonAppliesIconAndReopensWithMatchingSplashTheme() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previous = settings.appIconId
         var activity: MainActivity? = null
         try {
@@ -109,7 +109,7 @@ class AppIconInstrumentedTest {
                 }
                 SystemClock.sleep(300)
                 clickText(old, old.getString(icon.title))
-                assertEquals(icon.id, AppSettings(context).appIconId)
+                assertEquals(icon.id, AppSettings.get(context).appIconId)
                 clickText(old, old.getString(R.string.app_icon_restart_now))
                 awaitCondition("Restart button must replace the old activity") {
                     old.isDestroyed && resumedMain()?.let { it !== old } == true
@@ -132,7 +132,7 @@ class AppIconInstrumentedTest {
 
     @Test
     fun leavingAppAppliesIconAndFirstRelaunchSurvives() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previous = settings.appIconId
         var activity: MainActivity? = null
         try {
@@ -149,7 +149,7 @@ class AppIconInstrumentedTest {
                 instrumentation.runOnMainSync { current.finishAndRemoveTask() }
                 awaitCondition("Previous task must finish") { current.isDestroyed }
                 activity = launchFromDesktop(icon)
-                assertEquals(icon.id, AppSettings(context).appIconId)
+                assertEquals(icon.id, AppSettings.get(context).appIconId)
             }
             // A force-stop can bypass onStop. A pending selection must also be safe on startup.
             val current = requireNotNull(activity)
@@ -168,13 +168,13 @@ class AppIconInstrumentedTest {
     @Test
     fun selectionPersistsAndOnlyChangesLauncherWhenApplied() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previous = settings.appIconId
         try {
             for (icon in listOf(AppIcon.DEFAULT)) {
                 val before = AppIcon.entries.map { AppIconManager.isActive(context, it) }
                 settings.appIconId = icon.id
-                assertEquals(icon.id, AppSettings(context).appIconId)
+                assertEquals(icon.id, AppSettings.get(context).appIconId)
                 assertEquals(before, AppIcon.entries.map { AppIconManager.isActive(context, it) })
                 AppIconManager.applySavedIcon(context)
                 assertEquals(listOf(icon), AppIcon.entries.filter { AppIconManager.isActive(context, it) })
@@ -197,7 +197,7 @@ class AppIconInstrumentedTest {
                     context.packageManager.getComponentEnabledSetting(android.content.ComponentName(context, MainActivity::class.java)))
             }
             settings.appIconId = "unknown-future-icon"
-            assertEquals(AppIcon.DEFAULT.id, AppSettings(context).appIconId)
+            assertEquals(AppIcon.DEFAULT.id, AppSettings.get(context).appIconId)
             AppIconManager.applySavedIcon(context)
             assertTrue(AppIconManager.isActive(context, AppIcon.DEFAULT))
         } finally {

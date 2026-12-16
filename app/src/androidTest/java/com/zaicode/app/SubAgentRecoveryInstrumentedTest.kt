@@ -155,7 +155,7 @@ class SubAgentRecoveryInstrumentedTest {
             val first = File(root, "first").apply { mkdirs() }
             val second = File(root, "second").apply { mkdirs() }
             val firstUri = Uri.fromFile(first).toString()
-            val manager = WorkspaceManager(context, AppSettings(context))
+            val manager = WorkspaceManager(context, AppSettings.get(context))
             val files = NativeFileManager(context, manager)
             manager.setActiveWorkspaceUri(firstUri)
             files.writeFile("output.txt", "original").getOrThrow()

@@ -9,7 +9,7 @@ import com.zaicode.app.data.AppSettings
 
 /** The native IME-stable overlay uses the same MD3 surface, accent and shape tokens as ZaiCodeTheme. */
 internal class OverlayPalette(context: Context) {
-    private val settings = AppSettings(context)
+    private val settings = AppSettings.get(context)
     private val dark = when (settings.themeMode) {
         AppSettings.THEME_DARK -> true
         AppSettings.THEME_LIGHT -> false

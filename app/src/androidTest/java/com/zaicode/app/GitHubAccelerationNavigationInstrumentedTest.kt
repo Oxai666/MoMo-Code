@@ -35,7 +35,7 @@ class GitHubAccelerationNavigationInstrumentedTest {
             }
             context.getSharedPreferences("android_compatibility", Context.MODE_PRIVATE).edit()
                 .putBoolean("android_17_local_network_rationale_seen", true).commit()
-            AppSettings(context).apply {
+            AppSettings.get(context).apply {
                 languageMode = if (description.methodName.startsWith("aboutEntry")) AppSettings.LANGUAGE_ZH_CN else AppSettings.LANGUAGE_EN
                 fontScaleMode = AppSettings.FONT_SCALE_NORMAL
                 predictiveBackEnabled = true
@@ -122,7 +122,7 @@ class GitHubAccelerationNavigationInstrumentedTest {
         compose.onNode(accelerationList).performScrollToNode(hasText("GH-Proxy"))
         screenshot("github-acceleration-routes.png")
         compose.onNode(hasScrollToIndexAction() and hasAnyDescendant(hasText("GH-Proxy"))).performScrollToIndex(0)
-        AppSettings(context).themeMode = "dark"
+        AppSettings.get(context).themeMode = "dark"
         compose.activityRule.scenario.recreate()
         assertSubpage()
         screenshot("github-acceleration-subpage-dark.png")

@@ -60,7 +60,7 @@ class ModelNavigationInstrumentedTest {
             assertTrue("Nested title positions=$positions; resting=$resting", positions.any { it > resting + 5f })
             click(activity.getString(R.string.cd_back)); SystemClock.sleep(350)
             assertFalse(x(activity.getString(R.string.detail_model)).isNaN())
-            click(com.zaicode.app.data.AppSettings(activity).profiles().first().name); SystemClock.sleep(350)
+            click(com.zaicode.app.data.AppSettings.get(activity).profiles().first().name); SystemClock.sleep(350)
             click(activity.getString(R.string.request_custom)); SystemClock.sleep(350)
             assertFalse(x(activity.getString(R.string.request_custom_title)).isNaN())
             click(activity.getString(R.string.cd_back)); SystemClock.sleep(350)

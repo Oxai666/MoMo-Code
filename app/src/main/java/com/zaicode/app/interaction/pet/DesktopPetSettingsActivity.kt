@@ -38,7 +38,7 @@ class DesktopPetSettingsActivity : ComponentActivity() {
     private val importer = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { uri -> transfer(uri, true) } }
     private val exporter = registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { it?.let { uri -> transfer(uri, false) } }
     override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(newBase.localizedContext(AppSettings(newBase).languageMode))
+        super.attachBaseContext(newBase.localizedContext(AppSettings.get(newBase).languageMode))
     }
     private var editing by mutableStateOf(false)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +46,7 @@ class DesktopPetSettingsActivity : ComponentActivity() {
         com.zaicode.app.AppStrings.initialize(this)
         enableEdgeToEdge()
         setContent {
-            val settings = remember(appearanceRevision) { AppSettings(this) }
+            val settings = remember(appearanceRevision) { AppSettings.get(this) }
             val systemDark = isSystemInDarkTheme()
             val dark = when (settings.themeMode) { AppSettings.THEME_DARK -> true; AppSettings.THEME_LIGHT -> false; else -> systemDark }
             val scale = when (settings.fontScaleMode) {

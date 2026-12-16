@@ -32,7 +32,7 @@ class FloatingPageSettingsInstrumentedTest {
             FloatingPagePreferences.update(context, CompactOverlayOptions())
             context.getSharedPreferences("android_compatibility", Context.MODE_PRIVATE).edit().putBoolean("android_17_local_network_rationale_seen", true).commit()
             context.getSharedPreferences("claude_update_state", Context.MODE_PRIVATE).edit().putString("last_daily_check_date", LocalDate.now().toString()).commit()
-            AppSettings(context).apply {
+            AppSettings.get(context).apply {
                 languageMode = AppSettings.LANGUAGE_ZH_CN
                 fontScaleMode = AppSettings.FONT_SCALE_NORMAL
                 predictiveBackEnabled = false

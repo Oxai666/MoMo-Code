@@ -76,7 +76,7 @@ class ComposerSettingsInstrumentedTest {
         try {
             prefs.edit().remove("composer_delivery_enabled").commit()
 
-            val settings = AppSettings(context)
+            val settings = AppSettings.get(context)
 
             assertTrue(settings.composerDeliveryEnabled)
         } finally {
@@ -90,7 +90,7 @@ class ComposerSettingsInstrumentedTest {
 
     @Test
     fun settingsBackupCarriesTheComposerSetting() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previousEnabled = settings.composerDeliveryEnabled
         try {
             settings.composerDeliveryEnabled = false
@@ -111,7 +111,7 @@ class ComposerSettingsInstrumentedTest {
 
     @Test
     fun changesPersistInTheAppSettingsStore() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previousEnabled = settings.composerDeliveryEnabled
         try {
             settings.composerDeliveryEnabled = true
@@ -122,7 +122,7 @@ class ComposerSettingsInstrumentedTest {
             compose.onNode(isToggleable()).performClick()
 
             compose.runOnIdle {
-                val reloaded = AppSettings(context)
+                val reloaded = AppSettings.get(context)
                 assertFalse(reloaded.composerDeliveryEnabled)
             }
         } finally {

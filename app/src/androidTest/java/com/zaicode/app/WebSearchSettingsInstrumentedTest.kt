@@ -30,7 +30,7 @@ class WebSearchSettingsInstrumentedTest {
                 .putBoolean("android_17_local_network_rationale_seen", true).commit()
             context.getSharedPreferences("claude_update_state", Context.MODE_PRIVATE).edit()
                 .putString("last_daily_check_date", LocalDate.now().toString()).commit()
-            AppSettings(context).apply {
+            AppSettings.get(context).apply {
                 oldSearch = deepSeekSearchConfig
                 oldFetch = deepSeekFetchConfig
                 deepSeekSearchConfig = DeepSeekWebConfig()
@@ -42,7 +42,7 @@ class WebSearchSettingsInstrumentedTest {
         }
 
         override fun finished(description: Description) {
-            AppSettings(context).apply {
+            AppSettings.get(context).apply {
                 deepSeekSearchConfig = oldSearch
                 deepSeekFetchConfig = oldFetch
             }
@@ -89,11 +89,11 @@ class WebSearchSettingsInstrumentedTest {
         compose.onNode(isToggleable()).assertIsOff().assertIsNotEnabled()
         compose.onNodeWithText(text(R.string.file_editor_save)).performScrollTo().performClick()
         compose.onNodeWithText(text(R.string.deepseek_config_saved)).performScrollTo().assertIsDisplayed()
-        assertEquals("ui-search-test-key", AppSettings(context).deepSeekSearchConfig.apiKey)
-        assertFalse(AppSettings(context).deepSeekSearchConfig.enabled)
+        assertEquals("ui-search-test-key", AppSettings.get(context).deepSeekSearchConfig.apiKey)
+        assertFalse(AppSettings.get(context).deepSeekSearchConfig.enabled)
         compose.onNode(isToggleable()).performScrollTo().assertIsEnabled().assertIsOff().performClick()
-        assertTrue(AppSettings(context).deepSeekSearchConfig.enabled)
-        assertFalse(AppSettings(context).deepSeekFetchConfig.enabled)
+        assertTrue(AppSettings.get(context).deepSeekSearchConfig.enabled)
+        assertFalse(AppSettings.get(context).deepSeekFetchConfig.enabled)
         back()
         compose.onNodeWithText(text(R.string.deepseek_backend_enabled)).assertIsDisplayed()
         compose.onNodeWithText(text(R.string.deepseek_fetch_title)).performClick()
@@ -118,7 +118,7 @@ class WebSearchSettingsInstrumentedTest {
     @Test fun savingInputsAndTogglingAreIndependentForBothBackends() {
         openWebSearch()
         for (search in listOf(true, false)) {
-            fun current() = AppSettings(context).let { if (search) it.deepSeekSearchConfig else it.deepSeekFetchConfig }
+            fun current() = AppSettings.get(context).let { if (search) it.deepSeekSearchConfig else it.deepSeekFetchConfig }
             compose.onNodeWithText(text(if (search) R.string.deepseek_search_title else R.string.deepseek_fetch_title)).performClick()
             compose.onNode(isToggleable()).assertIsOff().assertIsNotEnabled()
             compose.onNodeWithText("API Key").performTextInput("saved-test-key")

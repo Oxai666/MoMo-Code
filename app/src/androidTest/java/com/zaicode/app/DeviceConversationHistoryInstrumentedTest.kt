@@ -34,7 +34,7 @@ class DeviceConversationHistoryInstrumentedTest {
             ConversationStore(context, inMemory = true).use { store ->
                 val profile = profile(server, "engine-${System.nanoTime()}")
                 val id = store.createConversation(profile.id, profile.selectedModel)
-                val agent = DeviceAgentFactory.create(context, AppSettings(context), store)
+                val agent = DeviceAgentFactory.create(context, AppSettings.get(context), store)
                 agent.scopedTools = object : ScopedAgentTools {
                     override val conversationId = id
                     override val systemPrompt = "Local transcript test"
@@ -68,7 +68,7 @@ class DeviceConversationHistoryInstrumentedTest {
             ConversationStore(context, inMemory = true).use { store ->
                 val profile = profile(server, "cancel-${System.nanoTime()}")
                 val id = store.createConversation(profile.id, profile.selectedModel)
-                val agent = DeviceAgentFactory.create(context, AppSettings(context), store)
+                val agent = DeviceAgentFactory.create(context, AppSettings.get(context), store)
                 agent.scopedTools = object : ScopedAgentTools {
                     override val conversationId = id
                     override val systemPrompt = "Local cancellation test"
@@ -91,7 +91,7 @@ class DeviceConversationHistoryInstrumentedTest {
     }
 
     @Test fun coordinatorRefreshesOpenHistoryWithoutAnotherSendAndReusesPersistedIds() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val profiles = settings.profiles()
         val selected = settings.selectedProfile().id
         val pure = settings.purePromptMode

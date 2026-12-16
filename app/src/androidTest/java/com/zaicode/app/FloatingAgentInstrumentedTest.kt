@@ -20,7 +20,7 @@ class FloatingAgentInstrumentedTest {
         }
     }
     @Test fun cleanupTemporaryProfiles() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val profiles = settings.profiles()
         val keep = profiles.filterNot { (it.id.startsWith("overlay-test-") || it.id.startsWith("ovtest-")) && it.name == "Local test" && it.selectedModel == "local-test" }
         val store = ConversationStore(context)
@@ -51,7 +51,7 @@ class FloatingAgentInstrumentedTest {
         } finally { ManualControlController.stop() }
     }
     @Test fun noAccessibilityChatStreamsIntoPersistentHistoryAndReusesConversation() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val profiles = settings.profiles(); val selected = settings.selectedProfile().id
         val oldExperimental = settings.deviceInteractionExperimentalEnabled
         val pure = settings.purePromptMode

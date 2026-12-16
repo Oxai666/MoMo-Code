@@ -60,7 +60,7 @@ internal class DeepSeekHarnessBalanceNotifications(private val context: Context)
 
     @SuppressLint("MissingPermission")
     fun post(profileId: String, alert: HarnessBalanceAlert, amount: BigDecimal): Boolean {
-        val localized = context.localizedContext(AppSettings(context).languageMode)
+        val localized = context.localizedContext(AppSettings.get(context).languageMode)
         manager.createNotificationChannel(NotificationChannel(
             CHANNEL, localized.getString(R.string.harness_balance_alert), NotificationManager.IMPORTANCE_LOW,
         ))

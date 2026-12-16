@@ -16,7 +16,7 @@ import org.json.JSONObject
 /** Owns workspace selection in the main process. */
 class FloatingWorkspaceActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(newBase.localizedContext(AppSettings(newBase).languageMode))
+        super.attachBaseContext(newBase.localizedContext(AppSettings.get(newBase).languageMode))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,7 +25,7 @@ class FloatingWorkspaceActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 val picker = rememberWorkspacePicker(onDismiss = { finish() }) { uri ->
-                    val workspace = WorkspaceManager(this, AppSettings(this)).persistWorkspace(uri)
+                    val workspace = WorkspaceManager(this, AppSettings.get(this)).persistWorkspace(uri)
                     DeviceTaskCoordinator.configure(this, JSONObject().put("workspace", workspace).toString())
                     finish()
                 }

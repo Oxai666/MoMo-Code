@@ -98,7 +98,7 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun linksCopyOnTapWhileLongPressAndSelectionKeepNormalTextBehavior() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previousSize = settings.terminalFontSize
         settings.terminalFontSize = 13f
         val url = "https://example.com/path?q=1&next=two"
@@ -142,14 +142,14 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun importedTerminalFontIsIndependentPersistentAndFallsBackAfterDeletion() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previous = settings.fontLibrary().firstOrNull { it.path == settings.terminalFontPath }
         val textFont = settings.textFontPath
         val codeFont = settings.codeFontPath
         val imported = settings.importFonts(listOf(Uri.fromFile(File("/system/fonts/DroidSansMono.ttf")))).getOrThrow().single()
         try {
             settings.selectTerminalFont(imported)
-            assertEquals(imported.path, AppSettings(context).terminalFontPath)
+            assertEquals(imported.path, AppSettings.get(context).terminalFontPath)
             assertEquals(textFont, settings.textFontPath)
             assertEquals(codeFont, settings.codeFontPath)
             settings.deleteFont(imported)
@@ -163,7 +163,7 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun removingAllFontUsesRestoresDefaultsWithoutRemovingTheLibraryEntry() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previous = settings.fontLibrary()
         val textFont = previous.firstOrNull { it.path == settings.textFontPath }
         val codeFont = previous.firstOrNull { it.path == settings.codeFontPath }
@@ -179,7 +179,7 @@ class TerminalInteractionInstrumentedTest {
             settings.selectFont(null, codeFont = false)
             settings.selectFont(null, codeFont = true)
             settings.selectTerminalFont(null)
-            val restored = AppSettings(context)
+            val restored = AppSettings.get(context)
             assertNull(restored.textFontPath)
             assertNull(restored.codeFontPath)
             assertNull(restored.terminalFontPath)
@@ -194,7 +194,7 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun magnifierOnlyWhileDraggingAndActionsFollowSelectionThenDismissOrPaste() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val oldSize = settings.terminalFontSize
         settings.terminalFontSize = 13f
         val state = TerminalSelectionUiState()
@@ -251,7 +251,7 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun resizingAViewportKeepsOutputAndClearRemovesHistorySelectionAndCursor() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val connection = BufferSession()
         connection.accept((0..35).joinToString("\r\n") { "ROW-$it 中文 output" })
         val original = bufferText(connection.screen.value)
@@ -296,7 +296,7 @@ class TerminalInteractionInstrumentedTest {
         val connection = BufferSession()
         connection.accept((0..65).joinToString("\r\n") { "ROW-$it 中文 terminal" })
         val original = bufferText(connection.screen.value)
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         var hostView: android.view.View? = null
         compose.setContent {
             val snapshot by connection.screen.collectAsState()
@@ -323,7 +323,7 @@ class TerminalInteractionInstrumentedTest {
     }
 
     @Test fun firstCommandOutputScrollsWithoutPageSwitchAfterLayoutAndSessionResets() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         var connection by mutableStateOf(BufferSession(initialColumns = 2))
         var terminalVisible by mutableStateOf(true)
         compose.setContent {

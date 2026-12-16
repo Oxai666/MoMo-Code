@@ -63,7 +63,7 @@ class ComposerQueueDockScreenshotTest {
 
     @Test
     fun captureDockStates() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         var runActive by mutableStateOf(true)
         var items by mutableStateOf(listOf(queued, parked))
         compose.setContent {

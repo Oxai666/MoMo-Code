@@ -47,7 +47,7 @@ class ScheduledTaskWorker(
         }
         manager.markRunning(taskId)
 
-        val settings = AppSettings(applicationContext)
+        val settings = AppSettings.get(applicationContext)
         val profile = settings.profiles().firstOrNull { it.id == task.profileId } ?: settings.selectedProfile()
         val model = task.model.ifBlank { profile.selectedModel }
         if (!awaitModelNetworkReady(manager, taskId, profile)) {

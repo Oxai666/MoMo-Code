@@ -54,7 +54,7 @@ class AppDrawerSectionScreenshotTest {
 
     @Test
     fun captureSectionStates() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         var functionsExpanded by mutableStateOf(true)
         var historyExpanded by mutableStateOf(true)
         compose.setContent {

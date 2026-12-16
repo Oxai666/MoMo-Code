@@ -83,7 +83,7 @@ internal class MediaGenerationClient(
             .post(payload.toString().toRequestBody("application/json".toMediaType()))
             .build()
         var directAsset: GeneratedMediaAsset? = null
-        val responseBody = client.newCall(httpRequest.customizedFor(profile, model, com.zaicode.app.data.AppSettings(appContext).purePromptMode)).execute().use { response ->
+        val responseBody = client.newCall(httpRequest.customizedFor(profile, model, com.zaicode.app.data.AppSettings.get(appContext).purePromptMode)).execute().use { response ->
             val body = response.body ?: error("The media model returned an empty response.")
             val responseMime = body.contentType()?.toString()?.substringBefore(';').orEmpty()
             val directMediaResponse = request.kind.acceptsMimeType(responseMime)

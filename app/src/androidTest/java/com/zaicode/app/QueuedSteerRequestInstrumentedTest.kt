@@ -49,7 +49,7 @@ class QueuedSteerRequestInstrumentedTest {
     fun nextModelRequestIncludesForcedSkillAndSelectedWorkspaceFile() = runBlocking<Unit> {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         AppStrings.initialize(context)
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val previousPureMode = settings.purePromptMode
         val skill = settings.importSkillMarkdown("Steer test.md", "# Review selected files").getOrThrow()
         val requests = LinkedBlockingQueue<JSONObject>()

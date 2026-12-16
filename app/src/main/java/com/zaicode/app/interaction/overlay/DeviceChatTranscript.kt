@@ -55,7 +55,7 @@ internal class DeviceChatTranscript(context: Context) : FrameLayout(context), Li
         setViewTreeSavedStateRegistryOwner(this)
         addView(ComposeView(context).apply {
             setContent {
-                val settings = AppSettings(context)
+                val settings = AppSettings.get(context)
                 val dark = when (settings.themeMode) {
                     AppSettings.THEME_DARK -> true
                     AppSettings.THEME_LIGHT -> false

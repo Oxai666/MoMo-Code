@@ -13,7 +13,7 @@ import org.junit.Test
 class LocalModelInstrumentedTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     @Test fun pureModeRemovesNativePromptAndPreservesExactCustomText() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val oldMode = settings.purePromptMode
         val oldId = settings.selectedSystemPromptId
         val id = "pure-mode-test-${System.nanoTime()}"
@@ -34,7 +34,7 @@ class LocalModelInstrumentedTest {
             val responsesTools = agent.javaClass.getDeclaredMethod("responsesToolDefinitions", java.lang.Long.TYPE, ApiProfile::class.java).apply { isAccessible = true }
             val profile = ApiProfile("test", "test", "", "https://api.deepseek.com", selectedModel = "deepseek-chat", savedModels = emptyList(), useResponsesApi = true)
             assertEquals(0, (responsesTools.invoke(agent, -999L, profile) as org.json.JSONArray).length())
-            assertTrue(AppSettings(context).purePromptMode)
+            assertTrue(AppSettings.get(context).purePromptMode)
             settings.saveSystemPromptConfig(SystemPromptPreset(id, "test", "Exact custom prompt", builtIn = false))
             settings.selectedSystemPromptId = id
             assertEquals(listOf("Exact custom prompt"), prompts())

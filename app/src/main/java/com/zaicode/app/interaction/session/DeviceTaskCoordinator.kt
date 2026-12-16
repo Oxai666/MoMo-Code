@@ -111,7 +111,7 @@ internal object DeviceTaskCoordinator {
             conversationId = null
             floatingProfileId = null; floatingModel = null; floatingWorkspace = null
         }
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val value = runCatching { org.json.JSONObject(payload) }.getOrNull() ?: return
         if (value.has("profile")) {
             val profile = settings.profiles().firstOrNull { it.id == value.optString("profile") } ?: return
@@ -162,7 +162,7 @@ internal object DeviceTaskCoordinator {
         val input = rawInput.trim().take(2000)
         if (input.isBlank()) return
         val app = context.applicationContext
-        val settings = AppSettings(app)
+        val settings = AppSettings.get(app)
         val target = current.targetPackage
         val selected = settings.profiles().firstOrNull { it.id == floatingProfileId } ?: settings.selectedProfile()
         val profile = selected.copy(selectedModel = floatingModel?.takeIf { selected.id == floatingProfileId && it in (selected.enabledModels + selected.selectedModel) } ?: selected.selectedModel)

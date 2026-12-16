@@ -22,7 +22,7 @@ internal object DeviceFullAccess {
     @Synchronized private fun state(context: Context): DeviceFullAccessState {
         authorization?.let { return it }
         val app = context.applicationContext
-        val settings = AppSettings(app)
+        val settings = AppSettings.get(app)
         interactionEnabled = { settings.deviceInteractionExperimentalEnabled }
         // Deliberately separate from AppSettings: never imported/exported or transferred in backups.
         val preferences = app.getSharedPreferences("claude_device_full_access", Context.MODE_PRIVATE)

@@ -515,7 +515,7 @@ class DeviceChatInstrumentedTest {
         val store = ConversationStore(context, inMemory = true)
         try {
             val agent = com.zaicode.app.interaction.agent.DeviceAgentFactory.create(
-                context, com.zaicode.app.data.AppSettings(context), store,
+                context, com.zaicode.app.data.AppSettings.get(context), store,
             )
             agent.scopedTools = com.zaicode.app.interaction.agent.DeviceInteractionToolProvider(
                 123, "example.app", 0, com.zaicode.app.interaction.session.ExecutionBudget({ 0 }), {}, {}, {},

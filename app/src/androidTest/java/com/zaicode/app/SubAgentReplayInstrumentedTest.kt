@@ -26,7 +26,7 @@ class SubAgentReplayInstrumentedTest {
     private val batchId = "saved-replay-batch"
 
     private fun withFixture(block: (AppSettings, ConversationStore, ApiProfile, ParentProvider) -> Unit) {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val profiles = settings.profiles()
         val selected = settings.selectedApiProfileId
         val agents = settings.subAgents()

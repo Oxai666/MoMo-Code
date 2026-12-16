@@ -36,7 +36,7 @@ class McpSettingsInstrumentedTest {
     private val serverId = "mcp-upgrade-ui-test"
 
     @Before fun prepare() {
-        settings = AppSettings(context)
+        settings = AppSettings.get(context)
         AppStrings.initialize(context.localizedContext(AppSettings.LANGUAGE_EN))
     }
     @After fun clean() { settings.deleteMcpServer(serverId) }

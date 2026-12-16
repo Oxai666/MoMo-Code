@@ -46,7 +46,7 @@ internal class ChatRuntime private constructor(context: Context) {
         override fun getResources(): Resources =
             application.localizedContext(settings.languageMode).resources
     }
-    val settings = AppSettings(application)
+    val settings = AppSettings.get(application)
     val auditLogStore = AuditLogStore(appContext)
     val conversationStore = ConversationStore(appContext)
     val workspaceManager = WorkspaceManager(appContext, settings)

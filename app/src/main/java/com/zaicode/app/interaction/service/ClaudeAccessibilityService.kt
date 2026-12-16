@@ -46,7 +46,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class ClaudeAccessibilityService : AccessibilityService() {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val settings by lazy { AppSettings(this) }
+    private val settings by lazy { AppSettings.get(this) }
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val captureDispatcher = Executors.newSingleThreadExecutor { runnable ->
         Thread(

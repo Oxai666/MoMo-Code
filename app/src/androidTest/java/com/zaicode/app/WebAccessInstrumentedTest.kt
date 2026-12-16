@@ -32,7 +32,7 @@ class WebAccessInstrumentedTest {
         if (Android17Compatibility.requiresLocalNetworkPermission() && !Android17Compatibility.hasLocalNetworkAccess(context)) {
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Android17Compatibility.ACCESS_LOCAL_NETWORK_PERMISSION)
         }
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val originalProfiles = settings.profiles()
         val originalProfileId = settings.selectedApiProfileId
         val originalReasoning = settings.reasoningDepth
@@ -235,7 +235,7 @@ class WebAccessInstrumentedTest {
         val i=InstrumentationRegistry.getInstrumentation();val context=i.targetContext
         assertTrue("Grant All files access on the test device before running this test",com.zaicode.app.workspace.SharedStorageWorkspace.permitted())
         if (Android17Compatibility.requiresLocalNetworkPermission() && !Android17Compatibility.hasLocalNetworkAccess(context)) i.uiAutomation.grantRuntimePermission(context.packageName,Android17Compatibility.ACCESS_LOCAL_NETWORK_PERMISSION)
-        val settings=AppSettings(context);val oldHost=settings.webAccessHost;val oldPort=settings.webAccessPort
+        val settings=AppSettings.get(context);val oldHost=settings.webAccessHost;val oldPort=settings.webAccessPort
         settings.webAccessHost="127.0.0.1";settings.webAccessPort=ServerSocket(0).use { it.localPort }
         val name="claude-web-direct-test-"+java.util.UUID.randomUUID()
         val directory=java.io.File(android.os.Environment.getExternalStorageDirectory(),"Documents/$name/nested");assertTrue(directory.mkdirs())

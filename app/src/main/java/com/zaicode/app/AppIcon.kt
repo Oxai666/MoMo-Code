@@ -26,7 +26,7 @@ internal object AppIconManager {
 
     fun syncSplashTheme(activity: Activity) {
         if (Build.VERSION.SDK_INT >= 31) {
-            val icon = AppIcon.fromId(AppSettings(activity).appIconId)
+            val icon = AppIcon.fromId(AppSettings.get(activity).appIconId)
             // This is persisted by Android and used before the next activity/process is created.
             activity.splashScreen.setSplashScreenTheme(icon.splashTheme)
         }
@@ -52,7 +52,7 @@ internal object AppIconManager {
     private fun applyAfterLauncherFinishes(context: Context) {
         startupCheck?.let(handler::removeCallbacks)
         startupCheck = null
-        val startupSelection = AppSettings(context).appIconId
+        val startupSelection = AppSettings.get(context).appIconId
         if (AppIcon.entries.filter { isActive(context, it) }.map { it.id } == listOf(startupSelection)) return
         val aliases = AppIcon.entries.map { it.component(context) }.toSet()
         var attempts = 0
@@ -69,7 +69,7 @@ internal object AppIconManager {
                 }
                 startupCheck = null
                 Looper.myQueue().addIdleHandler {
-                    if (AppSettings(context).appIconId == startupSelection) applySavedIcon(context)
+                    if (AppSettings.get(context).appIconId == startupSelection) applySavedIcon(context)
                     false
                 }
             }
@@ -88,7 +88,7 @@ internal object AppIconManager {
     // Apply when leaving the foreground. Startup also repairs a pending change after force-stop;
     // MainActivity's task is independent of the switchable aliases, so it stays alive.
     fun applySavedIcon(context: Context) {
-        val selected = AppIcon.fromId(AppSettings(context).appIconId)
+        val selected = AppIcon.fromId(AppSettings.get(context).appIconId)
         val changes = AppIcon.entries.filter { isActive(context, it) != (it == selected) }
         if (changes.isEmpty()) return
         runCatching {

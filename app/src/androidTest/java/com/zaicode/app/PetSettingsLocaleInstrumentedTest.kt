@@ -22,7 +22,7 @@ import org.junit.runner.RunWith
 class PetSettingsLocaleInstrumentedTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
-    private val settings = AppSettings(context)
+    private val settings = AppSettings.get(context)
     private fun open() = (instrumentation.startActivitySync(Intent(context, DesktopPetSettingsActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as DesktopPetSettingsActivity).also { SystemClock.sleep(350); instrumentation.waitForIdleSync() }
     private fun roots(view: View): List<ViewRootForTest> = buildList {

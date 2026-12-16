@@ -228,17 +228,17 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun attachBaseContext(newBase: Context) {
-        val languageMode = AppSettings(newBase).languageMode
+        val languageMode = AppSettings.get(newBase).languageMode
         super.attachBaseContext(newBase.localizedContext(languageMode))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(AppIcon.fromId(AppSettings(this).appIconId).splashTheme)
+        setTheme(AppIcon.fromId(AppSettings.get(this).appIconId).splashTheme)
         super.onCreate(savedInstanceState)
         AppIconManager.onActivityCreated(this, restoringActivity = savedInstanceState != null)
         enableEdgeToEdge()
         enableAndroid17CompatibilityDiagnostics()
-        val settings = AppSettings(this)
+        val settings = AppSettings.get(this)
         val compatibilityPreferences = getSharedPreferences(COMPATIBILITY_PREFERENCES, MODE_PRIVATE)
         AppStrings.initialize(this)
         if (savedInstanceState == null) settings.clearChatInputDrafts()
@@ -482,7 +482,7 @@ class MainActivity : ComponentActivity() {
         sshTerminalSessionManager?.close()
         localProotTerminalSessionManager?.close()
         if (isFinishing && controller != null) {
-            AppSettings(this).clearChatInputDrafts()
+            AppSettings.get(this).clearChatInputDrafts()
         }
         super.onDestroy()
     }

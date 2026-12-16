@@ -24,7 +24,7 @@ class LocalMcpServerInstrumentedTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test fun storedJsonProjectsConnectionFieldsForExistingRecords() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val id = "mcp-existing-json-test"
         val raw = """{"url":"https://example.com/mcp","headers":{"Authorization":"RAW"}}"""
         try {
@@ -39,7 +39,7 @@ class LocalMcpServerInstrumentedTest {
     }
 
     @Test fun localEndpointServesModernAndLegacyClientsAndValidatesHeaders() {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         val original = settings.localMcpServerConfig()
         val manager = LocalMcpServerManager(settings)
         val port = ServerSocket(0).use { it.localPort }
@@ -77,7 +77,7 @@ class LocalMcpServerInstrumentedTest {
     }
 
     @Test fun manageAppConfigListsAndReplacesCompleteMcpJson() = runBlocking {
-        val settings = AppSettings(context)
+        val settings = AppSettings.get(context)
         var changed = 0
         val handler = AgentConfigToolHandler(settings, McpClientManager(context, settings), WebDavClient(), FileTransferClient(context), OkHttpClient(), emptyList()) { changed++ }
         val id = "mcp-ai-json-test"
