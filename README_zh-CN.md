@@ -57,7 +57,3 @@ Zai Code 是一个自用的 Android 端 AI 开发环境。Agent 可以进入应�
 | `deepseek_v4_tokenizer/` | 构建期编译进 assets 的 tokenizer |
 | `docs/` | 功能与技术文档 |
 | `tools/` | APK 体积分析、release 反射校验脚本 |
-
-## 许可与来源
-
-基于 Lyra Code 4.3.2（GNU AGPL-3.0）修改；本仓库的全部修改同样以 AGPL-3.0 发布，见 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。

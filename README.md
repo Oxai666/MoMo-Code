@@ -57,7 +57,3 @@ Requirements: JDK 21 (17+ also compiles), Android SDK 37, Android 8.0+ (minSdk 2
 | `deepseek_v4_tokenizer/` | Tokenizer JSON compiled into assets at build time |
 | `docs/` | Feature and technical documentation |
 | `tools/` | APK size analysis, release reflection checks |
-
-## License and origin
-
-Based on Lyra Code 4.3.2 (GNU AGPL-3.0). All modifications in this repository remain under AGPL-3.0; see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
