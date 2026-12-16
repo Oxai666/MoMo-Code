@@ -98,6 +98,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.net.URL
+import com.zaicode.app.data.settings.installedSkills
+import com.zaicode.app.data.settings.importSkillFile
+import com.zaicode.app.data.settings.importSkillMarkdown
+import com.zaicode.app.data.settings.importSkillRepository
+import com.zaicode.app.data.settings.setSkillEnabled
+import com.zaicode.app.data.settings.deleteSkill
 
 
 private const val PAGE_CHAT = 0

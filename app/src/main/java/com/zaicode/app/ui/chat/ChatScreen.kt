@@ -103,6 +103,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.max
+import com.zaicode.app.data.settings.installedSkills
 
 
 @Composable

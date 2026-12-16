@@ -40,6 +40,9 @@ import java.util.concurrent.FutureTask
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
+import com.zaicode.app.data.settings.importSkillMarkdown
+import com.zaicode.app.data.settings.setSkillEnabled
+import com.zaicode.app.data.settings.deleteSkill
 
 class QueuedSteerRequestInstrumentedTest {
     @Test
