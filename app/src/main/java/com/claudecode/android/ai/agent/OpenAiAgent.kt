@@ -1091,7 +1091,7 @@ class OpenAiAgent(
         var responseStatus: String? = null
         val toolBuilders = linkedMapOf<Int, ToolCallBuilder>()
         val replayableItems = JSONArray()
-        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
+        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode, audit = !plainConversation(conversationId))).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
             if (!response.isSuccessful) throwModelRequestHttpError(response, source.string())
             if (response.header("Content-Type").orEmpty().contains("application/json", true)) {
@@ -1283,7 +1283,7 @@ class OpenAiAgent(
         var streamCompleted = false
         var finishReason: String? = null
         val toolBuilders = linkedMapOf<Int, ToolCallBuilder>()
-        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
+        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode, audit = !plainConversation(conversationId))).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
             if (!response.isSuccessful) {
                 val text = source.string()
@@ -1449,7 +1449,7 @@ class OpenAiAgent(
         var sawStreamingData = false
         var streamCompleted = false
         var stopReason: String? = null
-        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
+        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode, audit = !plainConversation(conversationId))).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
             if (!response.isSuccessful) {
                 val body = source.string()
@@ -1585,7 +1585,7 @@ class OpenAiAgent(
             .post(stableJson(requestJson).toRequestBody("application/json".toMediaType()))
             .build()
         val startedAtNanos = System.nanoTime()
-        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode)).useModelResponse { response ->
+        modelClient.newCall(request.customizedFor(profile, model, settings.purePromptMode, audit = !plainConversation(conversationId))).useModelResponse { response ->
             val source = response.body ?: throw IOException("响应为空")
             val body = source.string()
             if (!response.isSuccessful) throwModelRequestHttpError(response, body)

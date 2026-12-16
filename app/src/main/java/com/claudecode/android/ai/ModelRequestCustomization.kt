@@ -104,8 +104,16 @@ internal fun customizedModelBody(source: JSONObject, config: ModelRequestCustomi
     return result
 }
 
-internal fun Request.customizedFor(profile: ApiProfile, model: String, pureMode: Boolean = false): Request {
-    val tagged = newBuilder().tag(ModelAuditTag::class.java, ModelAuditTag(profile.id, model)).build().withProviderKeys(profile)
+internal fun Request.customizedFor(
+    profile: ApiProfile,
+    model: String,
+    pureMode: Boolean = false,
+    audit: Boolean = true,
+): Request {
+    val builder = newBuilder()
+    // Plain (role-play) conversations are not duplicated into the local HTTP audit database.
+    if (audit) builder.tag(ModelAuditTag::class.java, ModelAuditTag(profile.id, model))
+    val tagged = builder.build().withProviderKeys(profile)
     if (profile.usesAccountCredential) return tagged
     val buffer = Buffer()
     body?.writeTo(buffer) ?: return tagged
