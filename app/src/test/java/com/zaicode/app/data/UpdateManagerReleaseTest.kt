@@ -100,23 +100,23 @@ class UpdateManagerReleaseTest {
                 {
                   "tag_name": "v3.7.0",
                   "body": "Release details",
-                  "html_url": "https://github.com/Oxai666/MoMo-Code/releases/tag/v3.7.0",
+                  "html_url": "https://github.com/Oxai666/Zai-Code/releases/tag/v3.7.0",
                   "assets": [
                     {
                       "name": "claudecode-3.7.0.apk",
-                      "browser_download_url": "https://github.com/Oxai666/MoMo-Code/releases/download/v3.7.0/claudecode-3.7.0.apk"
+                      "browser_download_url": "https://github.com/Oxai666/Zai-Code/releases/download/v3.7.0/claudecode-3.7.0.apk"
                     }
                   ]
                 }
                 """.trimIndent(),
             ),
-            fallbackWebUrl = "https://github.com/Oxai666/MoMo-Code/releases",
+            fallbackWebUrl = "https://github.com/Oxai666/Zai-Code/releases",
         )
 
         assertEquals("3.7.0", info.versionName)
         assertEquals("Release details", info.releaseNotes)
         assertEquals(
-            "https://github.com/Oxai666/MoMo-Code/releases/download/v3.7.0/claudecode-3.7.0.apk",
+            "https://github.com/Oxai666/Zai-Code/releases/download/v3.7.0/claudecode-3.7.0.apk",
             info.apkUrl,
         )
         assertTrue(info.isNewerThan(currentVersionCode = 68L, currentVersionName = "3.6.1"))

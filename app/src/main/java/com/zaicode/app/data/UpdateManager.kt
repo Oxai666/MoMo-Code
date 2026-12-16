@@ -524,8 +524,8 @@ class UpdateManager internal constructor(private val context: Context, private v
         const val KEY_CHECK_CHANNELS = "check_channels"
         const val KEY_MANIFEST_SOURCE = "manifest_source"
 
-        const val GITHUB_LATEST_RELEASE_API = "https://api.github.com/repos/Oxai666/MoMo-Code/releases/latest"
-        const val GITHUB_RELEASES_URL = "https://github.com/Oxai666/MoMo-Code/releases"
+        const val GITHUB_LATEST_RELEASE_API = "https://api.github.com/repos/Oxai666/Zai-Code/releases/latest"
+        const val GITHUB_RELEASES_URL = "https://github.com/Oxai666/Zai-Code/releases"
     }
 }
 

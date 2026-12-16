@@ -183,7 +183,7 @@ class GitHubAccelerationNavigationInstrumentedTest {
         compose.onNodeWithText("Update manifest").performClick()
         compose.onNodeWithText("Default manifest").assertIsSelected()
         compose.onNodeWithText("Backup manifest").performClick().assertIsSelected()
-        assertEquals("https://github.com/Oxai666/MoMo-Code/api/lcupdate.json", UpdateManager(context).manifestUrl())
+        assertEquals("https://github.com/Oxai666/Zai-Code/api/lcupdate.json", UpdateManager(context).manifestUrl())
         systemBack()
         compose.onNodeWithText("Update management").assertIsDisplayed()
         compose.onNodeWithText("Update manifest").performClick()

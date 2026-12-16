@@ -498,7 +498,7 @@
     </string-array>
     <string-array name="compliance_third_release_hosts">
         <item>"更新清單、開發者牆及 GitHub 加速"</item>
-        <item>"Zai Code 專案（github.com/Oxai666/MoMo-Code）、下載地址運營者及啟用的加速服務方"</item>
+        <item>"Zai Code 專案（github.com/Oxai666/Zai-Code）、下載地址運營者及啟用的加速服務方"</item>
         <item>"讀取版本、獲取 APK 和貢獻者資料，以及轉發 GitHub 下載"</item>
         <item>"IP 位址、時間、請求頭、資源網址及 APK 下載客戶端版本號"</item>
         <item>"檢查更新、開啟開發者牆、手動下載或測試時傳送。啟用加速後可經其線路轉發"</item>

@@ -85,7 +85,7 @@ class UpdateStorageInstrumentedTest {
 
     @Test fun manualAndDailyChecksUseTheSelectedManifestAfterSwitching() = withContext { context, manager ->
         val defaultUrl = BuildConfig.CLAUDE_UPDATE_MANIFEST_URL.trim()
-        val backupUrl = "https://github.com/Oxai666/MoMo-Code/api/lcupdate.json"
+        val backupUrl = "https://github.com/Oxai666/Zai-Code/api/lcupdate.json"
         val requests = mutableListOf<String>()
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             val url = chain.request().url.toString()

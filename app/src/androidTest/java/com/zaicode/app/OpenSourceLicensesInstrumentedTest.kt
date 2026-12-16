@@ -47,7 +47,7 @@ class OpenSourceLicensesInstrumentedTest {
         compose.onNodeWithContentDescription(externalLabel).performClick()
         compose.onNode(dialog).assertDoesNotExist()
         compose.runOnIdle {
-            assertEquals(listOf("https://github.com/Oxai666/MoMo-Code/blob/main/LICENSE"), openedUrls)
+            assertEquals(listOf("https://github.com/Oxai666/Zai-Code/blob/main/LICENSE"), openedUrls)
         }
     }
 }

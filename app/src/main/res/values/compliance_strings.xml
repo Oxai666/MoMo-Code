@@ -498,7 +498,7 @@
     </string-array>
     <string-array name="compliance_third_release_hosts">
         <item>"Update manifest, developer wall and GitHub accelerators"</item>
-        <item>"Zai Code project (github.com/Oxai666/MoMo-Code), configured download hosts and enabled accelerator operators"</item>
+        <item>"Zai Code project (github.com/Oxai666/Zai-Code), configured download hosts and enabled accelerator operators"</item>
         <item>"Read release data, fetch APKs and contributor credits, and route GitHub downloads"</item>
         <item>"IP address, time, headers, requested URLs and APK download client version"</item>
         <item>"App update checks, developer wall opens, manual downloads or tests. Accelerator routes when enabled"</item>

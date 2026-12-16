@@ -151,4 +151,4 @@ internal fun probeGitHubConnection(url: String, client: OkHttpClient = githubPro
     )
 }
 
-internal const val GITHUB_CONNECTIVITY_TEST_URL = "https://github.com/Oxai666/MoMo-Code/archive/refs/heads/main.zip"
+internal const val GITHUB_CONNECTIVITY_TEST_URL = "https://github.com/Oxai666/Zai-Code/archive/refs/heads/main.zip"

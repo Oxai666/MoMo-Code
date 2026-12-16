@@ -205,15 +205,15 @@ internal fun AboutSoftwareScreen(
                 SocialLinkRow(
                     logo = { AboutIconBadge(Icons.Default.Public) },
                     title = uiText(R.string.label_website),
-                    value = "github.com/Oxai666/MoMo-Code",
-                    onClick = { uriHandler.openUri("https://github.com/Oxai666/MoMo-Code") },
+                    value = "github.com/Oxai666/Zai-Code",
+                    onClick = { uriHandler.openUri("https://github.com/Oxai666/Zai-Code") },
                 )
                 KimiDivider()
                 SocialLinkRow(
                     logo = { AboutIconBadge(R.drawable.ic_simple_github) },
                     title = "GitHub",
-                    value = "Oxai666/MoMo-Code",
-                    onClick = { uriHandler.openUri("https://github.com/Oxai666/MoMo-Code") },
+                    value = "Oxai666/Zai-Code",
+                    onClick = { uriHandler.openUri("https://github.com/Oxai666/Zai-Code") },
                 )
             }
             KimiSectionLabel(uiText(R.string.section_build_info))

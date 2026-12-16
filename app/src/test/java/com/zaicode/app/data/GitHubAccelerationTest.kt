@@ -9,7 +9,7 @@ import org.junit.Test
 import java.net.SocketTimeoutException
 
 class GitHubAccelerationTest {
-    private val githubUrl = "https://github.com/Oxai666/MoMo-Code/releases/download/v4.0.7/claude.apk?download=1"
+    private val githubUrl = "https://github.com/Oxai666/Zai-Code/releases/download/v4.0.7/claude.apk?download=1"
     private val first = GitHubAccelerator("first", "First", "https://first.example/")
     private val second = GitHubAccelerator("second", "Second", "https://second.example/")
 

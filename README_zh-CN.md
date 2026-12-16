@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/Oxai666/MoMo-Code">GitHub</a>
+  <a href="https://github.com/Oxai666/Zai-Code">GitHub</a>
 </p>
 
 Zai Code 是一个自用的 Android 端 AI 开发环境。Agent 可以进入应用内管理的 **PRoot Linux 环境**或已有的 **Termux 环境**：读写项目文件、执行命令、安装工具链、构建与测试、启动本地服务并在手机上调试试应用。

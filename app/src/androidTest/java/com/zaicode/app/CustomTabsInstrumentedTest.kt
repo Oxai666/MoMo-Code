@@ -92,7 +92,7 @@ class CustomTabsInstrumentedTest {
                 }
             }
         }
-        val url = "https://github.com/Oxai666/MoMo-Code/issues/1"
+        val url = "https://github.com/Oxai666/Zai-Code/issues/1"
         val handler = AppUriHandler(recordingContext, rejectingExternalHandler(), false, 0xffffffff.toInt())
         handler.openUri(url)
         val github = launches.single()
