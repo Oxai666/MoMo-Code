@@ -5,7 +5,4 @@
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="android:windowSplashScreenBackground">?android:attr/colorBackground</item>
     </style>
-        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_angel</item>
-        <item name="android:windowSplashScreenBackground">?android:attr/colorBackground</item>
-    </style>
 </resources>
