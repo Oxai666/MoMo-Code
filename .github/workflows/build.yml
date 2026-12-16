@@ -1,0 +1,100 @@
+name: Build
+
+# 构建与单测。规范对齐 rikkaHub-momo 的 workflows：
+# - 构建只在 GitHub Actions 上跑：本地（手机/PRoot）没有 Android SDK 37，
+#   跑不动 AGP 9.x + compileSdk 37。
+# - JDK 21（AGP 9.1.1 / Gradle 9.3.1 要求 17+，和 rikkaHub 保持一致用 21）。
+# - 失败时把 gradle 日志推到 ci-log 分支，手机上 git fetch 就能看原文。
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'jetbrains'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      # compileSdk/targetSdk 37，runner 预装的 platform 不一定有 37，
+      # 显式装；其余缺的组件由 AGP 自己下载（licenses 已接受）。
+      - name: Install SDK platform
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-37" "platform-tools" > /dev/null || true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # JVM 单测（app/src/test，202 个测试文件里的单测部分）
+      - name: Unit tests
+        run: ./gradlew test --stacktrace --no-daemon 2>&1 | tee test.log
+
+      # 出包用 debug：release 走 R8 且需要签名 keystore（仓库里不该有），
+      # debug 是无需 secrets 的可安装包。
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lyra-debug-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/generated/deepseekV4Assets/deepseek-v4.bin
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-${{ github.sha }}
+          path: |
+            app/build/reports/tests/**
+            app/build/test-results/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish build log to ci-log branch
+        if: failure() && github.ref_type == 'branch'
+        continue-on-error: true
+        run: |
+          mkdir -p .ci
+          cat test.log build.log > .ci/build.log 2>/dev/null || true
+          if [ ! -s .ci/build.log ]; then
+            echo "(没有 gradle 日志 —— gradle 那一步可能没跑到)" > .ci/build.log
+          fi
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git checkout -B ci-log
+          git add -f .ci/build.log
+          git commit -m "ci: build log for ${{ github.sha }}"
+          git push -f origin ci-log
