@@ -26,7 +26,7 @@ import java.util.zip.ZipOutputStream
 
 class UpdateApkDownloaderTest {
     private val githubUrl = "https://github.com/test/app/releases/download/v1/app.apk"
-    private val config = GitHubAccelerationConfig(links = listOf(
+    private val config = GitHubAccelerationConfig(enabled = true, links = listOf(
         GitHubAccelerator("first", "First", "https://first.example/"),
         GitHubAccelerator("second", "Second", "https://second.example/"),
     ))

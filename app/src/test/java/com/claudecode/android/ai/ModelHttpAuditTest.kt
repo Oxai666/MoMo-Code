@@ -66,9 +66,13 @@ class ModelHttpAuditTest {
             val headers = JSONArray(log.getValue("request.headers"))
             val logged = (0 until headers.length()).associate { headers.getJSONObject(it).getString("name").lowercase() to headers.getJSONObject(it).getString("value") }
             assertEquals("injected", logged["x-custom"])
-            assertEquals("Bearer fixture-key", logged["authorization"])
+            assertEquals("[redacted]", logged["authorization"])
             assertFalse(logged.containsKey("x-remove"))
-            for ((name, values) in receivedHeaders) assertEquals(values.joinToString(", "), logged[name.lowercase()])
+            val sensitive = setOf("authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key", "x-goog-api-key", "x-dsh-auth-token")
+            for ((name, values) in receivedHeaders) {
+                if (name.lowercase() in sensitive) continue
+                assertEquals(values.joinToString(", "), logged[name.lowercase()])
+            }
             assertEquals(responseText, log["response.body"])
             assertEquals("Complete (EOF)", log["response.state"])
             assertTrue(dir.listFiles().orEmpty().isEmpty())

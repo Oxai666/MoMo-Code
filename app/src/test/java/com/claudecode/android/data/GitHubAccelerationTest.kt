@@ -14,7 +14,7 @@ class GitHubAccelerationTest {
     private val second = GitHubAccelerator("second", "Second", "https://second.example/")
 
     @Test fun directAlwaysPrecedesEnabledAcceleratorsAndDuplicatesAreRemoved() {
-        val config = GitHubAccelerationConfig(links = listOf(first, second.copy(enabled = false), first.copy(id = "duplicate"), second))
+        val config = GitHubAccelerationConfig(enabled = true, links = listOf(first, second.copy(enabled = false), first.copy(id = "duplicate"), second))
         assertEquals(listOf(githubUrl, first.prefix + githubUrl, second.prefix + githubUrl), githubDownloadTargets(githubUrl, config).map { it.url })
     }
 
@@ -27,7 +27,7 @@ class GitHubAccelerationTest {
     }
 
     @Test fun manualSelectionUsesOneRouteEvenWhenAutomaticFallbackIsEnabled() {
-        val config = GitHubAccelerationConfig(links = listOf(first, second.copy(enabled = false)))
+        val config = GitHubAccelerationConfig(enabled = true, links = listOf(first, second.copy(enabled = false)))
         val direct = GitHubDownloadTarget(githubUrl)
         val accelerated = GitHubDownloadTarget(first.prefix + githubUrl, first.name)
         assertEquals(listOf(listOf(direct), listOf(accelerated), listOf(direct, accelerated)),
@@ -52,7 +52,9 @@ class GitHubAccelerationTest {
         assertFalse(restored.links.single().enabled)
         assertTrue(decodeGitHubAccelerationConfig(encodeGitHubAccelerationConfig(config.copy(links = emptyList()))).links.isEmpty())
         assertFalse(decodeGitHubAccelerationConfig("broken JSON").enabled)
-        assertTrue(decodeGitHubAccelerationConfig(null).links.isNotEmpty())
+        val defaults = decodeGitHubAccelerationConfig(null)
+        assertFalse(defaults.enabled)
+        assertTrue(defaults.links.isEmpty())
     }
 
     @Test fun probeUsesGetWithByteRangeAndReportsValidArchive() {

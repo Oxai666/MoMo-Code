@@ -12,7 +12,7 @@ class UpdateCheckChannelTest {
     private val release = AppUpdateInfo("4.3.0", 92, "", "", "", "", "", false)
 
     @Test fun restoresEnabledChannelsInOrderAndDropsRetiredChannels() {
-        assertEquals(listOf(manifest, github), decodeUpdateCheckChannels(null))
+        assertEquals(listOf(manifest), decodeUpdateCheckChannels(null))
         assertEquals(listOf(github), decodeUpdateCheckChannels("github,gitee,github"))
         assertEquals(listOf(github, manifest), decodeUpdateCheckChannels("github,manifest"))
     }
