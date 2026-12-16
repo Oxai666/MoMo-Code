@@ -519,7 +519,7 @@ internal class AgentToolSchemaFactory(
             for (index in 0 until definitions.length()) {
                 val item = definitions.getJSONObject(index)
                 val name = item.optJSONObject("function")?.optString("name").orEmpty()
-                if ((name == "manage_app_config" || name !in disabled) && (allowedToolNames == null || name in allowedToolNames)) {
+                if (name !in disabled && (allowedToolNames == null || name in allowedToolNames)) {
                     put(item)
                 }
             }

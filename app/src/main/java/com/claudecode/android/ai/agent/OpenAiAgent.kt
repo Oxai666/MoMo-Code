@@ -701,7 +701,7 @@ class OpenAiAgent(
         onStatus: suspend (String) -> Unit,
     ): String {
         pendingSubAgentBatchCloses.remove(conversationId)
-        if (settings.purePromptMode) {
+        if (plainConversation(conversationId)) {
             return ToolExecution("ERROR: TOOLS_UNAVAILABLE_IN_PURE_MODE", ok = false)
                 .toToolOutputJson(call.name, ok = false)
         }
@@ -1067,7 +1067,7 @@ class OpenAiAgent(
         if (!mediaGeneration) {
             requestJson
                 .apply { responsesInstructions(conversationId, profile).takeIf { it.isNotBlank() }?.let { put("instructions", it) } }
-                .apply { addModelTools(settings.purePromptMode, automaticChoice = true) { responsesToolDefinitions(conversationId, profile) } }
+                .apply { addModelTools(plainConversation(conversationId), automaticChoice = true) { responsesToolDefinitions(conversationId, profile) } }
             if (!modelLooksReasoningCapable(model)) requestJson.put("temperature", 0.2)
             applyProviderCacheHints(requestJson, profile, model, conversationId)
             applyReasoningDepthHint(requestJson, profile)
@@ -1244,7 +1244,7 @@ class OpenAiAgent(
             .put("stream", true)
         if (!mediaGeneration) {
             requestJson
-                .apply { addModelTools(settings.purePromptMode, automaticChoice = true) { toolDefinitionsFor(conversationId) } }
+                .apply { addModelTools(plainConversation(conversationId), automaticChoice = true) { toolDefinitionsFor(conversationId) } }
                 .put("temperature", 0.2)
             applyProviderCacheHints(requestJson, profile, model, conversationId)
             applyReasoningDepthHint(requestJson, profile)
@@ -1426,7 +1426,7 @@ class OpenAiAgent(
             requestJson
                 .put("temperature", 0.2)
                 .apply { providerSystemText(conversationId).takeIf { it.isNotBlank() }?.let { put("system", it) } }
-                .apply { addModelTools(settings.purePromptMode) { anthropicToolsFor(conversationId) } }
+                .apply { addModelTools(plainConversation(conversationId)) { anthropicToolsFor(conversationId) } }
             applyReasoningDepthHint(requestJson, profile)
         }
         val requestBuilder = Request.Builder()
@@ -1575,7 +1575,7 @@ class OpenAiAgent(
             requestJson
                 .apply { providerSystemText(conversationId).takeIf { it.isNotBlank() }?.let { put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", it)))) } }
                 .put("generationConfig", JSONObject().put("temperature", 0.2))
-                .apply { addModelTools(settings.purePromptMode) { JSONArray().put(JSONObject().put("functionDeclarations", geminiFunctionDeclarationsFor(conversationId))) } }
+                .apply { addModelTools(plainConversation(conversationId)) { JSONArray().put(JSONObject().put("functionDeclarations", geminiFunctionDeclarationsFor(conversationId))) } }
         }
         val request = Request.Builder()
             .url(profile.geminiGenerateContentEndpoint(model))
@@ -1640,7 +1640,7 @@ class OpenAiAgent(
         model: String,
         forcedSkillIds: List<String>,
     ) {
-        if (settings.purePromptMode) return
+        if (plainConversation(conversationId)) return
         val conversation = conversationStore.conversation(conversationId)
         val messages = conversationStore.messages(conversationId)
         val snapshot = runtimeContextSnapshot(conversationId, forcedSkillIds)
@@ -1708,7 +1708,7 @@ class OpenAiAgent(
     }
 
     private fun responsesToolDefinitions(conversationId: Long, profile: ApiProfile): JSONArray =
-        if (settings.purePromptMode) JSONArray() else buildResponsesToolDefinitions(
+        if (plainConversation(conversationId)) JSONArray() else buildResponsesToolDefinitions(
             chatTools = toolDefinitionsFor(conversationId),
             includeDeepSeekWebSearch = scopedToolsFor(conversationId) == null && supportsDeepSeekNativeWebSearch(profile),
         )
@@ -1846,7 +1846,7 @@ class OpenAiAgent(
 
     private fun responsesInstructions(conversationId: Long, profile: ApiProfile): String {
         val base = providerSystemText(conversationId)
-        if (settings.purePromptMode || !supportsDeepSeekNativeWebSearch(profile)) return base
+        if (plainConversation(conversationId) || !supportsDeepSeekNativeWebSearch(profile)) return base
         return "$base\n\n" +
             "DEEPSEEK_NATIVE_WEB_SEARCH_V1\n" +
             "A server-side built-in web_search tool is available in this Responses API request. " +
@@ -1857,7 +1857,7 @@ class OpenAiAgent(
     }
 
     private fun systemMessagesFor(conversationId: Long): List<JSONObject> = buildList {
-        if (settings.purePromptMode) {
+        if (plainConversation(conversationId)) {
             settings.activeSystemPromptText().takeIf { it.isNotBlank() }?.let {
                 add(JSONObject().put("role", "system").put("content", it))
             }
@@ -1895,7 +1895,7 @@ class OpenAiAgent(
             excludeMessageId = excludeMessageId,
             compressedThroughMessageId = conversation?.compressedThroughMessageId ?: 0L,
             compressedContext = conversation?.compressedContext.orEmpty(),
-            purePromptMode = settings.purePromptMode,
+            purePromptMode = plainConversation(conversationId),
             summaryConversationId = conversationId,
             summaryProfileId = conversation?.profileId.orEmpty(),
             summaryModel = conversation?.model.orEmpty(),
@@ -4103,12 +4103,12 @@ class OpenAiAgent(
 
     private fun estimatedStaticInputTokens(conversationId: Long): Long {
         val systemTokens = tokenizer.count(providerSystemText(conversationId))
-        val toolTokens = if (settings.purePromptMode) 0L else tokenizer.count(stableJson(toolDefinitionsFor(conversationId)))
+        val toolTokens = if (plainConversation(conversationId)) 0L else tokenizer.count(stableJson(toolDefinitionsFor(conversationId)))
         return MESSAGE_WRAPPER_TOKENS + systemTokens + toolTokens
     }
 
     private fun pendingRuntimeContextTokens(conversationId: Long): Long {
-        if (settings.purePromptMode) return 0L
+        if (plainConversation(conversationId)) return 0L
         val conversation = conversationStore.conversation(conversationId)
         val messages = conversationStore.messages(conversationId)
         val snapshot = runtimeContextSnapshot(conversationId)
@@ -4303,17 +4303,32 @@ class OpenAiAgent(
     private fun toolDefinitions(allowSubAgents: Boolean = false): JSONArray =
         toolSchemaFactory.toolDefinitions(allowSubAgents)
 
-    private fun toolDefinitionsFor(conversationId: Long): JSONArray =
-        if (settings.purePromptMode) JSONArray() else scopedToolsFor(conversationId)?.definitions() ?: toolSchemaFactory.toolDefinitions(
+    /**
+     * No tools are enabled and no custom system prompt is selected: send the
+     * conversation messages as-is, without the built-in protocol, runtime
+     * context snapshots or tool schemas. Pure mode always wins.
+     */
+    private fun plainConversation(conversationId: Long): Boolean {
+        if (settings.purePromptMode) return true
+        if (isSubAgentConversation(conversationId)) return false
+        if (settings.activeSystemPromptText().isNotBlank()) return false
+        return rawToolDefinitions(conversationId).length() == 0
+    }
+
+    private fun rawToolDefinitions(conversationId: Long): JSONArray =
+        scopedToolsFor(conversationId)?.definitions() ?: toolSchemaFactory.toolDefinitions(
             allowSubAgents = allowSubAgentsFor(conversationId),
             allowedToolNames = allowedToolNamesFor(conversationId),
         )
+
+    private fun toolDefinitionsFor(conversationId: Long): JSONArray =
+        if (plainConversation(conversationId)) JSONArray() else rawToolDefinitions(conversationId)
 
     private fun anthropicTools(allowSubAgents: Boolean = false): JSONArray =
         toolSchemaFactory.anthropicTools(allowSubAgents)
 
     private fun anthropicToolsFor(conversationId: Long): JSONArray =
-        if (settings.purePromptMode) JSONArray() else scopedToolsFor(conversationId)?.let { session ->
+        if (plainConversation(conversationId)) JSONArray() else scopedToolsFor(conversationId)?.let { session ->
             val definitions = session.definitions()
             JSONArray().apply {
                 for (index in 0 until definitions.length()) {
@@ -4332,7 +4347,7 @@ class OpenAiAgent(
         toolSchemaFactory.geminiFunctionDeclarations(allowSubAgents)
 
     private fun geminiFunctionDeclarationsFor(conversationId: Long): JSONArray =
-        if (settings.purePromptMode) JSONArray() else scopedToolsFor(conversationId)?.let { session ->
+        if (plainConversation(conversationId)) JSONArray() else scopedToolsFor(conversationId)?.let { session ->
             val definitions = session.definitions()
             JSONArray().apply {
                 for (index in 0 until definitions.length()) {
