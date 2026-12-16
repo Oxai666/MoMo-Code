@@ -1,4 +1,4 @@
-package com.zaicode.app.data.settings
+package com.zaicode.app.data
 
 import android.net.Uri
 import java.io.File

@@ -17,11 +17,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URI
 import java.util.Locale
-import com.zaicode.app.data.settings.installedSkills
-import com.zaicode.app.data.settings.importSkillZipBytes
-import com.zaicode.app.data.settings.setSkillEnabled
-import com.zaicode.app.data.settings.deleteSkill
-import com.zaicode.app.data.settings.updateSkillMeta
+import com.zaicode.app.data.installedSkills
+import com.zaicode.app.data.importSkillZipBytes
+import com.zaicode.app.data.setSkillEnabled
+import com.zaicode.app.data.deleteSkill
+import com.zaicode.app.data.updateSkillMeta
 
 internal class AgentConfigToolHandler(
     private val settings: AppSettings,
