@@ -39,15 +39,21 @@ jobs:
           java-version: '21'
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      # compileSdk/targetSdk 37，runner 预装的 platform 不一定有 37，
-      # 显式装；其余缺的组件由 AGP 自己下载（licenses 已接受）。
+      # ubuntu-latest 镜像自带 Android SDK（ANDROID_HOME=/usr/local/lib/android/sdk），
+      # 不用 android-actions/setup-android —— 它 v3 会装已下架的 "tools" 包，直接失败。
+      # compileSdk/targetSdk 37，runner 预装的 platform 不一定有 37，显式装；
+      # 其余缺的组件由 AGP 自己下载（licenses 已接受）。
       - name: Install SDK platform
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37" "platform-tools" > /dev/null || true
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)"
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --list_installed | head -20
+          "$SDKMANAGER" "platforms;android-37" "platform-tools" | tail -5 || true
+          "$SDKMANAGER" --list_installed | head -20
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
