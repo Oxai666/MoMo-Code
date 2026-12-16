@@ -182,14 +182,6 @@ internal fun SettingsScreen(
         "update_channels", "update_manifest", "update_prompts" -> "update_management"
         "update_management" -> "about"
         "device" -> "about"
-        "sponsor_development" -> "about"
-        "licenses" -> "about"
-        CompliancePageIds.INDEX -> "about"
-        CompliancePageIds.USER_AGREEMENT,
-        CompliancePageIds.PRIVACY_POLICY,
-        CompliancePageIds.PERSONAL_INFO,
-        CompliancePageIds.THIRD_PARTY,
-        CompliancePageIds.APP_PERMISSIONS -> CompliancePageIds.INDEX
         "custom_theme_color" -> "theme_mode"
         "device_interaction_control" -> "device_interaction"
         "floating_page" -> "device_interaction_control"
@@ -513,7 +505,6 @@ internal fun SettingsScreen(
                         onToggleSkill = onToggleSkill,
                         onDeleteSkill = onDeleteSkill,
                     )
-                    "licenses" -> OpenSourceLicensesScreen()
                     "about" -> AboutSoftwareScreen(
                         updateAvailable = updateAvailable,
                         onUpdateAvailabilityChange = onUpdateAvailabilityChange,
@@ -551,13 +542,6 @@ internal fun SettingsScreen(
                     "update_prompts" -> UpdatePromptSettingsScreen()
                     "github_acceleration" -> GitHubAccelerationSettingsScreen(initialTestUrl = gitHubAccelerationTestUrl)
                     "device" -> DeviceInfoScreen()
-                    "sponsor_development" -> SponsorDevelopmentScreen()
-                    CompliancePageIds.INDEX -> ServiceAgreementScreen(onOpenDocument = { detail = it })
-                    CompliancePageIds.USER_AGREEMENT,
-                    CompliancePageIds.PRIVACY_POLICY,
-                    CompliancePageIds.PERSONAL_INFO,
-                    CompliancePageIds.THIRD_PARTY,
-                    CompliancePageIds.APP_PERMISSIONS -> ComplianceDocumentScreen(target)
                     else -> Text(context.getString(R.string.settings_not_available), color = KimiMuted)
                     }
                 }
@@ -707,12 +691,6 @@ internal fun SettingsScreen(
                             initialState in setOf("update_channels", "update_manifest", "update_prompts") && targetState == "update_management" -> false
                             initialState == "device" && targetState == "about" -> false
                             initialState == "about" && targetState == "device" -> true
-                            initialState == "licenses" && targetState == "about" -> false
-                            initialState == "about" && targetState == "licenses" -> true
-                            initialState == CompliancePageIds.INDEX && targetState == "about" -> false
-                            initialState == "about" && targetState == CompliancePageIds.INDEX -> true
-                            isComplianceDocument(initialState) && targetState == CompliancePageIds.INDEX -> false
-                            initialState == CompliancePageIds.INDEX && isComplianceDocument(targetState) -> true
                             initialState == "custom_theme_color" && targetState == "theme_mode" -> false
                             initialState == "font_library" && targetState == "font" -> false
                             initialState == "device_interaction_control" && targetState == "device_interaction" -> false
@@ -835,14 +813,7 @@ internal fun settingsDetailTitle(context: Context, detail: String): String = whe
     "update_channels" -> context.getString(R.string.update_channels_title)
     "update_manifest" -> context.getString(R.string.menu_update_manifest)
     "update_prompts" -> context.getString(R.string.update_prompt_settings_title)
-    "sponsor_development" -> context.getString(R.string.sponsor_development_title)
     "device" -> context.getString(R.string.detail_device)
-    CompliancePageIds.INDEX -> context.getString(R.string.compliance_service_agreements)
-    CompliancePageIds.USER_AGREEMENT -> context.getString(R.string.compliance_user_agreement)
-    CompliancePageIds.PRIVACY_POLICY -> context.getString(R.string.compliance_privacy_policy)
-    CompliancePageIds.PERSONAL_INFO -> context.getString(R.string.compliance_personal_info_list)
-    CompliancePageIds.THIRD_PARTY -> context.getString(R.string.compliance_third_party_list)
-    CompliancePageIds.APP_PERMISSIONS -> context.getString(R.string.compliance_app_permissions)
     else -> context.getString(R.string.detail_default)
 }
 
@@ -856,8 +827,6 @@ private val ADDITIONAL_MODEL_DETAIL_IDS = setOf(
     "topic_summary_model_media_music",
     "topic_summary_model_media_audio",
 )
-
-private fun isComplianceDocument(detail: String?): Boolean = detail != null && detail in CompliancePageIds.documents
 
 @Composable
 internal fun WorkspaceSettings(
