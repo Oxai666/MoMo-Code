@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicLong
 /** Host glue is compiled with :app, so PRoot implementation details remain internal to :app. */
 class ClaudeX11Activity : X11Activity() {
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(newBase.localizedContext(AppSettings(newBase).languageMode))
+        super.attachBaseContext(newBase.localizedContext(AppSettings.get(newBase).languageMode))
     }
 
     override fun obtainSessions(): GuiSessions = getSessions(applicationContext)
