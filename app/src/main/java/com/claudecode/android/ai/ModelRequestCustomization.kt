@@ -110,10 +110,10 @@ internal fun Request.customizedFor(
     pureMode: Boolean = false,
     audit: Boolean = true,
 ): Request {
-    val builder = newBuilder()
+    val initial = newBuilder()
     // Plain (role-play) conversations are not duplicated into the local HTTP audit database.
-    if (audit) builder.tag(ModelAuditTag::class.java, ModelAuditTag(profile.id, model))
-    val tagged = builder.build().withProviderKeys(profile)
+    if (audit) initial.tag(ModelAuditTag::class.java, ModelAuditTag(profile.id, model))
+    val tagged = initial.build().withProviderKeys(profile)
     if (profile.usesAccountCredential) return tagged
     val buffer = Buffer()
     body?.writeTo(buffer) ?: return tagged
