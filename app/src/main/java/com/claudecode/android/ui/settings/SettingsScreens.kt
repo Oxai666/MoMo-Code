@@ -518,9 +518,6 @@ internal fun SettingsScreen(
                         updateAvailable = updateAvailable,
                         onUpdateAvailabilityChange = onUpdateAvailabilityChange,
                         onOpenDeviceInfo = { detail = "device" },
-                        onOpenServiceAgreements = { detail = CompliancePageIds.INDEX },
-                        onOpenLicenses = { detail = "licenses" },
-                        onOpenSponsorDevelopment = { detail = "sponsor_development" },
                         onOpenGitHubAcceleration = { url ->
                             gitHubAccelerationTestUrl = url
                             gitHubAccelerationReturnDetail = "about"

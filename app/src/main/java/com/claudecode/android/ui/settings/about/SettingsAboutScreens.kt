@@ -81,11 +81,8 @@ internal fun AboutSoftwareScreen(
     updateAvailable: Boolean,
     onUpdateAvailabilityChange: (Boolean) -> Unit,
     onOpenDeviceInfo: () -> Unit,
-    onOpenServiceAgreements: () -> Unit,
-    onOpenLicenses: () -> Unit,
     onOpenGitHubAcceleration: (String) -> Unit,
     onOpenUpdateManagement: () -> Unit,
-    onOpenSponsorDevelopment: () -> Unit = {},
     updateInfoState: MutableState<AppUpdateInfo?> = remember { mutableStateOf(null) },
     showUpdateDialog: Boolean = true,
     scrollState: ScrollState = rememberScrollState(),
@@ -213,49 +210,10 @@ internal fun AboutSoftwareScreen(
                 )
                 KimiDivider()
                 SocialLinkRow(
-                    logo = { AboutIconBadge(Icons.AutoMirrored.Filled.MenuBook) },
-                    title = uiText(R.string.label_documentation),
-                    value = "docs.github.com/Oxai666/MoMo-Code",
-                    onClick = { uriHandler.openUri("https://github.com/Oxai666/MoMo-Code/") },
-                )
-                KimiDivider()
-                SocialLinkRow(
                     logo = { AboutIconBadge(R.drawable.ic_simple_github) },
                     title = "GitHub",
-                    value = "Oxai666/Claude-Code",
+                    value = "Oxai666/MoMo-Code",
                     onClick = { uriHandler.openUri("https://github.com/Oxai666/MoMo-Code") },
-                )
-                KimiDivider()
-                SocialLinkRow(
-                    logo = { AboutIconBadge(R.drawable.ic_simple_gitee) },
-                    title = "Gitee",
-                    value = "momodev/claude-code",
-                    onClick = { uriHandler.openUri("https://gitee.com/claudecode-code") },
-                )
-            }
-            KimiSectionLabel(context.getString(R.string.sponsor_development_title))
-            KimiCardBox {
-                KimiMenuRow(
-                    Icons.Default.Favorite,
-                    context.getString(R.string.sponsor_development_title),
-                    context.getString(R.string.sponsor_development_desc),
-                    onClick = onOpenSponsorDevelopment,
-                )
-            }
-            KimiSectionLabel(context.getString(R.string.compliance_service_agreements))
-            KimiCardBox {
-                KimiMenuRow(
-                    Icons.Default.Policy,
-                    context.getString(R.string.compliance_service_agreements),
-                    context.getString(R.string.compliance_service_agreements_desc),
-                    onClick = onOpenServiceAgreements,
-                )
-                KimiDivider()
-                KimiMenuRow(
-                    Icons.Default.Description,
-                    context.getString(R.string.menu_licenses),
-                    context.getString(R.string.menu_licenses_desc),
-                    onClick = onOpenLicenses,
                 )
             }
             KimiSectionLabel(uiText(R.string.section_build_info))

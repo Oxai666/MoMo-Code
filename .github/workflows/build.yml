@@ -69,19 +69,25 @@ jobs:
           set -o pipefail
           ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon 2>&1 | tee test.log
 
-      # 出包用 debug：release 走 R8 且需要签名 keystore（仓库里不该有），
-      # debug 是无需 secrets 的可安装包。
+      # 自用包出 release：开 R8 + 资源裁剪，比 debug 快得多。
+      # 仓库里没有正式 keystore，release buildType 已回退 debug 签名（见 app/build.gradle.kts）。
+      - name: Build release APK
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee build.log
+
       - name: Build debug APK
         run: |
           set -o pipefail
-          ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          ./gradlew assembleDebug --stacktrace --no-daemon 2>&1 | tee -a build.log
 
-      - name: Upload APK
+      - name: Upload APKs
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: claude-debug-${{ github.sha }}
+          name: claude-apk-${{ github.sha }}
           path: |
+            app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/debug/*.apk
             app/build/generated/deepseekV4Assets/deepseek-v4.bin
           if-no-files-found: warn

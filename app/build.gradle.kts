@@ -137,10 +137,6 @@ android {
             enableV2Signing = true
             enableV3Signing = true
         }
-        create("release") {
-            enableV2Signing = true
-            enableV3Signing = true
-        }
     }
 
     buildTypes {
@@ -157,7 +153,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            // 没有另配正式 keystore：用 debug 签名，保证自用/CI 能出可安装的 release 包（开 R8，比 debug 快很多）
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
