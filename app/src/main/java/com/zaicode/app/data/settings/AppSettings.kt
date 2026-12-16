@@ -2349,7 +2349,7 @@ class AppSettings(context: Context) {
         internal const val SKILL_NAME_FILE = "_name.txt"
         internal const val SKILL_DESCRIPTION_FILE = "_description.txt"
         internal const val MAX_SKILL_READ_BYTES = 256 * 1024
-        private const val MAX_SKILL_TOTAL_BYTES = 8 * 1024 * 1024
+        internal const val MAX_SKILL_TOTAL_BYTES = 8 * 1024 * 1024
         private const val DEFAULT_ENDPOINT = "https://api.openai.com/v1/chat/completions"
         private const val DEFAULT_BASE_URL = "https://api.openai.com/v1"
         private const val DEFAULT_MODEL = "gpt-4o-mini"
@@ -2471,13 +2471,13 @@ class AppSettings(context: Context) {
     }
 
 
-    private fun displayName(uri: Uri): String {
+    internal fun displayName(uri: Uri): String {
         return appContext.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         } ?: uri.lastPathSegment ?: "Skill.zip"
     }
 
-    private fun safeZipPath(raw: String): String? {
+    internal fun safeZipPath(raw: String): String? {
         val normalized = raw.replace('\\', '/').trim('/')
         if (normalized.isBlank()) return null
         val parts = normalized.split('/').filter { it.isNotBlank() }
@@ -2487,13 +2487,13 @@ class AppSettings(context: Context) {
         }
     }
 
-    private data class SkillImportCandidate(
+    internal data class SkillImportCandidate(
         val url: String,
         val sourceName: String,
         val isZip: Boolean,
     )
 
-    private fun skillRepositoryCandidates(rawUrl: String): List<SkillImportCandidate> {
+    internal fun skillRepositoryCandidates(rawUrl: String): List<SkillImportCandidate> {
         if (rawUrl.isBlank()) return emptyList()
         val directSource = rawUrl.substringBefore('?').substringAfterLast('/').ifBlank { "Skill" }
         if (rawUrl.substringBefore('?').endsWith(".zip", ignoreCase = true)) {
@@ -2619,7 +2619,7 @@ class AppSettings(context: Context) {
         }
     }
 
-    private fun downloadSkillBytes(url: String): ByteArray {
+    internal fun downloadSkillBytes(url: String): ByteArray {
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", "Claude-Code")
@@ -2631,7 +2631,7 @@ class AppSettings(context: Context) {
         }
     }
 
-    private fun ByteArray.isZipBytes(): Boolean {
+    internal fun ByteArray.isZipBytes(): Boolean {
         return size >= 2 && this[0] == 0x50.toByte() && this[1] == 0x4B.toByte()
     }
 

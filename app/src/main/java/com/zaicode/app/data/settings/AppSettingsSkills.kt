@@ -1,6 +1,7 @@
 package com.zaicode.app.data
 
 import android.net.Uri
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.zip.ZipInputStream
 
@@ -127,7 +128,7 @@ private object SkillsScanCache {
                         if (!entry.isDirectory && safePath != null) {
                             val bytes = zip.readBytes()
                             totalBytes += bytes.size
-                            require(totalBytes <= MAX_SKILL_TOTAL_BYTES) { "Skills 包总大小超过 ${MAX_SKILL_TOTAL_BYTES / 1024 / 1024}MB" }
+                            require(totalBytes <= AppSettings.MAX_SKILL_TOTAL_BYTES) { "Skills 包总大小超过 ${AppSettings.MAX_SKILL_TOTAL_BYTES / 1024 / 1024}MB" }
                             val output = File(tempDir, safePath)
                             output.parentFile?.mkdirs()
                             output.writeBytes(bytes)
