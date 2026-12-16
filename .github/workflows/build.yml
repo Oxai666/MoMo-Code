@@ -61,9 +61,11 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      # JVM 单测（app/src/test，202 个测试文件里的单测部分）
+      # JVM 单测：只跑 :app。根 project 的 `test` 会带上 :jlatexmath 的
+      # src/test（上游自带的桌面示例，import java.awt / org.openjdk.jmh），
+      # Android library 模块编不过那些文件——上游发布包同样不跑它们。
       - name: Unit tests
-        run: ./gradlew test --stacktrace --no-daemon 2>&1 | tee test.log
+        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon 2>&1 | tee test.log
 
       # 出包用 debug：release 走 R8 且需要签名 keystore（仓库里不该有），
       # debug 是无需 secrets 的可安装包。
