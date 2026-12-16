@@ -17,7 +17,7 @@ internal fun prootCommandToolDefinition(): JSONObject = JSONObject()
                     "workDir may be workspace-relative, a mounted shared-storage path, or an absolute path inside Linux. This tool does not use or require Termux. " +
                     "Use command_lines for multiline or indentation-sensitive commands. For a persistent service or watcher, set background=true; " +
                     "Claude keeps its PRoot supervisor alive so later calls do not stop it. Commands that detach themselves with nohup/setsid are preserved too. " +
-                    "Timeout defaults to 60 seconds and is limited to 600 seconds.",
+                    "Do not start interactive processes. Timeout defaults to 60 seconds and is limited to 600 seconds.",
             )
             .put(
                 "parameters",

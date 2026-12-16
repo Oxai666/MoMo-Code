@@ -238,7 +238,7 @@ internal class AgentToolSchemaFactory(
             ),
         )
         .put(function("delete_memory", "Delete a memory that no longer applies or that the user asked to forget. Call read_memories first to obtain its id.", "id" to "string"))
-        .put(function("search_files", "Search the workspace by file name, extension, or path fragment. query is a name or keyword; path is \".\" or a relative subdirectory.", "query" to "string", "path" to "string"))
+        .put(function("search_files", "Search the workspace by file name, extension, or path fragment. query is a name or keyword; path is \".\" or a relative subdirectory. It matches names and paths only, not file contents; for content search use a command tool with rg or grep when one is available.", "query" to "string", "path" to "string"))
         .put(function("global_search_files", "Search /storage/emulated/0 by file name or path fragment. Use only after search_files returns SEARCH_EMPTY and the target may be outside the workspace. Returns absolute shared-storage paths that can be passed to global_* file tools.", "query" to "string"))
         .put(function("get_file_info", "Get metadata for a workspace file or directory.", "path" to "string"))
         .put(function("list_skill_files", "List files in an enabled Skill package. First determine relevance from CLAUDE_ACTIVE_SKILLS_V1, then inspect the package.", "skill_id" to "string"))
@@ -334,7 +334,7 @@ internal class AgentToolSchemaFactory(
             definitions.put(
                 functionWithOptional(
                     "execute_shell_command",
-                    "Run an Android shell command through Shizuku after user approval and return exit_code, stdout, and stderr. Supports pm, cmd, dumpsys, and shell-readable protected paths. Inspect state with read-only commands before changes. Do not run persistent or interactive programs.",
+                    "Run an Android shell command through Shizuku after user approval and return exit_code, stdout, and stderr. Supports pm, cmd, dumpsys, and shell-readable protected paths. Inspect state with read-only commands before changes. Do not run persistent or interactive programs. Never escalate to Shizuku merely because a lower-privilege command failed.",
                     required = emptyList(),
                     optional = listOf("command" to "string", "command_lines" to "array:string", "timeout_seconds" to "integer"),
                 ),
@@ -344,7 +344,7 @@ internal class AgentToolSchemaFactory(
             definitions.put(
                 functionWithOptional(
                     "execute_root_command",
-                    "Run a command as root with the user's configured su command after approval and return exit_code, stdout, and stderr. Inspect exact targets and a recovery plan before changing /data, system files, or system packages. It falls back to Shizuku only when Shell fallback is enabled and authorized.",
+                    "Run a command as root with the user's configured su command after approval and return exit_code, stdout, and stderr. Inspect exact targets and a recovery plan before changing /data, system files, or system packages. It falls back to Shizuku only when Shell fallback is enabled and authorized. Use root only when the task genuinely requires it.",
                     required = emptyList(),
                     optional = listOf("command" to "string", "command_lines" to "array:string", "timeout_seconds" to "integer"),
                 ),
@@ -486,7 +486,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "ask_user",
-                "Pause and ask the user one focused follow-up question when a complex task has material ambiguity, depends on a preference, or encounters an unexpected situation that changes the correct next step. title must be a concise heading. question contains the full prompt. options is an optional list shown as multi-select choices; it may be omitted for open questions. recommended_options may list exact option texts to display with a Recommended label, without selecting them. The UI always provides an additional free-text field and requires a second confirmation before submission. Users may minimize the dialog to review earlier output; this preserves their draft and pauses the idle timeout. Reopening starts a new 10-minute idle period. After 10 minutes without interaction while open, the question is withdrawn and the tool returns timed_out so you can continue with your best judgment.",
+                "Pause and ask the user one focused follow-up question when a complex task has material ambiguity, depends on a preference, or encounters an unexpected situation that changes the correct next step. title must be a concise heading. question contains the full prompt. options is an optional list shown as multi-select choices; it may be omitted for open questions. recommended_options may list exact option texts to display with a Recommended label, without selecting them. Do not call it for information already provided or that read-only tools can discover. If it returns timed_out, continue with a reasonable low-risk choice. The UI always provides an additional free-text field and requires a second confirmation before submission. Users may minimize the dialog to review earlier output; this preserves their draft and pauses the idle timeout. Reopening starts a new 10-minute idle period. After 10 minutes without interaction while open, the question is withdrawn and the tool returns timed_out so you can continue with your best judgment.",
                 required = listOf("title" to "string", "question" to "string"),
                 optional = listOf("options" to "array:string", "recommended_options" to "array:string"),
                 propertyDescriptions = mapOf(
@@ -498,7 +498,7 @@ internal class AgentToolSchemaFactory(
                 disallowAdditionalProperties = true,
             ),
         )
-        .put(function("set_todo_list", "Set the current task's TODO list before multistep work, file changes, or commands. items is an array of objects with id, text, status, and note.", "items" to "array:object"))
+        .put(function("set_todo_list", "Set the current task's TODO list before multistep work, file changes, or commands. Use it when work has three or more meaningful steps, spans multiple files, or carries material risk; skip it for simple questions and single edits. items is an array of objects with id, text, status, and note.", "items" to "array:object"))
         .put(function("update_todo_item", "Update one TODO item. status is pending, running, completed, or blocked.", "id" to "string", "status" to "string", "note" to "string"))
         val selectedVisionMcp = settings.visionUnderstandingMcpToolOrNull()
         settings.enabledMcpTools()

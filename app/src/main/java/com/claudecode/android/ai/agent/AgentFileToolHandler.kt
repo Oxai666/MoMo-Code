@@ -218,11 +218,6 @@ internal class AgentFileToolHandler(
         return mutatingFragments.any { padded.contains(it) }
     }
     
-    fun isFileSearchCommand(command: String): Boolean {
-        val lowered = command.lowercase()
-        return FILE_SEARCH_COMMAND_PATTERNS.any { it.containsMatchIn(lowered) }
-    }
-    
     fun globalSearchFiles(query: String): ToolExecution {
         val cleanQuery = query.trim()
         require(cleanQuery.isNotBlank()) { "Search query must not be empty." }
@@ -259,9 +254,3 @@ internal fun List<WorkspaceFile>.toSearchAgentText(query: String, path: String, 
 }
 private const val GLOBAL_SEARCH_RESULT_LIMIT = 120
 
-private val FILE_SEARCH_COMMAND_PATTERNS = listOf(
-    Regex("""(^|[;&|()\n]\s*)find\s+.+\s-(i)?name\s+"""),
-    Regex("""(^|[;&|()\n]\s*)fd\s+"""),
-    Regex("""(^|[;&|()\n]\s*)fdfind\s+"""),
-    Regex("""(^|[;&|()\n]\s*)locate\s+"""),
-)
