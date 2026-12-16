@@ -133,7 +133,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "download_file",
-                "Download an HTTP/HTTPS file with Claude Code's native client after user approval; prefer this over curl/wget. For destination=workspace, path is workspace-relative; without a selected workspace it falls back to Download/ClaudeCode/<path>. For destination=global, path is in Android shared storage. headers entries use \"Name: Value\"; sha256 verifies integrity.",
+                "Download an HTTP/HTTPS file with Zai Code's native client after user approval; prefer this over curl/wget. For destination=workspace, path is workspace-relative; without a selected workspace it falls back to Download/ZaiCode/<path>. For destination=global, path is in Android shared storage. headers entries use \"Name: Value\"; sha256 verifies integrity.",
                 required = listOf("url" to "string", "path" to "string"),
                 optional = listOf(
                     "destination" to "string",
@@ -146,7 +146,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "manage_scheduled_tasks",
-                "Manage Claude Code background scheduled tasks. action=list is read-only; create/update/delete/enable/disable require approval. schedule_type is once, daily, weekly, or monthly. once uses run_at; daily uses hour/minute; weekly also uses day_of_week (1=Monday, 7=Sunday); monthly also uses day_of_month. A task may select its own profile_id and model and does not appear in normal chat history.",
+                "Manage Zai Code background scheduled tasks. action=list is read-only; create/update/delete/enable/disable require approval. schedule_type is once, daily, weekly, or monthly. once uses run_at; daily uses hour/minute; weekly also uses day_of_week (1=Monday, 7=Sunday); monthly also uses day_of_month. A task may select its own profile_id and model and does not appear in normal chat history.",
                 required = listOf("action" to "string"),
                 optional = listOf(
                     "task_id" to "string",
@@ -164,11 +164,11 @@ internal class AgentToolSchemaFactory(
                 ),
             ),
         )
-        .put(function("get_mini_server_status", "Get the Claude Code mini server state, workspace root, bind address, local URL, and LAN URLs."))
+        .put(function("get_mini_server_status", "Get the Zai Code mini server state, workspace root, bind address, local URL, and LAN URLs."))
         .put(
             functionWithOptional(
                 "read_mini_server_logs",
-                "Read recent Claude Code mini-server logs for connections, assets, 404s, authentication failures, and browser JavaScript errors. Use this to debug static, Vue, Vite, VitePress, HTML, CSS, or JS sites. level is debug/info/warn/error; limit is at most 500.",
+                "Read recent Zai Code mini-server logs for connections, assets, 404s, authentication failures, and browser JavaScript errors. Use this to debug static, Vue, Vite, VitePress, HTML, CSS, or JS sites. level is debug/info/warn/error; limit is at most 500.",
                 required = emptyList(),
                 optional = listOf("limit" to "integer", "level" to "string"),
             ),
@@ -176,7 +176,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "manage_mini_server",
-                "Start, stop, restart, reset, inspect, or update Claude Code's HTTP/HTTPS static server rooted at the current workspace. action=status/update/start/stop/restart/reset. host=127.0.0.1 is device-only; 0.0.0.0 exposes it to the LAN or port mapping. username/password enable Basic auth; an empty password disables auth. HTTPS accepts a base64 keystore or PEM certificate chain/private key. force_https redirects HTTP to HTTPS.",
+                "Start, stop, restart, reset, inspect, or update Zai Code's HTTP/HTTPS static server rooted at the current workspace. action=status/update/start/stop/restart/reset. host=127.0.0.1 is device-only; 0.0.0.0 exposes it to the LAN or port mapping. username/password enable Basic auth; an empty password disables auth. HTTPS accepts a base64 keystore or PEM certificate chain/private key. force_https redirects HTTP to HTTPS.",
                 required = listOf("action" to "string"),
                 optional = listOf(
                     "protocol" to "string",
@@ -247,7 +247,7 @@ internal class AgentToolSchemaFactory(
             definitions.put(
                 functionWithOptional(
                     "run_command",
-                    "Run a shell command in Termux and return exit_code, stdout, and stderr. High-risk commands may be blocked. Do not start interactive processes. For a persistent service or watcher, set background=true: Claude closes inherited input/output, saves launcher output to the returned output_file, and returns without waiting for the process. A standalone shell & is auto-detected for compatibility. A successful launch does not prove the service is healthy, so inspect its process or log with a separate call. For multiline or indentation-sensitive commands, use command_lines; Claude Code joins its string elements with newlines. Foreground timeout defaults to 60 seconds and has a maximum of 600; a background launch waits at most 15 seconds for acknowledgement.",
+                    "Run a shell command in Termux and return exit_code, stdout, and stderr. High-risk commands may be blocked. Do not start interactive processes. For a persistent service or watcher, set background=true: Claude closes inherited input/output, saves launcher output to the returned output_file, and returns without waiting for the process. A standalone shell & is auto-detected for compatibility. A successful launch does not prove the service is healthy, so inspect its process or log with a separate call. For multiline or indentation-sensitive commands, use command_lines; Zai Code joins its string elements with newlines. Foreground timeout defaults to 60 seconds and has a maximum of 600; a background launch waits at most 15 seconds for acknowledgement.",
                     required = emptyList(),
                     optional = listOf("command" to "string", "command_lines" to "array:string", "workDir" to "string", "timeout_seconds" to "integer", "background" to "boolean"),
                 ),
@@ -370,7 +370,7 @@ internal class AgentToolSchemaFactory(
                 optional = listOf("seen" to "boolean", "flagged" to "boolean"),
             ),
         )
-        .put(function("download_email_attachment", "Download one attachment into Claude Code's isolated temporary quarantine after user approval. The result is never readable by AI; ask the user to scan it before opening.", "account_id" to "string", "folder" to "string", "uid" to "integer", "attachment_id" to "integer"))
+        .put(function("download_email_attachment", "Download one attachment into Zai Code's isolated temporary quarantine after user approval. The result is never readable by AI; ask the user to scan it before opening.", "account_id" to "string", "folder" to "string", "uid" to "integer", "attachment_id" to "integer"))
         .put(function("record_email_attachment_scan", "Record the user's explicit antivirus scan result for a quarantined attachment. This does not make its contents readable by AI.", "attachment_token" to "string", "safe" to "boolean"))
         .put(
             functionWithOptional(
@@ -438,7 +438,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "export_backup",
-                "Export a Claude Code backup to Download/ClaudeCode or WebDAV after approval. destination is local or webdav. Warn the user when include_secrets=true. Without remote_path, WebDAV overwrites /ClaudeCode/claude_backup_latest.zip for predictable later import.",
+                "Export a Zai Code backup to Download/ZaiCode or WebDAV after approval. destination is local or webdav. Warn the user when include_secrets=true. Without remote_path, WebDAV overwrites /ZaiCode/claude_backup_latest.zip for predictable later import.",
                 required = listOf("destination" to "string"),
                 optional = listOf(
                     "server_id" to "string",
@@ -461,7 +461,7 @@ internal class AgentToolSchemaFactory(
         .put(
             functionWithOptional(
                 "import_backup",
-                "Import a Claude Code backup zip from the workspace, Android shared storage, or WebDAV after approval. Agent imports always use non-destructive supplement mode with deduplication. source is local, download, global, or webdav. download/global use global_path or local_path. With an empty WebDAV remote_path, Claude Code tries /ClaudeCode/claude_backup_latest.zip, then the newest matching backup.",
+                "Import a Zai Code backup zip from the workspace, Android shared storage, or WebDAV after approval. Agent imports always use non-destructive supplement mode with deduplication. source is local, download, global, or webdav. download/global use global_path or local_path. With an empty WebDAV remote_path, Zai Code tries /ZaiCode/claude_backup_latest.zip, then the newest matching backup.",
                 required = listOf("source" to "string"),
                 optional = listOf("server_id" to "string", "remote_path" to "string", "local_path" to "string", "global_path" to "string"),
             ),

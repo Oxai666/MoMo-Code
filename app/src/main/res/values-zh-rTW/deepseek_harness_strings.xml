@@ -3,7 +3,7 @@
     <string name="harness_sign_in">使用 DeepSeek Harness 登入</string>
     <string name="harness_signed_in">已登入 DeepSeek Harness</string>
     <string name="harness_sign_in_description">在系統瀏覽器授權 DeepSeek Harness 模型存取，並查看 DeepSeek 帳戶餘額。</string>
-    <string name="harness_waiting_browser">請在瀏覽器完成授權，然後返回 Claude Code。</string>
+    <string name="harness_waiting_browser">請在瀏覽器完成授權，然後返回 Zai Code。</string>
     <string name="harness_sign_in_timeout">登入請求已逾時，請重新發起登入。</string>
     <string name="harness_session_expired">DeepSeek Harness 登入已失效，請重新登入。</string>
     <string name="harness_request_failed">DeepSeek Harness 請求失敗，請重試。</string>
@@ -25,7 +25,7 @@
     <string name="harness_alert_title">DeepSeek Harness 餘額不足</string>
     <string name="harness_alert_message">儲值餘額 %1$s 已低於設定門檻 %2$s。</string>
     <string name="harness_service_description">此模型服務使用 DeepSeek Harness 登入簽發的專用憑證。</string>
-    <string name="harness_account_data">DeepSeek Harness 登入會在瀏覽器開啟 DeepSeek 官方平台。Claude Code 使用授權碼與裝置識別碼換取專用憑證，並將憑證加密儲存在本機，憑證不納入備份。Claude Code 使用憑證查詢使用者資料與錢包餘額，以及向 DeepSeek 傳送所選模型的請求。開啟低餘額警示後，應用程式會定期查詢儲值錢包，並在符合警示條件時傳送 Android 通知。DeepSeek 服務請求適用其協議與隱私權政策。</string>
+    <string name="harness_account_data">DeepSeek Harness 登入會在瀏覽器開啟 DeepSeek 官方平台。Zai Code 使用授權碼與裝置識別碼換取專用憑證，並將憑證加密儲存在本機，憑證不納入備份。Zai Code 使用憑證查詢使用者資料與錢包餘額，以及向 DeepSeek 傳送所選模型的請求。開啟低餘額警示後，應用程式會定期查詢儲值錢包，並在符合警示條件時傳送 Android 通知。DeepSeek 服務請求適用其協議與隱私權政策。</string>
     <string name="harness_platform_rate_limited">DeepSeek 平台暫時限制此連線（HTTP 429）。請稍後再試。</string>
     <string name="harness_platform_blocked">DeepSeek 平台攔截了這次請求（HTTP %1$d）。請在可以存取該平台的網路上重試。</string>
     <string name="harness_platform_http_error">DeepSeek 平台回傳 HTTP %1$d。請稍後再試。</string>

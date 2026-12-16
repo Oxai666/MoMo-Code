@@ -39,7 +39,7 @@ class TermuxExecutor(
         if (!hasRunCommandPermission()) {
             return@withContext TermuxResult(
                 false,
-                "Claude Code 尚未获得 Termux RUN_COMMAND 权限。请在 Claude Code 设置 > 应用权限 > 与 Termux 通信 中点击授予。",
+                "Zai Code 尚未获得 Termux RUN_COMMAND 权限。请在 Zai Code 设置 > 应用权限 > 与 Termux 通信 中点击授予。",
             )
         }
         val result = runCatching {

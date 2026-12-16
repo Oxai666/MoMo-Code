@@ -31,7 +31,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import androidx.savedstate.findViewTreeSavedStateRegistryOwner
-import com.claudecode.android.ClaudeCodeTheme
+import com.claudecode.android.ZaiCodeTheme
 import com.claudecode.android.MessageCard
 import com.claudecode.android.ai.ChatRecord
 import com.claudecode.android.data.AppSettings
@@ -69,7 +69,7 @@ internal class DeviceChatTranscript(context: Context) : FrameLayout(context), Li
                     AppSettings.FONT_SCALE_CUSTOM -> settings.customFontScale
                     else -> resources.configuration.fontScale
                 }.coerceIn(AppSettings.MIN_FONT_SCALE, AppSettings.MAX_FONT_SCALE)
-                ClaudeCodeTheme(dark, settings.dynamicColorEnabled, fontScale, settings, 0, 0) {
+                ZaiCodeTheme(dark, settings.dynamicColorEnabled, fontScale, settings, 0, 0) {
                     val rows = com.claudecode.android.chatRenderItems(chat.messages.map { message ->
                         ChatRecord(id = message.id, role = message.role, content = message.text, thinking = message.thinking,
                             toolName = message.toolName, toolInput = message.toolInput, createdAt = message.createdAt)

@@ -18,7 +18,7 @@
         <!--
           Optional upstream language-font modules are intentionally excluded.
           In particular, jlatexmath-font-greek contains GPL-2.0-only fonts,
-          which must not be distributed in Claude Code's AGPL-3.0 build.
+          which must not be distributed in Zai Code's AGPL-3.0 build.
         -->
         <dependency>
             <groupId>junit</groupId>

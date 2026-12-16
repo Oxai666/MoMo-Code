@@ -465,7 +465,7 @@ internal fun AboutLogoHeader() {
             if (logoBitmap != null) {
                 Image(
                     bitmap = logoBitmap.asImageBitmap(),
-                    contentDescription = "Claude Code Logo",
+                    contentDescription = "Zai Code Logo",
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(22.dp),
@@ -481,7 +481,7 @@ internal fun AboutLogoHeader() {
             }
         }
         Text(
-            "Claude Code",
+            "Zai Code",
             color = MaterialTheme.colorScheme.onBackground,
             style = MaterialTheme.typography.headlineMedium,
         )

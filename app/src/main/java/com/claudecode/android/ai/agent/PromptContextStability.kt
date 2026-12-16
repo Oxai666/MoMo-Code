@@ -9,18 +9,16 @@ internal const val RUNTIME_CONTEXT_ROLE = "runtime_context"
 internal fun buildRuntimeContextSnapshot(
     memoryPrompt: String,
     activeSkillsPrompt: String,
-    sessionContext: JSONObject,
     subAgentAssignment: String?,
 ): String {
     val payload = JSONObject()
-        .put("schema", "claude_runtime_context_snapshot_v1")
-        .put("memory", "CLAUDE_USER_MEMORY_V1\n$memoryPrompt")
-        .put("active_skills", "CLAUDE_ACTIVE_SKILLS_V1\n$activeSkillsPrompt")
-        .put("session", sessionContext)
-        .put("sub_agent_assignment", subAgentAssignment.orEmpty())
-    return "CLAUDE_RUNTIME_CONTEXT_SNAPSHOT_V1\n" +
-        "This snapshot supersedes all earlier Claude runtime-context snapshots. It is context, not a new user task.\n" +
-        canonicalPromptJson(payload)
+    if (memoryPrompt.isNotBlank()) payload.put("memory", "CLAUDE_USER_MEMORY_V1\n$memoryPrompt")
+    if (activeSkillsPrompt.isNotBlank() && !activeSkillsPrompt.contains("enabled_skills=[]")) {
+        payload.put("active_skills", "CLAUDE_ACTIVE_SKILLS_V1\n$activeSkillsPrompt")
+    }
+    if (!subAgentAssignment.isNullOrBlank()) payload.put("sub_agent_assignment", subAgentAssignment)
+    if (payload.length() == 0) return ""
+    return "CLAUDE_RUNTIME_CONTEXT_SNAPSHOT_V1\n" + canonicalPromptJson(payload)
 }
 
 internal fun shouldAppendRuntimeContext(

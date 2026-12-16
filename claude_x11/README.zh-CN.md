@@ -62,7 +62,7 @@ Android 管理原生 X server，guest 脚本运行在 `dbus-run-session` 下。�
 
 后台 AI 发起悬浮预览时，先显示真实预览窗口，再启动其前台服务，从而满足 Android 15+ 的可见悬浮窗条件；两步中任一失败都会返回错误并停止本次新会话。[Android 前台服务限制](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
 
-截图按钮和 `screenshot` 直接保存 Linux 帧缓冲，无需在 Linux 内安装截图工具，画面里也不会出现 Android 工具栏。Android 10+ 保存到 `Pictures/ClaudeCode`，旧版本保存到应用的外部图片目录，工具返回实际 URI 或路径。
+截图按钮和 `screenshot` 直接保存 Linux 帧缓冲，无需在 Linux 内安装截图工具，画面里也不会出现 Android 工具栏。Android 10+ 保存到 `Pictures/ZaiCode`，旧版本保存到应用的外部图片目录，工具返回实际 URI 或路径。
 
 ## 模块边界
 

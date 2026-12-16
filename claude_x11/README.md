@@ -62,7 +62,7 @@ The floating window drags by its title bar, resizes from the bottom-right corner
 
 For a background AI launch, the real preview window appears first and the foreground service starts afterwards, which satisfies the Android 15+ visible-overlay requirement. A failure in either step returns the error and stops that new session. [Android foreground service restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
 
-The screenshot button and `screenshot` save the Linux framebuffer directly, so no screenshot tool is needed inside Linux and the Android toolbar stays out of the image. Android 10+ saves to `Pictures/ClaudeCode`, older releases to the app's external pictures directory. The tool returns the resulting URI or path.
+The screenshot button and `screenshot` save the Linux framebuffer directly, so no screenshot tool is needed inside Linux and the Android toolbar stays out of the image. Android 10+ saves to `Pictures/ZaiCode`, older releases to the app's external pictures directory. The tool returns the resulting URI or path.
 
 ## Module layout
 

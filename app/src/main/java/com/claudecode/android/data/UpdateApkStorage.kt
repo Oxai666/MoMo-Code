@@ -52,14 +52,14 @@ internal fun updateArtifactRoots(
     externalFilesDirectories: List<File>,
 ): List<UpdateArtifactRoot> = buildList {
     (listOf(cacheDirectory, filesDirectory) + externalCacheDirectories + externalFilesDirectories).forEach { directory ->
-        // Shared roots contain user data; only our ClaudeCode-* download names are owned.
+        // Shared roots contain user data; only our ZaiCode-* download names are owned.
         add(UpdateArtifactRoot(directory, dedicated = false))
         add(UpdateArtifactRoot(File(directory, "updates"), dedicated = true))
     }
 }.distinctBy { updatePath(it.directory) to it.dedicated }
 
 private fun isUpdateArtifactName(name: String, dedicated: Boolean): Boolean =
-    (dedicated || name.startsWith("ClaudeCode-", ignoreCase = true)) &&
+    (dedicated || name.startsWith("ZaiCode-", ignoreCase = true)) &&
         (name.endsWith(".apk", ignoreCase = true) || name.endsWith(".part", ignoreCase = true))
 
 private fun scanUpdateArtifacts(roots: List<UpdateArtifactRoot>): UpdateArtifactScan {

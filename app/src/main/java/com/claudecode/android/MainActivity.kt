@@ -336,7 +336,7 @@ class MainActivity : ComponentActivity() {
                 LocalActivityResultRegistryOwner provides this@MainActivity,
                 LocalOnBackPressedDispatcherOwner provides this@MainActivity,
             ) {
-                ClaudeCodeTheme(
+                ZaiCodeTheme(
                     darkMode = darkMode,
                     dynamicColor = dynamicColorEnabled,
                     fontScale = effectiveFontScale,
@@ -347,7 +347,7 @@ class MainActivity : ComponentActivity() {
                     val webColors = MaterialTheme.colorScheme
                     androidx.compose.runtime.SideEffect { webAccessManager.updateTheme(darkMode, webColors) }
                     MainActivityWindow(this@MainActivity) {
-                        ClaudeCodeApp(
+                        ZaiCodeApp(
                             settings = settings,
                             auditLogStore = auditLogStore,
                             workspaceManager = workspaceManager,

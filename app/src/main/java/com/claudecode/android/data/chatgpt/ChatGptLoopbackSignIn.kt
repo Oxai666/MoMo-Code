@@ -41,7 +41,7 @@ internal class ChatGptLoopbackSignIn(clientId: String = "", codex: Boolean = fal
                         val host = request.lineSequence().firstOrNull { line -> line.startsWith("Host:", true) }
                             ?.substringAfter(':')?.trim()
                         val valid = url != null && url.encodedPath == "/auth/callback" && host == "127.0.0.1:${server.localPort}"
-                        val html = if (valid) "<!doctype html><meta name=viewport content='width=device-width'><title>Claude Code</title><p>ChatGPT authorization received. Return to Claude Code to view the result.</p><p>已收到授权回调，请返回 Claude Code 查看登录结果。</p>" else "Not found"
+                        val html = if (valid) "<!doctype html><meta name=viewport content='width=device-width'><title>Zai Code</title><p>ChatGPT authorization received. Return to Zai Code to view the result.</p><p>已收到授权回调，请返回 Zai Code 查看登录结果。</p>" else "Not found"
                         val body = html.toByteArray(Charsets.UTF_8)
                         it.getOutputStream().apply {
                             write(("HTTP/1.1 ${if (valid) "200 OK" else "404 Not Found"}\r\nContent-Type: text/html; charset=utf-8\r\n" +

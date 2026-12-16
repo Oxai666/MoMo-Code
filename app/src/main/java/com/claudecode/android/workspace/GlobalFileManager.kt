@@ -113,7 +113,7 @@ class GlobalFileManager {
         val matches = synchronized(searchIndexLock) {
             val index = searchIndex ?: GlobalSearchIndex(publicRoot().canonicalFile).also {
                 require(it.root.isDirectory) {
-                    "无法读取 Android 共享存储，请为 Claude Code 授予所有文件访问权限。"
+                    "无法读取 Android 共享存储，请为 Zai Code 授予所有文件访问权限。"
                 }
                 it.pendingDirectories.add(it.root to "")
                 searchIndex = it
@@ -168,7 +168,7 @@ class GlobalFileManager {
             val children = directory.listFiles()
             if (children == null) {
                 if (directory == index.root) {
-                    error("无法读取 Android 共享存储，请为 Claude Code 授予所有文件访问权限。")
+                    error("无法读取 Android 共享存储，请为 Zai Code 授予所有文件访问权限。")
                 }
                 continue
             }

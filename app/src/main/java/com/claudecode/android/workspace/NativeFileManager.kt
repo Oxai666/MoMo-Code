@@ -340,10 +340,10 @@ class NativeFileManager(
         }
 
         require(!clean.startsWith("/data/data/com.termux")) {
-            "文件工具只能访问 Claude Code 工作目录，不能访问 Termux 私有目录。请使用相对路径或工作区路径。"
+            "文件工具只能访问 Zai Code 工作目录，不能访问 Termux 私有目录。请使用相对路径或工作区路径。"
         }
         require(!clean.startsWith("/data/data/")) {
-            "文件工具只能访问 Claude Code 工作目录，不能访问 Android 应用私有目录。"
+            "文件工具只能访问 Zai Code 工作目录，不能访问 Android 应用私有目录。"
         }
         require(!clean.startsWith("/")) {
             "绝对路径不在当前工作目录内: $path。请改用相对路径，例如 . 或 src/main.py。"

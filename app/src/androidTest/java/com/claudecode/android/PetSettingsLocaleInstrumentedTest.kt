@@ -91,7 +91,7 @@ class PetSettingsLocaleInstrumentedTest {
                 val localized = context.localizedContext(language)
                 fun disclosure(id: Int) = localized.resources.getStringArray(id).joinToString(" ")
                 assertTrue(disclosure(R.array.compliance_user_features).contains("Shizuku"))
-                assertTrue(disclosure(R.array.compliance_privacy_sensitive).contains("Claude Code"))
+                assertTrue(disclosure(R.array.compliance_privacy_sensitive).contains("Zai Code"))
                 assertTrue(disclosure(R.array.compliance_info_interaction).contains("Shizuku"))
                 assertTrue(disclosure(R.array.compliance_perm_overlay).contains("SYSTEM_ALERT_WINDOW"))
                 assertTrue(disclosure(R.array.compliance_perm_accessibility).contains("BIND_ACCESSIBILITY_SERVICE"))

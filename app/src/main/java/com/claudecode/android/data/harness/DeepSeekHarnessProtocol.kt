@@ -145,7 +145,7 @@ internal class DeepSeekHarnessHttp(
     fun models(token: String): List<String> {
         val request = Request.Builder().url(DeepSeekHarnessProtocol.MODELS)
             .header(DeepSeekHarnessProtocol.TOKEN_HEADER, token)
-            .header("User-Agent", "ClaudeCode/$version").build()
+            .header("User-Agent", "ZaiCode/$version").build()
         return http.newCall(request).execute().use { response ->
             val rows = readJson(response, authenticated = true).getJSONArray("data")
             buildList {
@@ -161,7 +161,7 @@ internal class DeepSeekHarnessHttp(
 
     private fun platformRequest(path: String, body: JSONObject?, token: String?, get: Boolean): Request {
         val builder = Request.Builder().url(DeepSeekHarnessProtocol.PLATFORM + path)
-            .header("User-Agent", "ClaudeCode/$version")
+            .header("User-Agent", "ZaiCode/$version")
             .header("x-client-bundle-id", "")
             .header("x-client-platform", DeepSeekHarnessProtocol.LOGIN_SOURCE)
             .header("x-client-version", version)

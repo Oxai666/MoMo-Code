@@ -69,7 +69,7 @@ class DeepSeekHarnessAccountClientTest {
                 assertEquals("platform.deepseek.com", request.url.host)
                 assertNull(request.header(DeepSeekHarnessProtocol.TOKEN_HEADER))
                 assertEquals("zh_CN", request.header("x-client-locale"))
-                assertEquals("ClaudeCode/test", request.header("User-Agent"))
+                assertEquals("ZaiCode/test", request.header("User-Agent"))
                 assertEquals("application/json", request.body?.contentType().toString())
                 when (request.url.encodedPath) {
                     "/auth-api/v0/dsh/auth_init" -> {

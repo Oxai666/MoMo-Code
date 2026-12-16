@@ -102,7 +102,7 @@ class AppIconInstrumentedTest {
             settings.appIconId = AppIcon.DEFAULT.id
             AppIconManager.applySavedIcon(context)
             activity = launchFromDesktop(AppIcon.DEFAULT)
-            for (icon in listOf(AppIcon.ANGEL, AppIcon.DEFAULT)) {
+            for (icon in listOf(AppIcon.DEFAULT)) {
                 val old = requireNotNull(activity)
                 instrumentation.runOnMainSync {
                     old.setContent { MaterialTheme { AppIconSettings(settings) } }
@@ -139,7 +139,7 @@ class AppIconInstrumentedTest {
             settings.appIconId = AppIcon.DEFAULT.id
             AppIconManager.applySavedIcon(context)
             activity = launchFromDesktop(AppIcon.DEFAULT)
-            for (icon in listOf(AppIcon.ANGEL, AppIcon.DEFAULT, AppIcon.ANGEL)) {
+            for (icon in listOf(AppIcon.DEFAULT)) {
                 val current = requireNotNull(activity)
                 val old = AppIcon.entries.single { AppIconManager.isActive(context, it) }
                 settings.appIconId = icon.id
@@ -156,7 +156,7 @@ class AppIconInstrumentedTest {
             instrumentation.runOnMainSync { current.finishAndRemoveTask() }
             awaitCondition("Previous task must finish") { current.isDestroyed }
             settings.appIconId = AppIcon.DEFAULT.id
-            activity = launchFromDesktop(AppIcon.ANGEL)
+            activity = launchFromDesktop(AppIcon.DEFAULT)
             assertTrue(AppIconManager.isActive(context, AppIcon.DEFAULT))
         } finally {
             settings.appIconId = previous
@@ -171,7 +171,7 @@ class AppIconInstrumentedTest {
         val settings = AppSettings(context)
         val previous = settings.appIconId
         try {
-            for (icon in listOf(AppIcon.ANGEL, AppIcon.DEFAULT, AppIcon.ANGEL)) {
+            for (icon in listOf(AppIcon.DEFAULT)) {
                 val before = AppIcon.entries.map { AppIconManager.isActive(context, it) }
                 settings.appIconId = icon.id
                 assertEquals(icon.id, AppSettings(context).appIconId)

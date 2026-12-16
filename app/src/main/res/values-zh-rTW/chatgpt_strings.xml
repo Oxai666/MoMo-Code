@@ -9,15 +9,15 @@
     <string name="chatgpt_sign_in_again">重新授權此帳戶</string>
     <string name="chatgpt_continue">使用 ChatGPT 繼續</string>
     <string name="chatgpt_provided_by">此服務由 ChatGPT（OpenAI）提供</string>
-    <string name="chatgpt_disclosure">登入後，僅可在 Claude Code 應用程式內使用您授權的 ChatGPT 訂閱。OpenAI 可能隨時變更、限制或停止此功能。請遵守 ChatGPT 的使用條款與政策，不得轉售、共用憑證或用於濫用及其他被禁止的行為，否則可能導致 ChatGPT 帳戶受到官方警告、限制甚至停用。</string>
+    <string name="chatgpt_disclosure">登入後，僅可在 Zai Code 應用程式內使用您授權的 ChatGPT 訂閱。OpenAI 可能隨時變更、限制或停止此功能。請遵守 ChatGPT 的使用條款與政策，不得轉售、共用憑證或用於濫用及其他被禁止的行為，否則可能導致 ChatGPT 帳戶受到官方警告、限制甚至停用。</string>
     <string name="chatgpt_privacy">登入將在瀏覽器分頁中完成，可沿用所選瀏覽器的登入狀態。本應用程式不會取得您的 ChatGPT 密碼或既有聊天記錄。登入憑證僅在此裝置內加密儲存，不會隨備份匯出。</string>
     <string name="chatgpt_service_description">使用授權的 ChatGPT 訂閱；無需 API Key。透過所選登入方式使用 Responses，模型清單由目前帳戶提供。此服務不支援自訂位址、請求參數或媒體生成。</string>
     <string name="chatgpt_mode_official">ChatGPT 官方登入（SIWC）</string>
     <string name="chatgpt_mode_codex">Codex 相容登入</string>
     <string name="chatgpt_continue_codex">使用 ChatGPT 繼續（Codex）</string>
-    <string name="chatgpt_codex_disclosure">此選用模式使用 Codex OAuth 流程及 OpenAI 私有介面，與官方 SIWC 獨立，需要重新在瀏覽器中登入。OpenAI 可能隨時變更或限制此功能。僅可在 Claude Code 內使用，並須遵守 ChatGPT 政策。瀏覽器回呼需要本機 1455 連接埠；若被占用，請先關閉其他登入視窗。</string>
+    <string name="chatgpt_codex_disclosure">此選用模式使用 Codex OAuth 流程及 OpenAI 私有介面，與官方 SIWC 獨立，需要重新在瀏覽器中登入。OpenAI 可能隨時變更或限制此功能。僅可在 Zai Code 內使用，並須遵守 ChatGPT 政策。瀏覽器回呼需要本機 1455 連接埠；若被占用，請先關閉其他登入視窗。</string>
     <string name="chatgpt_codex_usage_description">開啟本頁面、傳送請求前，以及應用程式可見時約每分鐘向 OpenAI 查詢 Codex 額度。僅顯示實際傳回的限制；缺失、過期或重設後的資料為暫不可用，重新整理失敗時保留上次觀測資料。Codex 額度與官方 SIWC、ChatGPT 應用程式內額度可能不同。</string>
-    <string name="chatgpt_waiting_for_browser">請在瀏覽器中完成 ChatGPT 登入與授權，然後返回 Claude Code。等待最長 5 分鐘。</string>
+    <string name="chatgpt_waiting_for_browser">請在瀏覽器中完成 ChatGPT 登入與授權，然後返回 Zai Code。等待最長 5 分鐘。</string>
     <string name="chatgpt_signed_in">ChatGPT 登入成功，已同步並啟用此帳戶的模型服務。</string>
     <string name="chatgpt_signed_in_sync_failed">ChatGPT 已登入，但模型同步未完成。請在此頁面重試同步。</string>
     <string name="chatgpt_plan_disabled">尚未授權使用 ChatGPT 訂閱。請再次使用 ChatGPT 繼續並授權，或切換其他模型服務。</string>
@@ -51,6 +51,6 @@
     <string name="chatgpt_remaining_percent">目前時段剩餘：%1$s%%</string>
     <string name="chatgpt_composer_five_hour_remaining">5 小時剩餘：%1$s</string>
     <string name="chatgpt_composer_weekly_remaining">每週剩餘：%1$s</string>
-    <string name="chatgpt_account_terms">ChatGPT 登入為選用功能，使用由 OpenAI 提供的 ChatGPT 服務。官方 SIWC 登入和 Codex 相容登入採用獨立的授權流程；Codex 相容模式依賴私有介面。OpenAI 可能隨時變更、限制或停止相關功能，以及可用模型和額度。此整合方式不要求或提供使用者 API Key。\n\n登入後，僅可在 Claude Code 內使用您授權的訂閱，並須遵守 ChatGPT 使用條款與政策。不得轉售、共用登入憑證、濫用服務、繞過授權或用於被禁止的行為；違規可能導致 ChatGPT 帳戶受到官方警告、限制甚至停用。\n\n對話輸入框顯示實際傳回的 5 小時視窗剩餘額度；無此時間限制時顯示每週剩餘額度。額度降低時不彈出預警。資料缺失、過期或視窗重設後顯示暫不可用，顯示的百分比不保證請求一定獲准。額度耗盡或服務拒絕繼續使用時，工作暫停並保留對話、已生成內容及已完成的工具操作記錄，額度恢復或切換服務後可繼續。暫停不會撤銷已完成的外部操作。</string>
-    <string name="chatgpt_account_data">使用者主動選擇 ChatGPT 登入後，授權在系統瀏覽器和 OpenAI 之間完成；Claude Code 不取得 ChatGPT 密碼或既有 ChatGPT 聊天記錄。應用程式處理授權傳回的帳戶或工作區識別碼、電子郵件、訂閱方案、可用模型、用量視窗、重設時間及 OAuth 憑證，用於登入、更新授權、同步模型和顯示額度。OAuth 憑證在裝置本地加密儲存，不進入應用程式備份、模型設定、請求預覽或 HTTP 稽核匯出。\n\n授權、權杖更新、模型和用量查詢及模型請求直接連接 OpenAI；依具體操作，OpenAI 可能接收授權資訊、所選對話上下文、工具結果、請求中包含的附件，以及 IP 位址等連線資訊。OpenAI 的資料處理適用其政策。登出會停止該帳戶的工作、清除本地憑證並嘗試撤銷遠端工作階段；本地對話記錄和模型服務設定保留，再次使用該帳戶需重新授權。</string>
+    <string name="chatgpt_account_terms">ChatGPT 登入為選用功能，使用由 OpenAI 提供的 ChatGPT 服務。官方 SIWC 登入和 Codex 相容登入採用獨立的授權流程；Codex 相容模式依賴私有介面。OpenAI 可能隨時變更、限制或停止相關功能，以及可用模型和額度。此整合方式不要求或提供使用者 API Key。\n\n登入後，僅可在 Zai Code 內使用您授權的訂閱，並須遵守 ChatGPT 使用條款與政策。不得轉售、共用登入憑證、濫用服務、繞過授權或用於被禁止的行為；違規可能導致 ChatGPT 帳戶受到官方警告、限制甚至停用。\n\n對話輸入框顯示實際傳回的 5 小時視窗剩餘額度；無此時間限制時顯示每週剩餘額度。額度降低時不彈出預警。資料缺失、過期或視窗重設後顯示暫不可用，顯示的百分比不保證請求一定獲准。額度耗盡或服務拒絕繼續使用時，工作暫停並保留對話、已生成內容及已完成的工具操作記錄，額度恢復或切換服務後可繼續。暫停不會撤銷已完成的外部操作。</string>
+    <string name="chatgpt_account_data">使用者主動選擇 ChatGPT 登入後，授權在系統瀏覽器和 OpenAI 之間完成；Zai Code 不取得 ChatGPT 密碼或既有 ChatGPT 聊天記錄。應用程式處理授權傳回的帳戶或工作區識別碼、電子郵件、訂閱方案、可用模型、用量視窗、重設時間及 OAuth 憑證，用於登入、更新授權、同步模型和顯示額度。OAuth 憑證在裝置本地加密儲存，不進入應用程式備份、模型設定、請求預覽或 HTTP 稽核匯出。\n\n授權、權杖更新、模型和用量查詢及模型請求直接連接 OpenAI；依具體操作，OpenAI 可能接收授權資訊、所選對話上下文、工具結果、請求中包含的附件，以及 IP 位址等連線資訊。OpenAI 的資料處理適用其政策。登出會停止該帳戶的工作、清除本地憑證並嘗試撤銷遠端工作階段；本地對話記錄和模型服務設定保留，再次使用該帳戶需重新授權。</string>
 </resources>

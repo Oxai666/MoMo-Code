@@ -14,8 +14,8 @@ internal object McpProtocol {
     val legacyVersions = listOf(LEGACY, "2025-06-18", "2025-03-26", "2024-11-05")
     val supportedVersions = listOf(MODERN) + legacyVersions
 
-    fun clientInfo() = JSONObject().put("name", "Claude Code Android").put("version", "1")
-    fun serverInfo() = JSONObject().put("name", "Claude Code").put("version", "1")
+    fun clientInfo() = JSONObject().put("name", "Zai Code Android").put("version", "1")
+    fun serverInfo() = JSONObject().put("name", "Zai Code").put("version", "1")
 
     fun request(id: Long?, method: String, params: JSONObject, version: String): JSONObject {
         val copy = JSONObject(params.toString())

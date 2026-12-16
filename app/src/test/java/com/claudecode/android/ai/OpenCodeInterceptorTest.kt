@@ -23,7 +23,7 @@ class OpenCodeInterceptorTest {
     @get:Rule val installation = TemporaryFolder()
 
     private fun interceptor(directory: File) = OpenCodeInterceptor(
-        "ClaudeCode/test", { OpenCodeInterceptor.loadInstallationId(directory) }, "claude-fallback",
+        "ZaiCode/test", { OpenCodeInterceptor.loadInstallationId(directory) }, "claude-fallback",
     )
 
     private fun capture(request: Request, directory: File = installation.root): Request {
@@ -45,7 +45,7 @@ class OpenCodeInterceptorTest {
         assertNotEquals("claude-fallback", first.header(OpenCodeInterceptor.SESSION_HEADER))
         assertNotNull(first.header(OpenCodeInterceptor.SESSION_HEADER))
         assertEquals(first.header(OpenCodeInterceptor.SESSION_HEADER), second.header(OpenCodeInterceptor.SESSION_HEADER))
-        assertEquals("ClaudeCode/test", first.header("User-Agent"))
+        assertEquals("ZaiCode/test", first.header("User-Agent"))
     }
 
     @Test fun requestsWithoutAConversationUseTheFallbackSession() {

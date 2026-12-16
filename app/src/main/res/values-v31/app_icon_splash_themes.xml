@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Keep these names stable: Android persists the selected splash theme by name. -->
-    <style name="Theme.ClaudeCode.Splash.Default" parent="Theme.ClaudeCode">
+    <style name="Theme.ZaiCode.Splash.Default" parent="Theme.ZaiCode">
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="android:windowSplashScreenBackground">?android:attr/colorBackground</item>
     </style>
-    <style name="Theme.ClaudeCode.Splash.Angel" parent="Theme.ClaudeCode">
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_angel</item>
         <item name="android:windowSplashScreenBackground">?android:attr/colorBackground</item>
     </style>

@@ -11,7 +11,7 @@ internal fun prootCommandToolDefinition(): JSONObject = JSONObject()
             .put("name", "proot_command")
             .put(
                 "description",
-                "Run a shell command inside one of Claude Code's installed PRoot Linux environments. " +
+                "Run a shell command inside one of Zai Code's installed PRoot Linux environments. " +
                     "linux_id selects the environment. A selected workspace is mounted at /workspace; without one the default working directory is /root. " +
                     "When Android All files access is granted, Android shared storage is mounted under /storage and primary storage is also available at /sdcard. " +
                     "workDir may be workspace-relative, a mounted shared-storage path, or an absolute path inside Linux. This tool does not use or require Termux. " +

@@ -28,7 +28,7 @@ internal fun AuditDetailWindow(
     val dialog = remember(context, animateTransitions) {
         ComponentDialog(context, R.style.AuditLogWindowTheme).apply {
             // Window animations also cover removal after deleting the selected log.
-            if (animateTransitions) window?.setWindowAnimations(R.style.Animation_ClaudeCode_LogDetail)
+            if (animateTransitions) window?.setWindowAnimations(R.style.Animation_ZaiCode_LogDetail)
         }
     }
     DisposableEffect(dialog, composition) {

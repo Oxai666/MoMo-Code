@@ -34,7 +34,7 @@ internal object ChatGptProtocol {
         if (attempt.codex) ChatGptCodexProtocol.authorizationUrl(attempt) else AUTHORIZE.toHttpUrl().newBuilder()
             .addQueryParameter("client_id", account?.clientId ?: attempt.clientId.ifBlank { DYNAMIC_CLIENT })
             .apply {
-                if (account == null && attempt.clientId.isBlank()) addQueryParameter("agent_name_hint", "Claude Code")
+                if (account == null && attempt.clientId.isBlank()) addQueryParameter("agent_name_hint", "Zai Code")
                 if (account != null) {
                     account.idToken.takeIf(String::isNotBlank)?.let { addQueryParameter("id_token_hint", it) }
                     account.email.takeIf(String::isNotBlank)?.let { addQueryParameter("login_hint", it) }

@@ -2580,7 +2580,7 @@ static bool is_proc_userns_file(const char *path)
  * path has already been translated to host form.  Read-only opens go
  * to the kernel: an empty uid_map tells readers they are in a user
  * namespace without a mapping, so tools that verify file or socket
- * ownership (Claude Code's background daemon, for one) refuse to run.
+ * ownership (Zai Code's background daemon, for one) refuse to run.
  */
 static void maybe_redirect_userns_file(Tracee *tracee, Reg reg, int flags)
 {

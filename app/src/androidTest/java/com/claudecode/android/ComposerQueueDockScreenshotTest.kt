@@ -67,7 +67,7 @@ class ComposerQueueDockScreenshotTest {
         var runActive by mutableStateOf(true)
         var items by mutableStateOf(listOf(queued, parked))
         compose.setContent {
-            ClaudeCodeTheme(
+            ZaiCodeTheme(
                 darkMode = false,
                 dynamicColor = false,
                 fontScale = 1f,

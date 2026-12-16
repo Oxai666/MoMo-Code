@@ -25,7 +25,7 @@ def verifyAgplCompatibleFonts = tasks.register('verifyAgplCompatibleFonts') {
         if (!forbidden.isEmpty()) {
             throw new GradleException(
                 "GPL-2.0-only JLaTeXMath Greek fonts are incompatible with " +
-                "Claude Code's AGPL-3.0-only distribution and must not be bundled: " +
+                "Zai Code's AGPL-3.0-only distribution and must not be bundled: " +
                 forbidden.sort().join(', ')
             )
         }

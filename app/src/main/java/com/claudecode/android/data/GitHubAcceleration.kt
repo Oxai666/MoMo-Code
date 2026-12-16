@@ -121,7 +121,7 @@ internal fun probeGitHubConnection(url: String, client: OkHttpClient = githubPro
         val request = Request.Builder().url(url)
             .header("Range", "bytes=0-4095")
             .header("Accept-Encoding", "identity")
-            .header("User-Agent", "ClaudeCode/GitHubConnectivityTest")
+            .header("User-Agent", "ZaiCode/GitHubConnectivityTest")
             .get().build()
         client.newCall(request).execute().use { response ->
             status = response.code

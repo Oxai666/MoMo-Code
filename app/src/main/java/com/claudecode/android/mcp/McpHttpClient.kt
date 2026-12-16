@@ -153,7 +153,7 @@ internal class McpHttpClient {
         val response = execute(connection, McpProtocol.request(ids.getAndIncrement(), method, params, connection.version), headers)
         if (response.has("error")) throw McpRpcException(response)
         val result = response.optJSONObject("result") ?: error("MCP response has no result.")
-        require(result.optString("resultType", "complete") == "complete") { "MCP server requires a client capability that Claude Code does not advertise: ${result.optString("resultType")}" }
+        require(result.optString("resultType", "complete") == "complete") { "MCP server requires a client capability that Zai Code does not advertise: ${result.optString("resultType")}" }
         return result
     }
 

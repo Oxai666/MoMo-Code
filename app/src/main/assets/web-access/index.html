@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark"><title>Claude Code</title>
+  <meta name="color-scheme" content="light dark"><title>Zai Code</title>
   <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/katex/katex.min.css"><script src="/marked.js" defer></script><script src="/purify.js" defer></script><script src="/i18n.js" defer></script><script src="/reasoning.js" defer></script><script src="/katex/katex.min.js" defer></script><script src="/charts/mermaid.min.js" defer></script><script src="/charts/echarts.min.js" defer></script><script src="/charts/circuit-symbols.js" defer></script><script src="/charts/circuit.js" defer></script><script src="/rich-content.js" defer></script><script src="/stream.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <div id="app" class="app" hidden>
   <button id="sidebar-scrim" class="sidebar-scrim" aria-label="关闭会话侧栏" data-i18n-aria-label="关闭会话侧栏" hidden></button>
   <aside id="sidebar" class="sidebar" aria-label="工作区与会话" data-i18n-aria-label="工作区与会话">
-    <div class="brand"><strong>Claude Code</strong><span class="brand-tag">WEB</span><button id="collapse-sidebar" class="icon-button quiet" aria-label="收起会话侧栏" data-i18n-aria-label="收起会话侧栏" title="收起侧栏" data-i18n-title="收起侧栏"><svg class="icon"><use href="#i-panel"/></svg></button></div>
+    <div class="brand"><strong>Zai Code</strong><span class="brand-tag">WEB</span><button id="collapse-sidebar" class="icon-button quiet" aria-label="收起会话侧栏" data-i18n-aria-label="收起会话侧栏" title="收起侧栏" data-i18n-title="收起侧栏"><svg class="icon"><use href="#i-panel"/></svg></button></div>
     <button id="new-chat" class="tonal new-chat"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="新建对话">新建对话</span><kbd>Ctrl K</kbd></button>
     <div class="sidebar-section"><span><span data-i18n="工作区">工作区</span></span><div><button id="search-toggle" class="icon-button quiet" aria-label="搜索会话和项目" data-i18n-aria-label="搜索会话和项目" title="搜索" data-i18n-title="搜索"><svg class="icon"><use href="#i-search"/></svg></button><button data-create-project class="icon-button quiet" aria-label="新建项目" data-i18n-aria-label="新建项目" title="新建项目" data-i18n-title="新建项目"><svg class="icon"><use href="#i-folder"/></svg><span class="add-mark">+</span></button></div></div>
     <label id="history-search-field" class="search-label" hidden><input id="history-search" type="search" placeholder="搜索会话 / 项目" data-i18n-placeholder="搜索会话 / 项目" aria-label="搜索会话或项目" data-i18n-aria-label="搜索会话或项目"></label>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config xmlns:tools="http://schemas.android.com/tools">
     <!--
-      Claude Code connects to user-configured model, MCP, WebDAV, and local preview
+      Zai Code connects to user-configured model, MCP, WebDAV, and local preview
       endpoints. Keep explicit HTTP support for those endpoints while migrating
       away from the manifest-wide usesCleartextTraffic attribute deprecated by
       the Android 17 guidance. The minimum supported API is 26, so this

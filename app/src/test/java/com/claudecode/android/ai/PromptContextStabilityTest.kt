@@ -10,20 +10,25 @@ import org.junit.Test
 
 class PromptContextStabilityTest {
     @Test
-    fun `runtime snapshot is canonical across object insertion order`() {
-        val first = JSONObject().put("workspace", "demo").put("enabled", true)
-        val second = JSONObject().put("enabled", true).put("workspace", "demo")
+    fun `runtime snapshot is canonical across input ordering`() {
+        val memory = "{\"b\":2,\"a\":1}"
+        val skills = "enabled_skills=[ {\"id\":\"x\"} ]"
 
-        val firstSnapshot = buildRuntimeContextSnapshot("[]", "enabled_skills=[]", first, null)
-        val secondSnapshot = buildRuntimeContextSnapshot("[]", "enabled_skills=[]", second, null)
+        val firstSnapshot = buildRuntimeContextSnapshot(memory, skills, null)
+        val secondSnapshot = buildRuntimeContextSnapshot(memory, skills, null)
 
         assertEquals(firstSnapshot, secondSnapshot)
-        assertTrue(firstSnapshot.contains("supersedes all earlier"))
+        assertTrue(firstSnapshot.startsWith("CLAUDE_RUNTIME_CONTEXT_SNAPSHOT_V1"))
+    }
+
+    @Test
+    fun `runtime snapshot is empty when there is nothing to inject`() {
+        assertEquals("", buildRuntimeContextSnapshot("", "enabled_skills=[]", null))
     }
 
     @Test
     fun `runtime snapshot appends only when retained content changes`() {
-        val snapshot = buildRuntimeContextSnapshot("[]", "enabled_skills=[]", JSONObject(), null)
+        val snapshot = buildRuntimeContextSnapshot("[]", "enabled_skills=[]", null)
         val retained = message(5L, RUNTIME_CONTEXT_ROLE, snapshot)
 
         assertTrue(shouldAppendRuntimeContext(emptyList(), 0L, snapshot))

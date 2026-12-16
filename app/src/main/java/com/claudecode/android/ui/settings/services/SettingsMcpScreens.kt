@@ -370,7 +370,7 @@ internal fun buildLocalMcpExternalConnectionJson(
     val server = JSONObject()
         .put("type", "streamableHttp")
         .put("transport", "streamable_http")
-        .put("name", "Claude Code")
+        .put("name", "Zai Code")
         .put("url", url)
         .put("baseUrl", url)
         .put("headers", headers)

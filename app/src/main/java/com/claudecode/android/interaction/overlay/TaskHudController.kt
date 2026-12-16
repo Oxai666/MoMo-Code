@@ -165,7 +165,7 @@ internal class TaskHudController(
         if (signature == lastPanelSignature) return
         val host = panelHost ?: TouchAwareFrameLayout(context).also { newHost ->
             runCatching {
-                val dialog = Dialog(context, R.style.Theme_ClaudeCode_FloatingChat).apply {
+                val dialog = Dialog(context, R.style.Theme_ZaiCode_FloatingChat).apply {
                     requestWindowFeature(Window.FEATURE_NO_TITLE)
                     setCancelable(false)
                     setCanceledOnTouchOutside(false)

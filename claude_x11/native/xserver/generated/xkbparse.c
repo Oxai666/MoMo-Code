@@ -80,7 +80,7 @@ unsigned int parseDebug;
 #include <stdlib.h>
 
 
-#line 84 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 84 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -220,7 +220,7 @@ union YYSTYPE
 	DoodadDef	*doodad;
 	XkbFile		*file;
 
-#line 224 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 224 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -1699,193 +1699,193 @@ yyreduce:
   case 2: /* XkbFile: XkbCompMapList  */
 #line 169 "xkbcomp/xkbparse.y"
                         { (yyval.file)= rtrnValue= (yyvsp[0].file); }
-#line 1703 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1703 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 3: /* XkbFile: XkbMapConfigList  */
 #line 171 "xkbcomp/xkbparse.y"
                         { (yyval.file)= rtrnValue= (yyvsp[0].file);  }
-#line 1709 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1709 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 4: /* XkbFile: XkbConfig  */
 #line 173 "xkbcomp/xkbparse.y"
                         { (yyval.file)= rtrnValue= (yyvsp[0].file); }
-#line 1715 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1715 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 5: /* XkbCompMapList: XkbCompMapList XkbCompositeMap  */
 #line 177 "xkbcomp/xkbparse.y"
                         { (yyval.file)= (XkbFile *)AppendStmt(&(yyvsp[-1].file)->common,&(yyvsp[0].file)->common); }
-#line 1721 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1721 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 6: /* XkbCompMapList: XkbCompositeMap  */
 #line 179 "xkbcomp/xkbparse.y"
                         { (yyval.file)= (yyvsp[0].file); }
-#line 1727 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1727 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 7: /* XkbCompositeMap: OptFlags XkbCompositeType OptMapName OBRACE XkbMapConfigList CBRACE SEMI  */
 #line 185 "xkbcomp/xkbparse.y"
                         { (yyval.file)= CreateXKBFile((yyvsp[-5].uval),(yyvsp[-4].str),&(yyvsp[-2].file)->common,(yyvsp[-6].uval)); }
-#line 1733 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1733 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 8: /* XkbCompositeType: XKB_KEYMAP  */
 #line 188 "xkbcomp/xkbparse.y"
                                         { (yyval.uval)= XkmKeymapFile; }
-#line 1739 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1739 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 9: /* XkbCompositeType: XKB_SEMANTICS  */
 #line 189 "xkbcomp/xkbparse.y"
                                         { (yyval.uval)= XkmSemanticsFile; }
-#line 1745 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1745 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 10: /* XkbCompositeType: XKB_LAYOUT  */
 #line 190 "xkbcomp/xkbparse.y"
                                         { (yyval.uval)= XkmLayoutFile; }
-#line 1751 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1751 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 11: /* XkbMapConfigList: XkbMapConfigList XkbMapConfig  */
 #line 194 "xkbcomp/xkbparse.y"
                         { (yyval.file)= (XkbFile *)AppendStmt(&(yyvsp[-1].file)->common,&(yyvsp[0].file)->common); }
-#line 1757 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1757 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 12: /* XkbMapConfigList: XkbMapConfig  */
 #line 196 "xkbcomp/xkbparse.y"
                         { (yyval.file)= (yyvsp[0].file); }
-#line 1763 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1763 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 13: /* XkbMapConfig: OptFlags FileType OptMapName OBRACE DeclList CBRACE SEMI  */
 #line 202 "xkbcomp/xkbparse.y"
                         { (yyval.file)= CreateXKBFile((yyvsp[-5].uval),(yyvsp[-4].str),(yyvsp[-2].any),(yyvsp[-6].uval)); }
-#line 1769 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1769 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 14: /* XkbConfig: OptFlags FileType OptMapName DeclList  */
 #line 206 "xkbcomp/xkbparse.y"
                         { (yyval.file)= CreateXKBFile((yyvsp[-2].uval),(yyvsp[-1].str),(yyvsp[0].any),(yyvsp[-3].uval)); }
-#line 1775 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1775 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 15: /* FileType: XKB_KEYCODES  */
 #line 210 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkmKeyNamesIndex; }
-#line 1781 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1781 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 16: /* FileType: XKB_TYPES  */
 #line 211 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkmTypesIndex; }
-#line 1787 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1787 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 17: /* FileType: XKB_COMPATMAP  */
 #line 212 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkmCompatMapIndex; }
-#line 1793 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1793 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 18: /* FileType: XKB_SYMBOLS  */
 #line 213 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkmSymbolsIndex; }
-#line 1799 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1799 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 19: /* FileType: XKB_GEOMETRY  */
 #line 214 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkmGeometryIndex; }
-#line 1805 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1805 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 20: /* OptFlags: Flags  */
 #line 217 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= (yyvsp[0].uval); }
-#line 1811 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1811 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 21: /* OptFlags: %empty  */
 #line 218 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= 0; }
-#line 1817 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1817 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 22: /* Flags: Flags Flag  */
 #line 221 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= (((yyvsp[-1].uval))|((yyvsp[0].uval))); }
-#line 1823 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1823 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 23: /* Flags: Flag  */
 #line 222 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= (yyvsp[0].uval); }
-#line 1829 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1829 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 24: /* Flag: PARTIAL  */
 #line 225 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_Partial; }
-#line 1835 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1835 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 25: /* Flag: DEFAULT  */
 #line 226 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_Default; }
-#line 1841 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1841 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 26: /* Flag: HIDDEN  */
 #line 227 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_Hidden; }
-#line 1847 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1847 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 27: /* Flag: ALPHANUMERIC_KEYS  */
 #line 228 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_AlphanumericKeys; }
-#line 1853 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1853 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 28: /* Flag: MODIFIER_KEYS  */
 #line 229 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_ModifierKeys; }
-#line 1859 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1859 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 29: /* Flag: KEYPAD_KEYS  */
 #line 230 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_KeypadKeys; }
-#line 1865 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1865 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 30: /* Flag: FUNCTION_KEYS  */
 #line 231 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_FunctionKeys; }
-#line 1871 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1871 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 31: /* Flag: ALTERNATE_GROUP  */
 #line 232 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLC_AlternateGroup; }
-#line 1877 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1877 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 32: /* DeclList: DeclList Decl  */
 #line 236 "xkbcomp/xkbparse.y"
                         { (yyval.any)= AppendStmt((yyvsp[-1].any),(yyvsp[0].any)); }
-#line 1883 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1883 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 33: /* DeclList: %empty  */
 #line 237 "xkbcomp/xkbparse.y"
                         { (yyval.any)= NULL; }
-#line 1889 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1889 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 34: /* Decl: OptMergeMode VarDecl  */
@@ -1894,7 +1894,7 @@ yyreduce:
 			    (yyvsp[0].var)->merge= StmtSetMerge(&(yyvsp[0].var)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].var)->common;
 			}
-#line 1898 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1898 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 35: /* Decl: OptMergeMode VModDecl  */
@@ -1903,7 +1903,7 @@ yyreduce:
 			    (yyvsp[0].vmod)->merge= StmtSetMerge(&(yyvsp[0].vmod)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].vmod)->common;
 			}
-#line 1907 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1907 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 36: /* Decl: OptMergeMode InterpretDecl  */
@@ -1912,7 +1912,7 @@ yyreduce:
 			    (yyvsp[0].interp)->merge= StmtSetMerge(&(yyvsp[0].interp)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].interp)->common;
 			}
-#line 1916 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1916 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 37: /* Decl: OptMergeMode KeyNameDecl  */
@@ -1921,7 +1921,7 @@ yyreduce:
 			    (yyvsp[0].keyName)->merge= StmtSetMerge(&(yyvsp[0].keyName)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].keyName)->common;
 			}
-#line 1925 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1925 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 38: /* Decl: OptMergeMode KeyAliasDecl  */
@@ -1930,7 +1930,7 @@ yyreduce:
 			    (yyvsp[0].keyAlias)->merge= StmtSetMerge(&(yyvsp[0].keyAlias)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].keyAlias)->common;
 			}
-#line 1934 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1934 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 39: /* Decl: OptMergeMode KeyTypeDecl  */
@@ -1939,7 +1939,7 @@ yyreduce:
 			    (yyvsp[0].keyType)->merge= StmtSetMerge(&(yyvsp[0].keyType)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].keyType)->common;
 			}
-#line 1943 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1943 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 40: /* Decl: OptMergeMode SymbolsDecl  */
@@ -1948,7 +1948,7 @@ yyreduce:
 			    (yyvsp[0].syms)->merge= StmtSetMerge(&(yyvsp[0].syms)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].syms)->common;
 			}
-#line 1952 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1952 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 41: /* Decl: OptMergeMode ModMapDecl  */
@@ -1957,7 +1957,7 @@ yyreduce:
 			    (yyvsp[0].modMask)->merge= StmtSetMerge(&(yyvsp[0].modMask)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].modMask)->common;
 			}
-#line 1961 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1961 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 42: /* Decl: OptMergeMode GroupCompatDecl  */
@@ -1966,7 +1966,7 @@ yyreduce:
 			    (yyvsp[0].groupCompat)->merge= StmtSetMerge(&(yyvsp[0].groupCompat)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].groupCompat)->common;
 			}
-#line 1970 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1970 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 43: /* Decl: OptMergeMode IndicatorMapDecl  */
@@ -1975,7 +1975,7 @@ yyreduce:
 			    (yyvsp[0].ledMap)->merge= StmtSetMerge(&(yyvsp[0].ledMap)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].ledMap)->common;
 			}
-#line 1979 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1979 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 44: /* Decl: OptMergeMode IndicatorNameDecl  */
@@ -1984,7 +1984,7 @@ yyreduce:
 			    (yyvsp[0].ledName)->merge= StmtSetMerge(&(yyvsp[0].ledName)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].ledName)->common;
 			}
-#line 1988 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1988 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 45: /* Decl: OptMergeMode ShapeDecl  */
@@ -1993,7 +1993,7 @@ yyreduce:
 			    (yyvsp[0].shape)->merge= StmtSetMerge(&(yyvsp[0].shape)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].shape)->common;
 			}
-#line 1997 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 1997 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 46: /* Decl: OptMergeMode SectionDecl  */
@@ -2002,7 +2002,7 @@ yyreduce:
 			    (yyvsp[0].section)->merge= StmtSetMerge(&(yyvsp[0].section)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].section)->common;
 			}
-#line 2006 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2006 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 47: /* Decl: OptMergeMode DoodadDecl  */
@@ -2011,7 +2011,7 @@ yyreduce:
 			    (yyvsp[0].doodad)->merge= StmtSetMerge(&(yyvsp[0].doodad)->common,(yyvsp[-1].uval));
 			    (yyval.any)= &(yyvsp[0].doodad)->common;
 			}
-#line 2015 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2015 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 48: /* Decl: MergeMode STRING  */
@@ -2025,25 +2025,25 @@ yyreduce:
 			        (yyval.any)= &IncludeCreate(scanBuf,(yyvsp[-1].uval))->common;
 			    }
 			}
-#line 2029 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2029 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 49: /* VarDecl: Lhs EQUALS Expr SEMI  */
 #line 323 "xkbcomp/xkbparse.y"
                         { (yyval.var)= VarCreate((yyvsp[-3].expr),(yyvsp[-1].expr)); }
-#line 2035 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2035 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 50: /* VarDecl: Ident SEMI  */
 #line 325 "xkbcomp/xkbparse.y"
                         { (yyval.var)= BoolVarCreate((yyvsp[-1].sval),1); }
-#line 2041 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2041 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 51: /* VarDecl: EXCLAM Ident SEMI  */
 #line 327 "xkbcomp/xkbparse.y"
                         { (yyval.var)= BoolVarCreate((yyvsp[-1].sval),0); }
-#line 2047 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2047 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 52: /* KeyNameDecl: KeyName EQUALS Expr SEMI  */
@@ -2056,7 +2056,7 @@ yyreduce:
 			        free((yyvsp[-3].str));
 			    (yyval.keyName)= def;
 			}
-#line 2060 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2060 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 53: /* KeyAliasDecl: ALIAS KeyName EQUALS KeyName SEMI  */
@@ -2068,37 +2068,37 @@ yyreduce:
 			    if ((yyvsp[-1].str))	free((yyvsp[-1].str));
 			    (yyval.keyAlias)= def;
 			}
-#line 2072 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2072 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 54: /* VModDecl: VIRTUAL_MODS VModDefList SEMI  */
 #line 352 "xkbcomp/xkbparse.y"
                         { (yyval.vmod)= (yyvsp[-1].vmod); }
-#line 2078 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2078 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 55: /* VModDefList: VModDefList COMMA VModDef  */
 #line 356 "xkbcomp/xkbparse.y"
                         { (yyval.vmod)= (VModDef *)AppendStmt(&(yyvsp[-2].vmod)->common,&(yyvsp[0].vmod)->common); }
-#line 2084 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2084 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 56: /* VModDefList: VModDef  */
 #line 358 "xkbcomp/xkbparse.y"
                         { (yyval.vmod)= (yyvsp[0].vmod); }
-#line 2090 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2090 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 57: /* VModDef: Ident  */
 #line 362 "xkbcomp/xkbparse.y"
                         { (yyval.vmod)= VModCreate((yyvsp[0].sval),NULL); }
-#line 2096 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2096 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 58: /* VModDef: Ident EQUALS Expr  */
 #line 364 "xkbcomp/xkbparse.y"
                         { (yyval.vmod)= VModCreate((yyvsp[-2].sval),(yyvsp[0].expr)); }
-#line 2102 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2102 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 59: /* InterpretDecl: INTERPRET InterpretMatch OBRACE VarDeclList CBRACE SEMI  */
@@ -2107,139 +2107,139 @@ yyreduce:
 			    (yyvsp[-4].interp)->def= (yyvsp[-2].var);
 			    (yyval.interp)= (yyvsp[-4].interp);
 			}
-#line 2111 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2111 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 60: /* InterpretMatch: KeySym PLUS Expr  */
 #line 377 "xkbcomp/xkbparse.y"
                         { (yyval.interp)= InterpCreate((yyvsp[-2].str), (yyvsp[0].expr)); }
-#line 2117 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2117 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 61: /* InterpretMatch: KeySym  */
 #line 379 "xkbcomp/xkbparse.y"
                         { (yyval.interp)= InterpCreate((yyvsp[0].str), NULL); }
-#line 2123 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2123 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 62: /* VarDeclList: VarDeclList VarDecl  */
 #line 383 "xkbcomp/xkbparse.y"
                         { (yyval.var)= (VarDef *)AppendStmt(&(yyvsp[-1].var)->common,&(yyvsp[0].var)->common); }
-#line 2129 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2129 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 63: /* VarDeclList: VarDecl  */
 #line 385 "xkbcomp/xkbparse.y"
                         { (yyval.var)= (yyvsp[0].var); }
-#line 2135 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2135 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 64: /* KeyTypeDecl: TYPE String OBRACE VarDeclList CBRACE SEMI  */
 #line 391 "xkbcomp/xkbparse.y"
                         { (yyval.keyType)= KeyTypeCreate((yyvsp[-4].sval),(yyvsp[-2].var)); }
-#line 2141 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2141 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 65: /* SymbolsDecl: KEY KeyName OBRACE SymbolsBody CBRACE SEMI  */
 #line 397 "xkbcomp/xkbparse.y"
                         { (yyval.syms)= SymbolsCreate((yyvsp[-4].str),(ExprDef *)(yyvsp[-2].var)); }
-#line 2147 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2147 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 66: /* SymbolsBody: SymbolsBody COMMA SymbolsVarDecl  */
 #line 401 "xkbcomp/xkbparse.y"
                         { (yyval.var)= (VarDef *)AppendStmt(&(yyvsp[-2].var)->common,&(yyvsp[0].var)->common); }
-#line 2153 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2153 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 67: /* SymbolsBody: SymbolsVarDecl  */
 #line 403 "xkbcomp/xkbparse.y"
                         { (yyval.var)= (yyvsp[0].var); }
-#line 2159 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2159 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 68: /* SymbolsBody: %empty  */
 #line 404 "xkbcomp/xkbparse.y"
                         { (yyval.var)= NULL; }
-#line 2165 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2165 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 69: /* SymbolsVarDecl: Lhs EQUALS Expr  */
 #line 408 "xkbcomp/xkbparse.y"
                         { (yyval.var)= VarCreate((yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2171 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2171 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 70: /* SymbolsVarDecl: Lhs EQUALS ArrayInit  */
 #line 410 "xkbcomp/xkbparse.y"
                         { (yyval.var)= VarCreate((yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2177 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2177 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 71: /* SymbolsVarDecl: Ident  */
 #line 412 "xkbcomp/xkbparse.y"
                         { (yyval.var)= BoolVarCreate((yyvsp[0].sval),1); }
-#line 2183 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2183 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 72: /* SymbolsVarDecl: EXCLAM Ident  */
 #line 414 "xkbcomp/xkbparse.y"
                         { (yyval.var)= BoolVarCreate((yyvsp[0].sval),0); }
-#line 2189 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2189 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 73: /* SymbolsVarDecl: ArrayInit  */
 #line 416 "xkbcomp/xkbparse.y"
                         { (yyval.var)= VarCreate(NULL,(yyvsp[0].expr)); }
-#line 2195 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2195 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 74: /* ArrayInit: OBRACKET OptKeySymList CBRACKET  */
 #line 420 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[-1].expr); }
-#line 2201 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2201 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 75: /* ArrayInit: OBRACKET ActionList CBRACKET  */
 #line 422 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateUnary(ExprActionList,TypeAction,(yyvsp[-1].expr)); }
-#line 2207 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2207 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 76: /* GroupCompatDecl: GROUP Integer EQUALS Expr SEMI  */
 #line 426 "xkbcomp/xkbparse.y"
                         { (yyval.groupCompat)= GroupCompatCreate((yyvsp[-3].ival),(yyvsp[-1].expr)); }
-#line 2213 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2213 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 77: /* ModMapDecl: MODIFIER_MAP Ident OBRACE ExprList CBRACE SEMI  */
 #line 430 "xkbcomp/xkbparse.y"
                         { (yyval.modMask)= ModMapCreate((yyvsp[-4].sval),(yyvsp[-2].expr)); }
-#line 2219 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2219 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 78: /* IndicatorMapDecl: INDICATOR String OBRACE VarDeclList CBRACE SEMI  */
 #line 434 "xkbcomp/xkbparse.y"
                         { (yyval.ledMap)= IndicatorMapCreate((yyvsp[-4].sval),(yyvsp[-2].var)); }
-#line 2225 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2225 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 79: /* IndicatorNameDecl: INDICATOR Integer EQUALS Expr SEMI  */
 #line 438 "xkbcomp/xkbparse.y"
                         { (yyval.ledName)= IndicatorNameCreate((yyvsp[-3].ival),(yyvsp[-1].expr),False); }
-#line 2231 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2231 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 80: /* IndicatorNameDecl: VIRTUAL INDICATOR Integer EQUALS Expr SEMI  */
 #line 440 "xkbcomp/xkbparse.y"
                         { (yyval.ledName)= IndicatorNameCreate((yyvsp[-3].ival),(yyvsp[-1].expr),True); }
-#line 2237 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2237 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 81: /* ShapeDecl: SHAPE String OBRACE OutlineList CBRACE SEMI  */
 #line 444 "xkbcomp/xkbparse.y"
                         { (yyval.shape)= ShapeDeclCreate((yyvsp[-4].sval),(OutlineDef *)&(yyvsp[-2].outline)->common); }
-#line 2243 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2243 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 82: /* ShapeDecl: SHAPE String OBRACE CoordList CBRACE SEMI  */
@@ -2249,109 +2249,109 @@ yyreduce:
 			    outlines= OutlineCreate(None,(yyvsp[-2].expr));
 			    (yyval.shape)= ShapeDeclCreate((yyvsp[-4].sval),outlines);
 			}
-#line 2253 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2253 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 83: /* SectionDecl: SECTION String OBRACE SectionBody CBRACE SEMI  */
 #line 454 "xkbcomp/xkbparse.y"
                         { (yyval.section)= SectionDeclCreate((yyvsp[-4].sval),(yyvsp[-2].row)); }
-#line 2259 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2259 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 84: /* SectionBody: SectionBody SectionBodyItem  */
 #line 458 "xkbcomp/xkbparse.y"
                         { (yyval.row)=(RowDef *)AppendStmt(&(yyvsp[-1].row)->common,&(yyvsp[0].row)->common);}
-#line 2265 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2265 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 85: /* SectionBody: SectionBodyItem  */
 #line 460 "xkbcomp/xkbparse.y"
                         { (yyval.row)= (yyvsp[0].row); }
-#line 2271 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2271 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 86: /* SectionBodyItem: ROW OBRACE RowBody CBRACE SEMI  */
 #line 464 "xkbcomp/xkbparse.y"
                         { (yyval.row)= RowDeclCreate((yyvsp[-2].key)); }
-#line 2277 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2277 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 87: /* SectionBodyItem: VarDecl  */
 #line 466 "xkbcomp/xkbparse.y"
                         { (yyval.row)= (RowDef *)(yyvsp[0].var); }
-#line 2283 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2283 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 88: /* SectionBodyItem: DoodadDecl  */
 #line 468 "xkbcomp/xkbparse.y"
                         { (yyval.row)= (RowDef *)(yyvsp[0].doodad); }
-#line 2289 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2289 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 89: /* SectionBodyItem: IndicatorMapDecl  */
 #line 470 "xkbcomp/xkbparse.y"
                         { (yyval.row)= (RowDef *)(yyvsp[0].ledMap); }
-#line 2295 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2295 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 90: /* SectionBodyItem: OverlayDecl  */
 #line 472 "xkbcomp/xkbparse.y"
                         { (yyval.row)= (RowDef *)(yyvsp[0].overlay); }
-#line 2301 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2301 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 91: /* RowBody: RowBody RowBodyItem  */
 #line 476 "xkbcomp/xkbparse.y"
                         { (yyval.key)=(KeyDef *)AppendStmt(&(yyvsp[-1].key)->common,&(yyvsp[0].key)->common);}
-#line 2307 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2307 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 92: /* RowBody: RowBodyItem  */
 #line 478 "xkbcomp/xkbparse.y"
                         { (yyval.key)= (yyvsp[0].key); }
-#line 2313 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2313 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 93: /* RowBodyItem: KEYS OBRACE Keys CBRACE SEMI  */
 #line 482 "xkbcomp/xkbparse.y"
                         { (yyval.key)= (yyvsp[-2].key); }
-#line 2319 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2319 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 94: /* RowBodyItem: VarDecl  */
 #line 484 "xkbcomp/xkbparse.y"
                         { (yyval.key)= (KeyDef *)(yyvsp[0].var); }
-#line 2325 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2325 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 95: /* Keys: Keys COMMA Key  */
 #line 488 "xkbcomp/xkbparse.y"
                         { (yyval.key)=(KeyDef *)AppendStmt(&(yyvsp[-2].key)->common,&(yyvsp[0].key)->common);}
-#line 2331 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2331 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 96: /* Keys: Key  */
 #line 490 "xkbcomp/xkbparse.y"
                         { (yyval.key)= (yyvsp[0].key); }
-#line 2337 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2337 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 97: /* Key: KeyName  */
 #line 494 "xkbcomp/xkbparse.y"
                         { (yyval.key)= KeyDeclCreate((yyvsp[0].str),NULL); }
-#line 2343 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2343 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 98: /* Key: OBRACE ExprList CBRACE  */
 #line 496 "xkbcomp/xkbparse.y"
                         { (yyval.key)= KeyDeclCreate(NULL,(yyvsp[-1].expr)); }
-#line 2349 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2349 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 99: /* OverlayDecl: OVERLAY String OBRACE OverlayKeyList CBRACE SEMI  */
 #line 500 "xkbcomp/xkbparse.y"
                         { (yyval.overlay)= OverlayDeclCreate((yyvsp[-4].sval),(yyvsp[-2].olKey)); }
-#line 2355 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2355 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 100: /* OverlayKeyList: OverlayKeyList COMMA OverlayKey  */
@@ -2360,61 +2360,61 @@ yyreduce:
 			    (yyval.olKey)= (OverlayKeyDef *)
 			        AppendStmt(&(yyvsp[-2].olKey)->common,&(yyvsp[0].olKey)->common);
 			}
-#line 2364 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2364 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 101: /* OverlayKeyList: OverlayKey  */
 #line 509 "xkbcomp/xkbparse.y"
                         { (yyval.olKey)= (yyvsp[0].olKey); }
-#line 2370 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2370 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 102: /* OverlayKey: KeyName EQUALS KeyName  */
 #line 513 "xkbcomp/xkbparse.y"
                         { (yyval.olKey)= OverlayKeyCreate((yyvsp[-2].str),(yyvsp[0].str)); }
-#line 2376 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2376 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 103: /* OutlineList: OutlineList COMMA OutlineInList  */
 #line 517 "xkbcomp/xkbparse.y"
                         { (yyval.outline)=(OutlineDef *)AppendStmt(&(yyvsp[-2].outline)->common,&(yyvsp[0].outline)->common);}
-#line 2382 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2382 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 104: /* OutlineList: OutlineInList  */
 #line 519 "xkbcomp/xkbparse.y"
                         { (yyval.outline)= (yyvsp[0].outline); }
-#line 2388 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2388 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 105: /* OutlineInList: OBRACE CoordList CBRACE  */
 #line 523 "xkbcomp/xkbparse.y"
                         { (yyval.outline)= OutlineCreate(None,(yyvsp[-1].expr)); }
-#line 2394 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2394 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 106: /* OutlineInList: Ident EQUALS OBRACE CoordList CBRACE  */
 #line 525 "xkbcomp/xkbparse.y"
                         { (yyval.outline)= OutlineCreate((yyvsp[-4].sval),(yyvsp[-1].expr)); }
-#line 2400 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2400 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 107: /* OutlineInList: Ident EQUALS Expr  */
 #line 527 "xkbcomp/xkbparse.y"
                         { (yyval.outline)= OutlineCreate((yyvsp[-2].sval),(yyvsp[0].expr)); }
-#line 2406 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2406 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 108: /* CoordList: CoordList COMMA Coord  */
 #line 531 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (ExprDef *)AppendStmt(&(yyvsp[-2].expr)->common,&(yyvsp[0].expr)->common); }
-#line 2412 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2412 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 109: /* CoordList: Coord  */
 #line 533 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2418 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2418 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 110: /* Coord: OBRACKET SignedNumber COMMA SignedNumber CBRACKET  */
@@ -2426,313 +2426,313 @@ yyreduce:
 			    expr->value.coord.y= (yyvsp[-1].ival);
 			    (yyval.expr)= expr;
 			}
-#line 2430 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2430 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 111: /* DoodadDecl: DoodadType String OBRACE VarDeclList CBRACE SEMI  */
 #line 547 "xkbcomp/xkbparse.y"
                         { (yyval.doodad)= DoodadCreate((yyvsp[-5].uval),(yyvsp[-4].sval),(yyvsp[-2].var)); }
-#line 2436 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2436 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 112: /* DoodadType: TEXT  */
 #line 550 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbTextDoodad; }
-#line 2442 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2442 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 113: /* DoodadType: OUTLINE  */
 #line 551 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbOutlineDoodad; }
-#line 2448 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2448 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 114: /* DoodadType: SOLID  */
 #line 552 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbSolidDoodad; }
-#line 2454 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2454 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 115: /* DoodadType: LOGO  */
 #line 553 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= XkbLogoDoodad; }
-#line 2460 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2460 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 116: /* FieldSpec: Ident  */
 #line 556 "xkbcomp/xkbparse.y"
                                                 { (yyval.sval)= (yyvsp[0].sval); }
-#line 2466 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2466 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 117: /* FieldSpec: Element  */
 #line 557 "xkbcomp/xkbparse.y"
                                                 { (yyval.sval)= (yyvsp[0].sval); }
-#line 2472 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2472 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 118: /* Element: ACTION_TOK  */
 #line 561 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"action",False); }
-#line 2478 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2478 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 119: /* Element: INTERPRET  */
 #line 563 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"interpret",False); }
-#line 2484 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2484 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 120: /* Element: TYPE  */
 #line 565 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"type",False); }
-#line 2490 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2490 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 121: /* Element: KEY  */
 #line 567 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"key",False); }
-#line 2496 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2496 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 122: /* Element: GROUP  */
 #line 569 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"group",False); }
-#line 2502 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2502 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 123: /* Element: MODIFIER_MAP  */
 #line 571 "xkbcomp/xkbparse.y"
                         {(yyval.sval)=XkbInternAtom(NULL,"modifier_map",False);}
-#line 2508 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2508 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 124: /* Element: INDICATOR  */
 #line 573 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"indicator",False); }
-#line 2514 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2514 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 125: /* Element: SHAPE  */
 #line 575 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"shape",False); }
-#line 2520 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2520 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 126: /* Element: ROW  */
 #line 577 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"row",False); }
-#line 2526 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2526 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 127: /* Element: SECTION  */
 #line 579 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"section",False); }
-#line 2532 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2532 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 128: /* Element: TEXT  */
 #line 581 "xkbcomp/xkbparse.y"
                         { (yyval.sval)= XkbInternAtom(NULL,"text",False); }
-#line 2538 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2538 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 129: /* OptMergeMode: MergeMode  */
 #line 584 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= (yyvsp[0].uval); }
-#line 2544 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2544 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 130: /* OptMergeMode: %empty  */
 #line 585 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeDefault; }
-#line 2550 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2550 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 131: /* MergeMode: INCLUDE  */
 #line 588 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeDefault; }
-#line 2556 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2556 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 132: /* MergeMode: AUGMENT  */
 #line 589 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeAugment; }
-#line 2562 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2562 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 133: /* MergeMode: OVERRIDE  */
 #line 590 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeOverride; }
-#line 2568 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2568 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 134: /* MergeMode: REPLACE  */
 #line 591 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeReplace; }
-#line 2574 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2574 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 135: /* MergeMode: ALTERNATE  */
 #line 592 "xkbcomp/xkbparse.y"
                                                 { (yyval.uval)= MergeAltForm; }
-#line 2580 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2580 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 136: /* OptExprList: ExprList  */
 #line 595 "xkbcomp/xkbparse.y"
                                                 { (yyval.expr)= (yyvsp[0].expr); }
-#line 2586 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2586 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 137: /* OptExprList: %empty  */
 #line 596 "xkbcomp/xkbparse.y"
                                                 { (yyval.expr)= NULL; }
-#line 2592 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2592 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 138: /* ExprList: ExprList COMMA Expr  */
 #line 600 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (ExprDef *)AppendStmt(&(yyvsp[-2].expr)->common,&(yyvsp[0].expr)->common); }
-#line 2598 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2598 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 139: /* ExprList: Expr  */
 #line 602 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2604 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2604 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 140: /* Expr: Expr DIVIDE Expr  */
 #line 606 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateBinary(OpDivide,(yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2610 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2610 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 141: /* Expr: Expr PLUS Expr  */
 #line 608 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateBinary(OpAdd,(yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2616 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2616 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 142: /* Expr: Expr MINUS Expr  */
 #line 610 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateBinary(OpSubtract,(yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2622 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2622 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 143: /* Expr: Expr TIMES Expr  */
 #line 612 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateBinary(OpMultiply,(yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2628 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2628 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 144: /* Expr: Lhs EQUALS Expr  */
 #line 614 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateBinary(OpAssign,(yyvsp[-2].expr),(yyvsp[0].expr)); }
-#line 2634 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2634 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 145: /* Expr: Term  */
 #line 616 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2640 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2640 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 146: /* Term: MINUS Term  */
 #line 620 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateUnary(OpNegate,(yyvsp[0].expr)->type,(yyvsp[0].expr)); }
-#line 2646 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2646 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 147: /* Term: PLUS Term  */
 #line 622 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateUnary(OpUnaryPlus,(yyvsp[0].expr)->type,(yyvsp[0].expr)); }
-#line 2652 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2652 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 148: /* Term: EXCLAM Term  */
 #line 624 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateUnary(OpNot,TypeBoolean,(yyvsp[0].expr)); }
-#line 2658 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2658 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 149: /* Term: INVERT Term  */
 #line 626 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ExprCreateUnary(OpInvert,(yyvsp[0].expr)->type,(yyvsp[0].expr)); }
-#line 2664 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2664 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 150: /* Term: Lhs  */
 #line 628 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2670 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2670 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 151: /* Term: FieldSpec OPAREN OptExprList CPAREN  */
 #line 630 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ActionCreate((yyvsp[-3].sval),(yyvsp[-1].expr)); }
-#line 2676 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2676 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 152: /* Term: Actions  */
 #line 632 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2682 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2682 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 153: /* Term: Terminal  */
 #line 634 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2688 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2688 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 154: /* Term: OPAREN Expr CPAREN  */
 #line 636 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[-1].expr); }
-#line 2694 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2694 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 155: /* StrictActionList: StrictActionList COMMA Action  */
 #line 641 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (ExprDef *)AppendStmt(&(yyvsp[-2].expr)->common,&(yyvsp[0].expr)->common); }
-#line 2700 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2700 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 156: /* StrictActionList: Action  */
 #line 643 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2706 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2706 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 157: /* ActionList: ActionList COMMA Action  */
 #line 648 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (ExprDef *)AppendStmt(&(yyvsp[-2].expr)->common,&(yyvsp[0].expr)->common); }
-#line 2712 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2712 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 158: /* ActionList: ActionList COMMA Actions  */
 #line 650 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (ExprDef *)AppendStmt(&(yyvsp[-2].expr)->common,&(yyvsp[0].expr)->common); }
-#line 2718 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2718 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 159: /* ActionList: Action  */
 #line 652 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2724 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2724 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 160: /* ActionList: Actions  */
 #line 654 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2730 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2730 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 161: /* Action: FieldSpec OPAREN OptExprList CPAREN  */
 #line 658 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= ActionCreate((yyvsp[-3].sval),(yyvsp[-1].expr)); }
-#line 2736 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2736 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 162: /* Actions: OBRACE StrictActionList CBRACE  */
@@ -2747,7 +2747,7 @@ yyreduce:
 			        NULL
 			    );
 			}
-#line 2751 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2751 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 163: /* Lhs: FieldSpec  */
@@ -2758,7 +2758,7 @@ yyreduce:
 			    expr->value.str= (yyvsp[0].sval);
 			    (yyval.expr)= expr;
 			}
-#line 2762 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2762 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 164: /* Lhs: FieldSpec DOT FieldSpec  */
@@ -2770,7 +2770,7 @@ yyreduce:
 			    expr->value.field.field= (yyvsp[0].sval);
 			    (yyval.expr)= expr;
 			}
-#line 2774 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2774 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 165: /* Lhs: FieldSpec OBRACKET Expr CBRACKET  */
@@ -2783,7 +2783,7 @@ yyreduce:
 			    expr->value.array.entry= (yyvsp[-1].expr);
 			    (yyval.expr)= expr;
 			}
-#line 2787 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2787 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 166: /* Lhs: FieldSpec DOT FieldSpec OBRACKET Expr CBRACKET  */
@@ -2796,7 +2796,7 @@ yyreduce:
 			    expr->value.array.entry= (yyvsp[-1].expr);
 			    (yyval.expr)= expr;
 			}
-#line 2800 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2800 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 167: /* Terminal: String  */
@@ -2807,7 +2807,7 @@ yyreduce:
 			    expr->value.str= (yyvsp[0].sval);
 			    (yyval.expr)= expr;
 			}
-#line 2811 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2811 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 168: /* Terminal: Integer  */
@@ -2818,7 +2818,7 @@ yyreduce:
 			    expr->value.ival= (yyvsp[0].ival);
 			    (yyval.expr)= expr;
 			}
-#line 2822 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2822 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 169: /* Terminal: Float  */
@@ -2829,7 +2829,7 @@ yyreduce:
 			    expr->value.ival= (yyvsp[0].ival);
 			    (yyval.expr)= expr;
 			}
-#line 2833 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2833 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 170: /* Terminal: KeyName  */
@@ -2842,67 +2842,67 @@ yyreduce:
 			    free((yyvsp[0].str));
 			    (yyval.expr)= expr;
 			}
-#line 2846 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2846 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 171: /* OptKeySymList: KeySymList  */
 #line 746 "xkbcomp/xkbparse.y"
                                                         { (yyval.expr)= (yyvsp[0].expr); }
-#line 2852 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2852 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 172: /* OptKeySymList: %empty  */
 #line 747 "xkbcomp/xkbparse.y"
                                                         { (yyval.expr)= NULL; }
-#line 2858 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2858 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 173: /* StrictKeySymList: StrictKeySymList COMMA KeySym  */
 #line 752 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= AppendKeysymList((yyvsp[-2].expr),(yyvsp[0].str)); }
-#line 2864 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2864 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 174: /* StrictKeySymList: KeySym  */
 #line 754 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= CreateKeysymList((yyvsp[0].str)); }
-#line 2870 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2870 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 175: /* KeySymList: KeySymList COMMA KeySym  */
 #line 759 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= AppendKeysymList((yyvsp[-2].expr),(yyvsp[0].str)); }
-#line 2876 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2876 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 176: /* KeySymList: KeySymList COMMA KeySyms  */
 #line 761 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= AppendKeysymList((yyvsp[-2].expr),(yyvsp[0].str)); }
-#line 2882 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2882 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 177: /* KeySymList: KeySym  */
 #line 763 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= CreateKeysymList((yyvsp[0].str)); }
-#line 2888 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2888 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 178: /* KeySymList: KeySyms  */
 #line 765 "xkbcomp/xkbparse.y"
                         { (yyval.expr)= CreateKeysymList((yyvsp[0].str)); }
-#line 2894 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2894 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 179: /* KeySym: IDENT  */
 #line 768 "xkbcomp/xkbparse.y"
                                         { (yyval.str)= strdup(scanBuf); }
-#line 2900 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2900 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 180: /* KeySym: SECTION  */
 #line 769 "xkbcomp/xkbparse.y"
                                         { (yyval.str)= strdup("section"); }
-#line 2906 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2906 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 181: /* KeySym: Integer  */
@@ -2911,7 +2911,7 @@ yyreduce:
 			    if ((yyvsp[0].ival)<10)	{ (yyval.str)= malloc(2); (yyval.str)[0]= '0' + (yyvsp[0].ival); (yyval.str)[1]= '\0'; }
 			    else	{ (yyval.str)= malloc(19); snprintf((yyval.str), 19, "0x%x", (yyvsp[0].ival)); }
 			}
-#line 2915 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2915 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 182: /* KeySyms: OBRACE StrictKeySymList CBRACE  */
@@ -2923,89 +2923,89 @@ yyreduce:
 			    free((yyvsp[-1].expr));
 			    (yyval.str)= strdup("NoSymbol");
 			}
-#line 2927 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2927 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 183: /* SignedNumber: MINUS Number  */
 #line 792 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= -(yyvsp[0].ival); }
-#line 2933 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2933 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 184: /* SignedNumber: Number  */
 #line 793 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= (yyvsp[0].ival); }
-#line 2939 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2939 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 185: /* Number: FLOAT  */
 #line 796 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= scanInt; }
-#line 2945 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2945 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 186: /* Number: INTEGER  */
 #line 797 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= scanInt*XkbGeomPtsPerMM; }
-#line 2951 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2951 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 187: /* Float: FLOAT  */
 #line 800 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= scanInt; }
-#line 2957 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2957 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 188: /* Integer: INTEGER  */
 #line 803 "xkbcomp/xkbparse.y"
                                         { (yyval.ival)= scanInt; }
-#line 2963 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2963 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 189: /* KeyName: KEYNAME  */
 #line 806 "xkbcomp/xkbparse.y"
                                         { (yyval.str)= strdup(scanBuf); }
-#line 2969 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2969 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 190: /* Ident: IDENT  */
 #line 809 "xkbcomp/xkbparse.y"
                                 { (yyval.sval)= XkbInternAtom(NULL,scanBuf,False); }
-#line 2975 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2975 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 191: /* Ident: DEFAULT  */
 #line 810 "xkbcomp/xkbparse.y"
                                 { (yyval.sval)= XkbInternAtom(NULL,"default",False); }
-#line 2981 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2981 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 192: /* String: STRING  */
 #line 813 "xkbcomp/xkbparse.y"
                                 { (yyval.sval)= XkbInternAtom(NULL,scanBuf,False); }
-#line 2987 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2987 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 193: /* OptMapName: MapName  */
 #line 816 "xkbcomp/xkbparse.y"
                                 { (yyval.str)= (yyvsp[0].str); }
-#line 2993 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2993 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 194: /* OptMapName: %empty  */
 #line 817 "xkbcomp/xkbparse.y"
                                 { (yyval.str)= NULL; }
-#line 2999 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 2999 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
   case 195: /* MapName: STRING  */
 #line 820 "xkbcomp/xkbparse.y"
                                 { (yyval.str)= strdup(scanBuf); }
-#line 3005 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 3005 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
     break;
 
 
-#line 3009 "/mnt/g/wangpan/ClaudeCode/claude_x11/native/xserver/generated/xkbparse.c"
+#line 3009 "/mnt/g/wangpan/ZaiCode/claude_x11/native/xserver/generated/xkbparse.c"
 
       default: break;
     }

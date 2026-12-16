@@ -87,7 +87,7 @@ class UpdateManager internal constructor(private val context: Context, private v
     private val accelerationSettings = GitHubAccelerationSettings(appContext)
     private val apkDownloader = UpdateApkDownloader(
         client.newBuilder().readTimeout(30, TimeUnit.SECONDS).retryOnConnectionFailure(false).build(),
-        "ClaudeCode/${currentVersionCode()} AndroidUpdateClient",
+        "ZaiCode/${currentVersionCode()} AndroidUpdateClient",
     )
 
     init {
@@ -272,7 +272,7 @@ class UpdateManager internal constructor(private val context: Context, private v
         require(info.apkUrl.startsWith("https://") || info.apkUrl.startsWith("http://")) { "安装包下载地址无效" }
         val version = info.versionName.ifBlank { info.versionCode.toString() }.replace(Regex("[^A-Za-z0-9._-]"), "_")
         val directory = requireNotNull(apkStorage.downloadDirectory) { "外部应用文件目录不可用，无法保存更新安装包" }
-        val output = File(directory, "ClaudeCode-$version.apk")
+        val output = File(directory, "ZaiCode-$version.apk")
         val downloaded = DownloadedUpdate(output, info.versionName, info.versionCode, info.apkSha256)
         synchronized(UpdateDownloadFiles.lock) {
             pendingDownload()?.takeIf { it.matches(info) }?.let { return@runCatching it.file }
@@ -476,7 +476,7 @@ class UpdateManager internal constructor(private val context: Context, private v
         val request = Request.Builder()
             .url(url)
             .header("Accept", "application/json")
-            .header("User-Agent", "ClaudeCode/${currentVersionCode()} AndroidUpdateClient")
+            .header("User-Agent", "ZaiCode/${currentVersionCode()} AndroidUpdateClient")
             .get()
             .build()
         client.newCall(request).execute().use { response ->

@@ -210,7 +210,7 @@ class DownloadTaskManager private constructor(
 
     private fun fallbackDownloadPath(path: String): String {
         val clean = path.replace('\\', '/').trim().trimStart('/').ifBlank { "download.bin" }
-        return "Download/ClaudeCode/$clean"
+        return "Download/ZaiCode/$clean"
     }
 
     private fun updateTask(task: DownloadTask) {

@@ -23,7 +23,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Claude Code"
+rootProject.name = "Zai Code"
 include(":app")
 include(":claude_x11")
 include(":jlatexmath")

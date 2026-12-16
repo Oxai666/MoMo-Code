@@ -1,21 +1,21 @@
-# PRoot (Claude Code fork)
+# PRoot (Zai Code fork)
 
 [![Travis build status](https://travis-ci.org/termux/proot.svg?branch=master)](https://travis-ci.org/termux/proot)
 
-This repository is a fork of [termux/proot](https://github.com/termux/proot) adapted for Claude Code. See [README-zh-cn.md](README-zh-cn.md) for the Chinese version.
+This repository is a fork of [termux/proot](https://github.com/termux/proot) adapted for Zai Code. See [README-zh-cn.md](README-zh-cn.md) for the Chinese version.
 
 ## Branches
 
 - `master` — kept fully in sync with upstream `termux/proot` master, with no local modifications.
-- `main` — holds the adaptations made for Claude Code.
+- `main` — holds the adaptations made for Zai Code.
 
-## Adaptations for Claude Code
+## Adaptations for Zai Code
 
-Claude Code first integrated PRoot functionality in version 3.7.0 using the
+Zai Code first integrated PRoot functionality in version 3.7.0 using the
 prebuilt binaries published by [RikkaHub](https://github.com/rikkahub). To
 eliminate the uncertainty of depending on a third-party build, starting with
-version 3.7.1 Claude Code switched to a self-built PRoot library. The RikkaHub
-prebuilt binaries are retained as a backup in the Claude Code source repository
+version 3.7.1 Zai Code switched to a self-built PRoot library. The RikkaHub
+prebuilt binaries are retained as a backup in the Zai Code source repository
 so that a rollback remains possible, but they are no longer packaged into the
 APK.
 

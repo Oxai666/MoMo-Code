@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ClaudeCode.Splash.Default" parent="Theme.ClaudeCode" />
-    <style name="Theme.ClaudeCode.Splash.Angel" parent="Theme.ClaudeCode" />
+    <style name="Theme.ZaiCode.Splash.Default" parent="Theme.ZaiCode" />
 </resources>

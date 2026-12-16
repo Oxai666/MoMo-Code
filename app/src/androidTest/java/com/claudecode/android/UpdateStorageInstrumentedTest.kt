@@ -175,7 +175,7 @@ class UpdateStorageInstrumentedTest {
     }
 
     @Test fun removesInstalledAndOrphanedOldPackagesOnNextStartup() = withContext { context, manager ->
-        val installed = File(context.external, "ClaudeCode-old.apk").apply { writeBytes(apkBytes()) }
+        val installed = File(context.external, "ZaiCode-old.apk").apply { writeBytes(apkBytes()) }
         val orphan = File(context.filesDir, "updates/archive/old.apk.part").apply { parentFile.mkdirs(); writeText("partial") }
         pending(context, installed, manager.currentVersionCode())
         assertNull(manager.pendingDownloadedApk())
@@ -184,7 +184,7 @@ class UpdateStorageInstrumentedTest {
     }
 
     @Test fun aNewerReleaseInvalidatesTheSavedPackageAcrossChannels() = withContext { context, manager ->
-        val file = File(context.external, "ClaudeCode-99.0.apk").apply { writeBytes(apkBytes()) }
+        val file = File(context.external, "ZaiCode-99.0.apk").apply { writeBytes(apkBytes()) }
         pending(context, file, manager.currentVersionCode() + 1)
         val same = AppUpdateInfo("99.0", 0L, "https://example.com/update.apk", "", "", "", "", false)
         manager.saveLatestAvailableUpdate(same)
@@ -195,7 +195,7 @@ class UpdateStorageInstrumentedTest {
     }
 
     @Test fun invalidPackageIsClearedWhenTheUserRequestsInstallation() = withContext { context, manager ->
-        val file = File(context.external, "ClaudeCode-99.0.apk").apply { writeBytes(apkBytes()) }
+        val file = File(context.external, "ZaiCode-99.0.apk").apply { writeBytes(apkBytes()) }
         pending(context, file, manager.currentVersionCode() + 1)
         assertEquals(file, manager.pendingDownloadedApk())
         assertTrue(manager.verifyPendingApk(file).isFailure)
@@ -259,7 +259,7 @@ class UpdateStorageInstrumentedTest {
     }
 
     @Test fun neverDeletesPendingPathOutsideManagedDownloads() = withContext { context, manager ->
-        val userApk = File(context.root, "user/ClaudeCode-user.apk").apply { parentFile.mkdirs(); writeBytes(apkBytes()) }
+        val userApk = File(context.root, "user/ZaiCode-user.apk").apply { parentFile.mkdirs(); writeBytes(apkBytes()) }
         pending(context, userApk, manager.currentVersionCode() + 1)
         assertNull(manager.pendingDownloadedApk())
         assertTrue(userApk.exists())
@@ -273,7 +273,7 @@ class UpdateStorageInstrumentedTest {
     }
 
     @Test fun refreshesOldUniversalSelectionCacheWithoutDeletingPendingInstaller() = withContext { context, manager ->
-        val file = File(context.external, "ClaudeCode-99.apk").apply { writeBytes(apkBytes()) }
+        val file = File(context.external, "ZaiCode-99.apk").apply { writeBytes(apkBytes()) }
         pending(context, file, manager.currentVersionCode() + 1)
         for (policy in listOf(0, 1)) {
             context.getSharedPreferences("claude_update_state", Context.MODE_PRIVATE).edit()

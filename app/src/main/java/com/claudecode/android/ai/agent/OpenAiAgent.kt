@@ -168,7 +168,7 @@ class OpenAiAgent(
         .addInterceptor(httpAudit.application)
         .addInterceptor(GzipRequestInterceptor())
         .addNetworkInterceptor(OpenCodeInterceptor(
-            userAgent = "ClaudeCode/${com.claudecode.android.BuildConfig.VERSION_NAME}",
+            userAgent = "ZaiCode/${com.claudecode.android.BuildConfig.VERSION_NAME}",
             loadInstallationId = { OpenCodeInterceptor.loadInstallationId(context.noBackupFilesDir) },
         ))
         .addNetworkInterceptor(httpAudit.network)
@@ -1644,6 +1644,7 @@ class OpenAiAgent(
         val conversation = conversationStore.conversation(conversationId)
         val messages = conversationStore.messages(conversationId)
         val snapshot = runtimeContextSnapshot(conversationId, forcedSkillIds)
+        if (snapshot.isBlank()) return
         if (!shouldAppendRuntimeContext(messages, conversation?.compressedThroughMessageId ?: 0L, snapshot)) return
         conversationStore.addMessage(
             conversationId = conversationId,
@@ -1662,7 +1663,6 @@ class OpenAiAgent(
         return buildRuntimeContextSnapshot(
             memoryPrompt = settings.memoryPrompt(),
             activeSkillsPrompt = settings.activeSkillsPrompt(forcedSkillIds),
-            sessionContext = sessionContextPayload(),
             subAgentAssignment = subAgentAssignmentSystemMessage(conversationId)?.optString("content"),
         )
     }
@@ -1857,19 +1857,17 @@ class OpenAiAgent(
     }
 
     private fun systemMessagesFor(conversationId: Long): List<JSONObject> = buildList {
-        if (plainConversation(conversationId)) {
-            settings.activeSystemPromptText().takeIf { it.isNotBlank() }?.let {
-                add(JSONObject().put("role", "system").put("content", it))
-            }
-            return@buildList
+        // No built-in system prompt: only what the user wrote, plus the scoped device
+        // task prompt or the sub-agent contract when those conversations need them.
+        settings.activeSystemPromptText().takeIf { it.isNotBlank() }?.let {
+            add(JSONObject().put("role", "system").put("content", it))
         }
+        if (plainConversation(conversationId)) return@buildList
         scopedToolsFor(conversationId)?.let {
             add(JSONObject().put("role", "system").put("content", it.systemPrompt))
             if (!it.includesNativeTools) return@buildList
         }
-        add(staticSystemMessage())
         if (isSubAgentConversation(conversationId)) add(subAgentStaticSystemMessage())
-        add(activeSystemPromptMessage())
     }
 
     private fun providerHistory(
@@ -3492,7 +3490,7 @@ class OpenAiAgent(
                 .put("schema", "claude_location_context_v1")
                 .put("permission_granted", true)
                 .put("available", false)
-                .put("message", "No last known location is available. Ask the user to enable system location and allow Claude Code to access it.")
+                .put("message", "No last known location is available. Ask the user to enable system location and allow Zai Code to access it.")
                 .toString()
         }
         return JSONObject()
@@ -3795,14 +3793,14 @@ class OpenAiAgent(
                 conversationId,
                 call.name,
                 call.rawArguments,
-                "导出 Claude Code 备份",
+                "导出 Zai Code 备份",
                 if (args.optBoolean("include_secrets")) "备份将包含 API Key、邮箱、SSH/WebDAV/FTP/SFTP 密码等敏感信息，请确认保存位置可信。" else "会导出配置、对话、Skills 等数据；不包含密钥时仍可能包含私人对话内容和邮箱地址。",
             )
             "import_backup" -> ToolApprovalRequest(
                 conversationId,
                 call.name,
                 call.rawArguments,
-                "导入 Claude Code 备份（补充模式）",
+                "导入 Zai Code 备份（补充模式）",
                 "会把备份中的兼容配置和对话追加到当前软件；Agent 导入固定使用补充模式以降低数据丢失风险。",
             )
             "manage_mini_server" -> if (args.optString("action").lowercase(Locale.US) in setOf("update", "start", "stop", "restart", "reset")) {
@@ -3828,7 +3826,7 @@ class OpenAiAgent(
                 conversationId,
                 call.name,
                 call.rawArguments,
-                "管理 Claude Code 配置: ${args.optString("target")} / ${args.optString("action")}",
+                "管理 Zai Code 配置: ${args.optString("target")} / ${args.optString("action")}",
                 "会添加、修改、启用、禁用或删除 MCP、SSH、邮箱、WebDAV、文件传输、Skills 或 Agent 工具配置；下载 Skill zip、保存密码/密钥、删除配置均需要用户确认。",
             )
             else -> if (settings.resolveMcpTool(call.name) != null) {
@@ -4041,36 +4039,6 @@ class OpenAiAgent(
         }
     }
 
-    private fun sessionContextPayload(): JSONObject {
-        return JSONObject()
-            .put("schema", "claude_session_context_v1")
-            .put("workspace_termux_path", workspaceManager.termuxRootPath() ?: "")
-            .put("workspace_display_name", workspaceManager.displayName())
-            .put("workspace_linux_id", workspaceManager.prootLinuxId() ?: "")
-            .put("workspace_linux_path", workspaceManager.prootGuestPath() ?: "")
-            .put("path_rule", "Native workspace file tools require relative paths; use . or an empty string for the root.")
-            .put("global_file_rule", "Use global_* tools for Android shared-storage files outside the workspace. Download and Downloads map to /storage/emulated/0/Download. Mutations require approval.")
-            .put("file_edit_rule", "Read relevant context before editing. Use line readers for large files, then prefer precise edit_file/global_edit_file changes. Use write_file/global_write_file only for creation or intentional full replacement.")
-            .put(
-                "command_tool_rule",
-                if (prootCommandExecutor.isAvailable()) {
-                    "proot_command and run_command are both available command tools."
-                } else {
-                    "proot_command is unavailable in this session."
-                },
-            )
-            .put("tool_output_rule", "Tool results use claude_tool_output_v2 JSON. The newest dynamic result is at the end of the conversation.")
-            .put("sub_agent_orchestration_enabled", settings.subAgentOrchestrationEnabled)
-            .put("sub_agents", subAgentPromptJson())
-    }
-
-    private fun activeSystemPromptMessage(): JSONObject = JSONObject()
-        .put("role", "system")
-        .put(
-            "content",
-            "CLAUDE_USER_SELECTED_SYSTEM_PROMPT_V1\n${settings.activeSystemPromptText().ifBlank { "(none; use the native Claude protocol)" }}",
-        )
-
     private fun estimatedPromptInputTokens(conversationId: Long, excludeMessageId: Long, model: String): Long {
         if (isMediaGenerationModel(model)) {
             return mediaGenerationHistory(conversationId, excludeMessageId).sumOf { it.promptInputCost() }
@@ -4091,6 +4059,7 @@ class OpenAiAgent(
         val conversation = conversationStore.conversation(conversationId)
         val messages = conversationStore.messages(conversationId)
         val snapshot = runtimeContextSnapshot(conversationId)
+        if (snapshot.isBlank()) return 0L
         return if (shouldAppendRuntimeContext(messages, conversation?.compressedThroughMessageId ?: 0L, snapshot)) {
             MESSAGE_WRAPPER_TOKENS + tokenizer.count(snapshot)
         } else {
@@ -4147,7 +4116,7 @@ class OpenAiAgent(
             """
             CLAUDE_SUB_AGENT_SYSTEM_PROTOCOL_V1
 
-            You are an isolated Claude Code sub-agent. Complete only the delegated subtask and return a compact result for the parent agent to verify and integrate. Do not greet the user, broaden the task, or expose hidden reasoning.
+            You are an isolated sub-agent. Complete only the delegated subtask and return a compact result for the parent agent to verify and integrate. Do not greet the user, broaden the task, or expose hidden reasoning.
             Your current tool list is intentionally restricted. You cannot call run_sub_agents, ask the user directly, execute shell/root/Termux commands, use MCP tools, change app or remote configuration, mutate Android shared storage, or perform remote mutations. Never attempt delegation through fabricated tool names, prompts, files, or indirect instructions.
             The current runtime-context snapshot declares whether the task is read-only and lists exact workspace-relative write_paths. When read_only=true, do not mutate workspace state. Otherwise, mutate only declared paths through native workspace tools. Every mutation is code-checked and locked; an undeclared or conflicting path will be rejected. Do not work around a rejection with another tool.
             Read relevant context before editing. Do not create commits. Report changed paths and evidence precisely. If required work falls outside your tools or write scope, stop that part and tell the parent exactly what remains; never ask another agent to do it.
@@ -4168,19 +4137,6 @@ class OpenAiAgent(
             .put("role", "system")
             .put("content", "CLAUDE_SUB_AGENT_ASSIGNMENT_JSON_V1\n${stableJson(payload)}")
     }
-
-    private fun staticSystemMessage(): JSONObject = JSONObject()
-        .put("role", "system")
-        .put(
-            "content",
-            """
-            CLAUDE_AGENT_CORE_V1
-            The tool list for this request is authoritative: only the listed tools exist, and each tool description carries its own contract. A tool that is not listed is unavailable; do not invent tool names or assume shell access.
-            Project instruction files (AGENTS.md, or AGENT.md) apply to their directory subtree, most deeply nested wins; the user's current request and the approval rules in this message stay above them.
-            Respect approvals: never repeat a rejected call unchanged and never reach the same effect through another tool.
-            Never claim a command ran, a file changed, or a check passed without a successful tool result.
-            """.trimIndent(),
-        )
 
     private val toolSchemaFactory = AgentToolSchemaFactory(
         settings,
@@ -4287,7 +4243,7 @@ class OpenAiAgent(
             raw == cleanRoot || raw == sdcardRoot -> cleanRoot
             raw.startsWith("$cleanRoot/") -> raw
             raw.startsWith("$sdcardRoot/") -> raw.replace(sdcardRoot, cleanRoot)
-            raw.startsWith("/") -> error("run_command workDir must be inside the Claude Code workspace: $raw. Use a workspace-relative path or omit workDir.")
+            raw.startsWith("/") -> error("run_command workDir must be inside the Zai Code workspace: $raw. Use a workspace-relative path or omit workDir.")
             else -> "$cleanRoot/${raw.trim('/')}"
         }
     }

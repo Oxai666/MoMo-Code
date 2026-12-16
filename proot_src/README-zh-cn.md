@@ -1,17 +1,17 @@
-# PRoot（Claude Code 适配版）
+# PRoot（Zai Code 适配版）
 
 [![Travis build status](https://travis-ci.org/termux/proot.svg?branch=master)](https://travis-ci.org/termux/proot)
 
-本仓库是 [termux/proot](https://github.com/termux/proot) 的分支，针对 Claude Code 进行了适配。英文版本见 [README.md](README.md)。
+本仓库是 [termux/proot](https://github.com/termux/proot) 的分支，针对 Zai Code 进行了适配。英文版本见 [README.md](README.md)。
 
 ## 分支说明
 
 - `master` — 与上游 `termux/proot` master 保持完全同步，不含任何本地修改。
-- `main` — 保存针对 Claude Code 适配修改后的内容。
+- `main` — 保存针对 Zai Code 适配修改后的内容。
 
-## 针对 Claude Code 的适配
+## 针对 Zai Code 的适配
 
-Claude Code 最早在 3.7.0 版本使用 proot 功能时，采用的是 [RikkaHub](https://github.com/rikkahub) 的预编译库。为了排除依赖上游预编译产物可能带来的不确定性问题，从 3.7.1 版本开始改为使用自编译库。为确保出现问题时不至于无法回滚，预编译库仍作为备份保留在 Claude Code 的源代码仓库中，但构建时不再被打包进 APK。
+Zai Code 最早在 3.7.0 版本使用 proot 功能时，采用的是 [RikkaHub](https://github.com/rikkahub) 的预编译库。为了排除依赖上游预编译产物可能带来的不确定性问题，从 3.7.1 版本开始改为使用自编译库。为确保出现问题时不至于无法回滚，预编译库仍作为备份保留在 Zai Code 的源代码仓库中，但构建时不再被打包进 APK。
 
 仓库附带的 `talloc-2.5.0` 并不属于本次适配的修改内容。talloc 2.5.0 以 LGPLv3 协议分发（见 `talloc-2.5.0/LICENSE`），之所以把它放进仓库，是为了编译时能直接使用经过测试的 `talloc.h` 头文件，无需在构建时额外获取源码。
 

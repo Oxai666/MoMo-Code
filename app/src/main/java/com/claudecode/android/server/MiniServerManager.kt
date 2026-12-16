@@ -334,7 +334,7 @@ class MiniServerManager(
                         401,
                         "Unauthorized",
                         "需要密码认证。",
-                        extraHeaders = mapOf("WWW-Authenticate" to "Basic realm=\"Claude Code\""),
+                        extraHeaders = mapOf("WWW-Authenticate" to "Basic realm=\"Zai Code\""),
                     )
                     logRequest("warn", 401, "认证失败或未提供密码")
                     return
@@ -525,7 +525,7 @@ class MiniServerManager(
     private fun sendDirectoryListing(output: OutputStream, relativePath: String, directory: DocumentFile) {
         val base = "/" + relativePath.trim('/').let { if (it.isBlank()) "" else "$it/" }
         val html = buildString {
-            append("<!doctype html><meta charset=\"utf-8\"><title>Claude Code</title>")
+            append("<!doctype html><meta charset=\"utf-8\"><title>Zai Code</title>")
             append("<style>body{font-family:sans-serif;padding:24px;line-height:1.8}a{display:block;color:#6750a4}</style>")
             append("<h1>Index of $base</h1>")
             directory.listFiles().sortedBy { it.name.orEmpty().lowercase(Locale.US) }.forEach { child ->

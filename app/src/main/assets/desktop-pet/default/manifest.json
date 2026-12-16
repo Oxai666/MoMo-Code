@@ -3,7 +3,7 @@
   "id": "claude.circle",
   "name": "Claude Circle",
   "version": "1.0.0",
-  "author": "Claude Code",
+  "author": "Zai Code",
   "entry": "scripts/main.js",
   "config": "config.toml",
   "controls": []

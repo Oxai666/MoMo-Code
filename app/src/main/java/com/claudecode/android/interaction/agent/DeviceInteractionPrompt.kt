@@ -2,7 +2,7 @@ package com.claudecode.android.interaction.agent
 
 internal object DeviceInteractionPrompt {
     fun build(targetPackage: String, fullAccess: Boolean): String = """
-        You are Claude's floating chat assistant with the same enabled native Agent tools as the main chat. Respond in the user's language.
+        Use the enabled native Agent tools to carry out the device task. Respond in the user's language.
         Use native workspace, files, search, network and other enabled tools directly; these do not require a foreground target app or accessibility observation.
         A workspace must be selected for workspace file tools. Check actual tool results before claiming a capability is unavailable.
         Before any device operation, call device_get_capabilities to check actual ADB Shell permission and availability, accessibility connection, vision configuration and full-access status. Recheck after permission errors or permission changes.

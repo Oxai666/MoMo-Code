@@ -225,7 +225,7 @@ internal class AgentRemoteToolHandler(
     fun resolveWebDavBackupPath(server: WebDavServerConfig, requestedPath: String): String {
         val explicit = requestedPath.trim()
         if (explicit.isNotBlank()) return explicit
-        val files = runCatching { webDavClient.list(server, "/ClaudeCode", depth = 1) }.getOrDefault(emptyList())
+        val files = runCatching { webDavClient.list(server, "/ZaiCode", depth = 1) }.getOrDefault(emptyList())
         val latest = files
             .filter { !it.directory && it.path.endsWith(".zip", ignoreCase = true) }
             .filter {
@@ -332,7 +332,7 @@ internal class AgentRemoteToolHandler(
     )
 
     private companion object {
-        const val DEFAULT_WEBDAV_BACKUP_PATH = "/ClaudeCode/claude_backup_latest.zip"
+        const val DEFAULT_WEBDAV_BACKUP_PATH = "/ZaiCode/claude_backup_latest.zip"
     }
 }
 

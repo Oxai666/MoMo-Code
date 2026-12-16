@@ -1004,7 +1004,7 @@ class AppSettings(context: Context) {
 
     // Account sessions are device-local and deliberately excluded from all exports/backups.
     internal val chatGptAccount: ChatGptAccountClient by lazy {
-        ChatGptAccountClient(EncryptedAccountStore(appContext, "chatgpt", "claude_chatgpt_sessions_v1", "ClaudeCode.ChatGPT.v1"))
+        ChatGptAccountClient(EncryptedAccountStore(appContext, "chatgpt", "claude_chatgpt_sessions_v1", "ZaiCode.ChatGPT.v1"))
     }
 
     internal val deepSeekHarnessAccount: DeepSeekHarnessAccountClient
@@ -1210,7 +1210,7 @@ class AppSettings(context: Context) {
                 appendLine("forced_skill_ids=[${forcedIds.joinToString(",") { "\"${escapeSkillJson(it)}\"" }}]")
                 appendLine("The user explicitly selected forced_skill_ids for this request. You must inspect each forced Skill with list_skill_files/read_skill_file, starting from SKILL.md, and apply relevant instructions unless impossible. If a forced Skill cannot be applied, briefly explain why.")
             } else {
-                appendLine("Use Skills as optional capability references only. First judge relevance from name/description. If a Skill seems useful, call list_skill_files/read_skill_file to inspect SKILL.md and required files. Do not load every Skill blindly. Some Skills may assume desktop/cloud tools unavailable on Android/Termux; adapt them to Claude Code's Android environment and current tool limits.")
+                appendLine("Use Skills as optional capability references only. First judge relevance from name/description. If a Skill seems useful, call list_skill_files/read_skill_file to inspect SKILL.md and required files. Do not load every Skill blindly. Some Skills may assume desktop/cloud tools unavailable on Android/Termux; adapt them to Zai Code's Android environment and current tool limits.")
             }
         }
     }
@@ -2204,7 +2204,7 @@ class AppSettings(context: Context) {
                     url = item.optString("url"),
                     username = item.optString("username"),
                     password = item.optString("password"),
-                    userAgent = item.optString("userAgent").ifBlank { "ClaudeCode/1.0" },
+                    userAgent = item.optString("userAgent").ifBlank { "ZaiCode/1.0" },
                     initialPath = item.optString("initialPath").ifBlank { "/" },
                     note = item.optString("note"),
                     trustAllCertificates = item.optBoolean("trustAllCertificates", false),
@@ -2578,7 +2578,7 @@ class AppSettings(context: Context) {
         const val DEFAULT_MINI_SERVER_HOST = "127.0.0.1"
         const val DEFAULT_MINI_SERVER_PORT = 8787
         const val DEFAULT_MINI_SERVER_USERNAME = "claude"
-        const val DEFAULT_MINI_SERVER_MDNS_NAME = "Claude Code"
+        const val DEFAULT_MINI_SERVER_MDNS_NAME = "Zai Code"
         const val REASONING_AUTO = "auto"
         const val REASONING_LOW = "low"
         const val REASONING_MEDIUM = "medium"

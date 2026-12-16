@@ -58,7 +58,7 @@ class AppDrawerSectionScreenshotTest {
         var functionsExpanded by mutableStateOf(true)
         var historyExpanded by mutableStateOf(true)
         compose.setContent {
-            ClaudeCodeTheme(
+            ZaiCodeTheme(
                 darkMode = false,
                 dynamicColor = false,
                 fontScale = 1f,

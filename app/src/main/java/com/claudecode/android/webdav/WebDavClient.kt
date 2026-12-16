@@ -177,7 +177,7 @@ class WebDavClient {
 
     private fun headers(server: WebDavServerConfig): Headers {
         val builder = Headers.Builder()
-            .add("User-Agent", server.userAgent.ifBlank { "ClaudeCode/1.0" })
+            .add("User-Agent", server.userAgent.ifBlank { "ZaiCode/1.0" })
         if (server.username.isNotBlank() || server.password.isNotBlank()) {
             val token = Base64.encodeToString("${server.username}:${server.password}".toByteArray(), Base64.NO_WRAP)
             builder.add("Authorization", "Basic $token")

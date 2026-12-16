@@ -175,7 +175,7 @@ internal class DeepSeekHarnessAccountClient(
         return request.newBuilder().removeHeader("Authorization").removeHeader("x-api-key")
             .removeHeader("x-goog-api-key").removeHeader("Cookie")
             .header(DeepSeekHarnessProtocol.TOKEN_HEADER, current.token)
-            .header("User-Agent", "ClaudeCode/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "ZaiCode/${BuildConfig.VERSION_NAME}")
             .apply {
                 if (request.method == "POST") {
                     header("anthropic-version", "2023-06-01")
@@ -298,7 +298,7 @@ internal class DeepSeekHarnessAccountClient(
                 val app = context.applicationContext
                 val notifications = DeepSeekHarnessBalanceNotifications(app)
                 DeepSeekHarnessAccountClient(
-                    EncryptedAccountStore(app, "deepseek-harness", "claude_deepseek_harness_v1", "ClaudeCode.DeepSeekHarness.v1"),
+                    EncryptedAccountStore(app, "deepseek-harness", "claude_deepseek_harness_v1", "ZaiCode.DeepSeekHarness.v1"),
                     DeepSeekHarnessHttp(OkHttpClient(), BuildConfig.VERSION_NAME) {
                         AppSettings(app).languageMode.takeUnless { it == AppSettings.LANGUAGE_SYSTEM }
                             ?: Locale.getDefault().toLanguageTag()

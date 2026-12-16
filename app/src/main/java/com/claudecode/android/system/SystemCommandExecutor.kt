@@ -107,7 +107,7 @@ class SystemCommandExecutor(
             )
         }
         if (!hasShellPermission()) {
-            return@withContext unavailable("shell", "尚未授予 Claude Code 的 Shizuku 权限。")
+            return@withContext unavailable("shell", "尚未授予 Zai Code 的 Shizuku 权限。")
         }
         runCatching {
             val service = requireShellService()

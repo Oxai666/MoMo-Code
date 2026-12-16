@@ -37,7 +37,7 @@ class ChatGptProtocolTest {
         val second = ChatGptSignInAttempt(first.redirectUri)
         val url = ChatGptProtocol.authorizationUrl(first, "urn:uuid:fixture", null)
         assertEquals("dynamic_agent_client", url.queryParameter("client_id"))
-        assertEquals("Claude Code", url.queryParameter("agent_name_hint"))
+        assertEquals("Zai Code", url.queryParameter("agent_name_hint"))
         assertEquals("urn:uuid:fixture", url.queryParameter("ext_agent_host_id"))
         assertTrue(url.queryParameter("scope")!!.contains("chatgpt.tokens.use.direct"))
         assertEquals(ChatGptProtocol.RESOURCE, url.queryParameter("resource"))

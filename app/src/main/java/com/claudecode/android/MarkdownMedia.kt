@@ -1991,7 +1991,7 @@ internal fun saveBytesToDownloads(context: Context, bytes: ByteArray, displayNam
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, safeName)
             put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/ClaudeCode")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/ZaiCode")
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         val resolver = context.contentResolver
@@ -2001,13 +2001,13 @@ internal fun saveBytesToDownloads(context: Context, bytes: ByteArray, displayNam
             values.clear()
             values.put(MediaStore.MediaColumns.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
-            return uiText(R.string.ui_saved_to) + "Download/ClaudeCode/$safeName"
+            return uiText(R.string.ui_saved_to) + "Download/ZaiCode/$safeName"
         } catch (error: Throwable) {
             resolver.delete(uri, null, null)
             throw error
         }
     }
-    val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "ClaudeCode").apply { mkdirs() }
+    val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "ZaiCode").apply { mkdirs() }
     val file = uniqueFile(dir, safeName)
     FileOutputStream(file).use { it.write(bytes) }
     return uiText(R.string.ui_saved_to) + file.absolutePath

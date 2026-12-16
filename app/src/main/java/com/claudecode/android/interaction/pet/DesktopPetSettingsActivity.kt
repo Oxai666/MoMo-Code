@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
-import com.claudecode.android.ClaudeCodeTheme
+import com.claudecode.android.ZaiCodeTheme
 import com.claudecode.android.R
 import com.claudecode.android.localizedContext
 import com.claudecode.android.rememberPredictiveBackGestureState
@@ -57,7 +57,7 @@ class DesktopPetSettingsActivity : ComponentActivity() {
                 AppSettings.FONT_SCALE_CUSTOM -> settings.customFontScale
                 else -> resources.configuration.fontScale
             }.coerceIn(AppSettings.MIN_FONT_SCALE, AppSettings.MAX_FONT_SCALE)
-            ClaudeCodeTheme(dark, settings.dynamicColorEnabled, scale, settings, 0, 0) { SettingsPage(settings.predictiveBackEnabled) }
+            ZaiCodeTheme(dark, settings.dynamicColorEnabled, scale, settings, 0, 0) { SettingsPage(settings.predictiveBackEnabled) }
         }
     }
     private fun save(key: String, value: Any) {

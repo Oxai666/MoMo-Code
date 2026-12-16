@@ -15,15 +15,15 @@
     <string name="compliance_app_permissions_desc">"Permissions and why they are used"</string>
     <string name="compliance_permission_camera_title">"Camera"</string>
     <string name="compliance_permission_notifications_title">"Notifications"</string>
-    <string name="compliance_user_summary">"This agreement covers your use of the Claude Code Android app. The app works without a Claude Code account. Third-party services are optional."</string>
-    <string name="compliance_privacy_summary">"Claude Code stores app data locally by default and connects directly to the services used by each feature. It contains no advertising, behavioral analytics, or third-party crash-reporting SDK."</string>
+    <string name="compliance_user_summary">"This agreement covers your use of the Zai Code Android app. The app works without a Zai Code account. Third-party services are optional."</string>
+    <string name="compliance_privacy_summary">"Zai Code stores app data locally by default and connects directly to the services used by each feature. It contains no advertising, behavioral analytics, or third-party crash-reporting SDK."</string>
     <string name="compliance_personal_summary">"“Required” refers to the feature in that row. You can skip optional features and continue using unrelated features."</string>
-    <string name="compliance_third_party_summary">"Claude Code uses open-source libraries and third-party services. The table identifies which integrations receive information and when. Network recipients can see the connection IP address and request time."</string>
+    <string name="compliance_third_party_summary">"Zai Code uses open-source libraries and third-party services. The table identifies which integrations receive information and when. Network recipients can see the connection IP address and request time."</string>
     <string name="compliance_permissions_summary">"Permissions depend on the Android version and the feature. Android grants normal permissions automatically and asks you to approve runtime permissions and special access separately."</string>
     <string name="compliance_processing_title">"2. What each feature processes and when"</string>
     <string name="compliance_feedback_link">"GitHub Issues (public feedback)"</string>
     <string name="compliance_security_link">"GitHub Security (private vulnerability report)"</string>
-    <string name="compliance_project_license">"Read the Claude Code source license"</string>
+    <string name="compliance_project_license">"Read the Zai Code source license"</string>
     <string name="compliance_open_privacy_policy">"Open privacy or data terms"</string>
     <string name="compliance_table_scroll_hint">"Swipe left or right to read all columns."</string>
     <string name="compliance_column_feature">"Feature"</string>
@@ -40,11 +40,11 @@
     <string name="compliance_column_policy">"Privacy policy"</string>
     <string-array name="compliance_user_scope">
         <item>"1. Scope and parties"</item>
-        <item>"This agreement is between you and the Claude Code project maintainers (GitHub organization Oxai666). It applies to the Android app and its local and network features. Each service you connect to has its own terms."</item>
+        <item>"This agreement is between you and the Zai Code project maintainers (GitHub organization Oxai666). It applies to the Android app and its local and network features. Each service you connect to has its own terms."</item>
     </string-array>
     <string-array name="compliance_user_features">
         <item>"2. Features"</item>
-        <item>"Claude Code provides model chat, AI Agent tools and scheduled tasks, browser access to the phone, code editing, file management, previews, and local and WebDAV backup. It provides PRoot Linux, terminals, X11 graphical sessions, Termux integration and optional device interaction through Accessibility, Shizuku or Root. It also supports MCP, SSH, WebDAV, FTP/FTPS/SFTP, IMAP/SMTP, web search, local web serving, desktop pets and update checks. You choose your model and service settings."</item>
+        <item>"Zai Code provides model chat, AI Agent tools and scheduled tasks, browser access to the phone, code editing, file management, previews, and local and WebDAV backup. It provides PRoot Linux, terminals, X11 graphical sessions, Termux integration and optional device interaction through Accessibility, Shizuku or Root. It also supports MCP, SSH, WebDAV, FTP/FTPS/SFTP, IMAP/SMTP, web search, local web serving, desktop pets and update checks. You choose your model and service settings."</item>
     </string-array>
     <string-array name="compliance_user_rules">
         <item>"3. Acceptable use"</item>
@@ -52,11 +52,11 @@
     </string-array>
     <string-array name="compliance_user_fees">
         <item>"4. Fees"</item>
-        <item>"This distribution of Claude Code is free and has no in-app purchases or paid unlocks. Model calls, ChatGPT subscriptions, New API sites, DeepSeek wallet top-ups, hosting, storage and connectivity may carry charges set and billed by their respective providers. You decide whether to use those services and bear the charges you incur. The sponsorship QR code in About can be used for a voluntary donation in WeChat. A donation does not purchase or unlock features."</item>
+        <item>"This distribution of Zai Code is free and has no in-app purchases or paid unlocks. Model calls, ChatGPT subscriptions, New API sites, DeepSeek wallet top-ups, hosting, storage and connectivity may carry charges set and billed by their respective providers. You decide whether to use those services and bear the charges you incur. The sponsorship QR code in About can be used for a voluntary donation in WeChat. A donation does not purchase or unlock features."</item>
     </string-array>
     <string-array name="compliance_user_intellectual_property">
         <item>"5. Intellectual property"</item>
-        <item>"Claude Code original source code is distributed under GNU AGPL v3. The Open Source Licenses page lists third-party components and their own terms. Brand names and trademarks belong to their respective owners. You retain the rights you hold in your input and files. Rights in model output depend on the applicable law, the provider terms and the content used to produce it."</item>
+        <item>"Zai Code original source code is distributed under GNU AGPL v3. The Open Source Licenses page lists third-party components and their own terms. Brand names and trademarks belong to their respective owners. You retain the rights you hold in your input and files. Rights in model output depend on the applicable law, the provider terms and the content used to produce it."</item>
     </string-array>
     <string-array name="compliance_user_responsibility">
         <item>"6. Responsibilities and limitations"</item>
@@ -72,15 +72,15 @@
     </string-array>
     <string-array name="compliance_privacy_contact">
         <item>"1. Maintainers and contact"</item>
-        <item>"The Claude Code project is maintained by the Oxai666 organization on GitHub. Open a GitHub issue to ask about this policy, report an issue, or request a way to exercise your data rights. GitHub Issues are public. Omit account credentials, personal documents and identifying details. Use GitHub Security for private vulnerability reports."</item>
+        <item>"The Zai Code project is maintained by the Oxai666 organization on GitHub. Open a GitHub issue to ask about this policy, report an issue, or request a way to exercise your data rights. GitHub Issues are public. Omit account credentials, personal documents and identifying details. Use GitHub Security for private vulnerability reports."</item>
     </string-array>
     <string-array name="compliance_privacy_sensitive">
         <item>"3. Sensitive information"</item>
-        <item>"Location coordinates and accuracy support the optional location tool. Screen text and screenshots are needed only for device interaction and visual recognition. They can reveal messages, financial information, account details and other private content displayed by another app. Camera images and attachments can contain faces, documents and location metadata. Account passwords, keys and tokens authenticate services. Disclosure can permit access, spending or changes on your behalf. Wallet balances are used for the optional balance display and alerts. Android verifies biometrics or device credentials when you enable full device access. Claude Code receives the authentication result only. Skip these features, deny the corresponding permissions or use text and manual operation to avoid the associated processing. If you submit sensitive content to a model, a website, a remote endpoint or a browser client, that recipient can process the submitted content."</item>
+        <item>"Location coordinates and accuracy support the optional location tool. Screen text and screenshots are needed only for device interaction and visual recognition. They can reveal messages, financial information, account details and other private content displayed by another app. Camera images and attachments can contain faces, documents and location metadata. Account passwords, keys and tokens authenticate services. Disclosure can permit access, spending or changes on your behalf. Wallet balances are used for the optional balance display and alerts. Android verifies biometrics or device credentials when you enable full device access. Zai Code receives the authentication result only. Skip these features, deny the corresponding permissions or use text and manual operation to avoid the associated processing. If you submit sensitive content to a model, a website, a remote endpoint or a browser client, that recipient can process the submitted content."</item>
     </string-array>
     <string-array name="compliance_privacy_external">
         <item>"4. Sharing, transfer, public disclosure and cross-border connections"</item>
-        <item>"The app sends model context and credentials to the selected model provider. Account requests go to OpenAI, DeepSeek or the New API site you entered. Search terms and webpage requests go to the chosen search engine or website. Mail goes to the configured mail server and the recipients you select. MCP calls, remote commands, uploaded files and WebDAV archives go to your configured servers. Active local servers send requested content to connected clients. Update, developer wall and download hosts receive requests for their public resources. The Third-Party Information Collection List identifies providers, fields and triggers.\n\nRecipients may process or store data in another country or region, depending on their infrastructure and your configuration. Claude Code has no centralized cloud storage for local app data and does not route model and remote requests through a project-operated relay by default. If you enable a GitHub accelerator, that accelerator can receive the routed request. Check the provider’s policy for its locations and retention. The maintainers do not sell, routinely transfer or publicly disclose private app data. If law requires disclosure, the maintainers may provide the information they hold to the competent authority within the scope required by law. Your chosen sharing, publishing or backup destination can retain its own copy. Claude Code displays its sponsorship QR code locally. If you scan it and pay in WeChat, WeChat Pay handles the payment. The app receives no payment result."</item>
+        <item>"The app sends model context and credentials to the selected model provider. Account requests go to OpenAI, DeepSeek or the New API site you entered. Search terms and webpage requests go to the chosen search engine or website. Mail goes to the configured mail server and the recipients you select. MCP calls, remote commands, uploaded files and WebDAV archives go to your configured servers. Active local servers send requested content to connected clients. Update, developer wall and download hosts receive requests for their public resources. The Third-Party Information Collection List identifies providers, fields and triggers.\n\nRecipients may process or store data in another country or region, depending on their infrastructure and your configuration. Zai Code has no centralized cloud storage for local app data and does not route model and remote requests through a project-operated relay by default. If you enable a GitHub accelerator, that accelerator can receive the routed request. Check the provider’s policy for its locations and retention. The maintainers do not sell, routinely transfer or publicly disclose private app data. If law requires disclosure, the maintainers may provide the information they hold to the competent authority within the scope required by law. Your chosen sharing, publishing or backup destination can retain its own copy. Zai Code displays its sponsorship QR code locally. If you scan it and pay in WeChat, WeChat Pay handles the payment. The app receives no payment result."</item>
     </string-array>
     <string-array name="compliance_privacy_storage">
         <item>"5. Storage locations, retention and deletion"</item>
@@ -88,15 +88,15 @@
     </string-array>
     <string-array name="compliance_privacy_security">
         <item>"6. Security measures"</item>
-        <item>"Claude Code uses Android’s application sandbox, local encryption for supported credential stores, system permission prompts and approval controls for selected tool actions. ChatGPT and DeepSeek Harness credential stores use Android Keystore. The app verifies bundled distribution downloads and checks update APK checksums when supplied. The web companion uses an access code for authenticated requests. HTTP or FTP connections can expose content and credentials on the network. Encryption depends on the protocol and endpoint you choose."</item>
+        <item>"Zai Code uses Android’s application sandbox, local encryption for supported credential stores, system permission prompts and approval controls for selected tool actions. ChatGPT and DeepSeek Harness credential stores use Android Keystore. The app verifies bundled distribution downloads and checks update APK checksums when supplied. The web companion uses an access code for authenticated requests. HTTP or FTP connections can expose content and credentials on the network. Encryption depends on the protocol and endpoint you choose."</item>
     </string-array>
     <string-array name="compliance_privacy_rights">
         <item>"7. Your rights and controls"</item>
-        <item>"View conversations, profiles, files and service configurations in the app. Copy or share supported text and files, or export eligible records through Backup. Edit your profile, workspace files and service settings. Delete conversations, caches, files and configurations through their respective screens. To withdraw optional consent, stop the feature, sign out, disable scheduled tasks or revoke Android permissions and special access. Withdrawal stops future use through that authorization.\n\nTo remove app-private data including the initial consent record, use Android Settings → Apps → Claude Code → Storage → Clear storage, or uninstall the app. Remove shared files, exported backups and remote copies at their destinations. Revoke provider tokens or ask the provider to delete its records or account. Contact the maintainers to request access, a copy, correction, deletion or an explanation of information they hold about you. Use the maintainer contact above for complaints. Provide only the information needed to identify the request."</item>
+        <item>"View conversations, profiles, files and service configurations in the app. Copy or share supported text and files, or export eligible records through Backup. Edit your profile, workspace files and service settings. Delete conversations, caches, files and configurations through their respective screens. To withdraw optional consent, stop the feature, sign out, disable scheduled tasks or revoke Android permissions and special access. Withdrawal stops future use through that authorization.\n\nTo remove app-private data including the initial consent record, use Android Settings → Apps → Zai Code → Storage → Clear storage, or uninstall the app. Remove shared files, exported backups and remote copies at their destinations. Revoke provider tokens or ask the provider to delete its records or account. Contact the maintainers to request access, a copy, correction, deletion or an explanation of information they hold about you. Use the maintainer contact above for complaints. Provide only the information needed to identify the request."</item>
     </string-array>
     <string-array name="compliance_privacy_children">
         <item>"8. Children and teenagers"</item>
-        <item>"Claude Code is a general-purpose development tool. If you are a minor, use it with your parent or guardian’s guidance. Children under 14 must obtain consent from a parent or other guardian before using features that process their personal information. The app has no age verification or dedicated child account. Guardians can manage Android permissions, stop connected services, delete local records and contact the maintainers to request deletion of a child’s data held by them. Do not submit children’s identity documents, contact details, school or location to models, websites or remote servers."</item>
+        <item>"Zai Code is a general-purpose development tool. If you are a minor, use it with your parent or guardian’s guidance. Children under 14 must obtain consent from a parent or other guardian before using features that process their personal information. The app has no age verification or dedicated child account. Guardians can manage Android permissions, stop connected services, delete local records and contact the maintainers to request deletion of a child’s data held by them. Do not submit children’s identity documents, contact details, school or location to models, websites or remote servers."</item>
     </string-array>
     <string-array name="compliance_privacy_changes">
         <item>"9. Policy changes"</item>
@@ -104,7 +104,7 @@
     </string-array>
     <string-array name="compliance_permission_control">
         <item>"Manage permissions"</item>
-        <item>"Use Settings → App Permissions or Android Settings → Apps → Claude Code → Permissions or Special app access. Accessibility, Shizuku, Root and Termux access are also controlled by the corresponding Android service or authorizing app."</item>
+        <item>"Use Settings → App Permissions or Android Settings → Apps → Zai Code → Permissions or Special app access. Accessibility, Shizuku, Root and Termux access are also controlled by the corresponding Android service or authorizing app."</item>
     </string-array>
     <string-array name="compliance_info_settings">
         <item>"Initial consent and settings"</item>
@@ -377,9 +377,9 @@
     </string-array>
     <string-array name="compliance_third_local">
         <item>"Embedded libraries"</item>
-        <item>"AndroidX, OkHttp, Media3, Sora Editor, JSch, JLaTeXMath, Shizuku API and Claude X11 contributors"</item>
+        <item>"AndroidX, OkHttp, Media3, Sora Editor, JSch, JLaTeXMath, Shizuku API and Zai X11 contributors"</item>
         <item>"Provide UI, networking, playback, editing, SSH, rendering and local system integration"</item>
-        <item>"None independently sent to library authors by Claude Code"</item>
+        <item>"None independently sent to library authors by Zai Code"</item>
         <item>"Local library calls. Network operations reach the destinations listed below."</item>
         <item>"No separate library data collection policy applies"</item>
     </string-array>
@@ -498,7 +498,7 @@
     </string-array>
     <string-array name="compliance_third_release_hosts">
         <item>"Update manifest, developer wall and GitHub accelerators"</item>
-        <item>"Claude Code project (github.com/Oxai666/MoMo-Code), configured download hosts and enabled accelerator operators"</item>
+        <item>"Zai Code project (github.com/Oxai666/MoMo-Code), configured download hosts and enabled accelerator operators"</item>
         <item>"Read release data, fetch APKs and contributor credits, and route GitHub downloads"</item>
         <item>"IP address, time, headers, requested URLs and APK download client version"</item>
         <item>"App update checks, developer wall opens, manual downloads or tests. Accelerator routes when enabled"</item>
@@ -521,7 +521,7 @@
     </string-array>
     <string-array name="compliance_third_links">
         <item>"Project links and community platforms"</item>
-        <item>"Claude Code project and operators of sites linked from the developer wall"</item>
+        <item>"Zai Code project and operators of sites linked from the developer wall"</item>
         <item>"Show project information, documentation or contributor pages"</item>
         <item>"Target URL, browser headers, IP address, cookies and content submitted to the site"</item>
         <item>"Handed to a browser or the target app when you tap the link"</item>
@@ -585,7 +585,7 @@
     <string-array name="compliance_perm_accessibility">
         <item>"Android device interaction"</item>
         <item>"Read accessible window content, perform authorized gestures and actions, and capture the screen on demand for the current task"</item>
-        <item>"Enable Claude Code Accessibility Service. Android binds using BIND_ACCESSIBILITY_SERVICE"</item>
+        <item>"Enable Zai Code Accessibility Service. Android binds using BIND_ACCESSIBILITY_SERVICE"</item>
     </string-array>
     <string-array name="compliance_perm_biometric">
         <item>"Full device access"</item>
@@ -620,8 +620,8 @@
         <item>"WeChat Pay sponsorship"</item>
         <item>"WeChat Pay / Tenpay"</item>
         <item>"Optional donation to support development"</item>
-        <item>"Payment account, amount, transaction and device data are processed by the payment provider. Claude Code receives no transaction data."</item>
-        <item>"Only if you scan the displayed QR code and pay in WeChat. Claude Code displays or exports the public QR image locally."</item>
+        <item>"Payment account, amount, transaction and device data are processed by the payment provider. Zai Code receives no transaction data."</item>
+        <item>"Only if you scan the displayed QR code and pay in WeChat. Zai Code displays or exports the public QR image locally."</item>
     </string-array>
     <string-array name="compliance_third_deepseek_web">
         <item>"DeepSeek Search / Fetch"</item>

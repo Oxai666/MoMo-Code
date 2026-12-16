@@ -1,10 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.ClaudeCode" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Theme.ZaiCode" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@android:color/white</item>
         <item name="android:navigationBarColor">@android:color/white</item>
     </style>
-    <style name="Theme.ClaudeCode.FloatingChat" parent="android:style/Theme.Material.Light.Dialog">
+    <style name="Theme.ZaiCode.FloatingChat" parent="android:style/Theme.Material.Light.Dialog">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -14,16 +14,16 @@
         <item name="android:windowMinWidthMinor">0dp</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
-    <style name="Theme.ClaudeCode.PetSettings" parent="Theme.ClaudeCode">
+    <style name="Theme.ZaiCode.PetSettings" parent="Theme.ZaiCode">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowDisablePreview">true</item>
-        <item name="android:windowAnimationStyle">@style/Animation.ClaudeCode.PetSettings</item>
+        <item name="android:windowAnimationStyle">@style/Animation.ZaiCode.PetSettings</item>
     </style>
     <!-- Match SettingsScreens: 260 ms slide, with one-third parallax underneath. -->
-    <style name="Animation.ClaudeCode.PetSettings" parent="@android:style/Animation.Activity">
+    <style name="Animation.ZaiCode.PetSettings" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/pet_page_enter</item>
         <item name="android:activityOpenExitAnimation">@anim/pet_page_under_exit</item>
         <item name="android:activityCloseEnterAnimation">@anim/pet_page_under_enter</item>

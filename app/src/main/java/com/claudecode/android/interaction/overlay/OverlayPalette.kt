@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 import com.claudecode.android.data.AppSettings
 
-/** The native IME-stable overlay uses the same MD3 surface, accent and shape tokens as ClaudeCodeTheme. */
+/** The native IME-stable overlay uses the same MD3 surface, accent and shape tokens as ZaiCodeTheme. */
 internal class OverlayPalette(context: Context) {
     private val settings = AppSettings(context)
     private val dark = when (settings.themeMode) {

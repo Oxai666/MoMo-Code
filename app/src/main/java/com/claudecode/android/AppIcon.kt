@@ -12,8 +12,7 @@ import android.util.Log
 import com.claudecode.android.data.AppSettings
 
 enum class AppIcon(val id: String, val alias: String, val preview: Int, val title: Int, val splashTheme: Int) {
-    DEFAULT("default", "DefaultLauncher", R.mipmap.ic_launcher, R.string.app_icon_default, R.style.Theme_ClaudeCode_Splash_Default),
-    ANGEL("angel", "AngelLauncher", R.mipmap.ic_launcher_angel, R.string.app_icon_angel, R.style.Theme_ClaudeCode_Splash_Angel);
+    DEFAULT("default", "DefaultLauncher", R.mipmap.ic_launcher, R.string.app_icon_default, R.style.Theme_ZaiCode_Splash_Default);
 
     fun component(context: Context) = ComponentName(context.packageName, "com.claudecode.android.$alias")
 

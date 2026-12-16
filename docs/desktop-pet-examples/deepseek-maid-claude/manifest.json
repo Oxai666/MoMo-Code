@@ -3,7 +3,7 @@
   "id": "claudecode.deepseek-maid",
   "name": "DeepSeek 娘 · 静谧蓝",
   "version": "1.0.1",
-  "author": "Claude Code · 参考用户提供的角色图",
+  "author": "Zai Code · 参考用户提供的角色图",
   "entry": "scripts/main.js",
   "config": "config.toml",
   "controls": [

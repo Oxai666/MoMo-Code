@@ -10,7 +10,7 @@
     <string name="web_access_token">Access code</string>
     <string name="web_access_copy">Copy</string>
     <string name="web_access_reset_token">Reset access code</string>
-    <string name="web_access_hint">Keep Claude Code in the foreground to keep the screen on. Closing the Activity stops web access. Select shared-storage directories on the phone first. For public access, configure port forwarding or an HTTPS reverse proxy; keep the access code private.</string>
+    <string name="web_access_hint">Keep Zai Code in the foreground to keep the screen on. Closing the Activity stops web access. Select shared-storage directories on the phone first. For public access, configure port forwarding or an HTTPS reverse proxy; keep the access code private.</string>
     <string name="web_access_notification">Web access is running. Tap to return to the app.</string>
     <string name="web_access_storage_permission">All files access</string>
     <string name="web_access_storage_desc">The web directory browser reads shared storage directly. Grant All files access on this phone to browse and select folders without an SAF picker.</string>

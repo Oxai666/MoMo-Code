@@ -111,7 +111,7 @@ private const val PAGE_SETTINGS = 7
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
-internal fun ClaudeCodeApp(
+internal fun ZaiCodeApp(
     settings: AppSettings,
     auditLogStore: AuditLogStore,
     workspaceManager: WorkspaceManager,

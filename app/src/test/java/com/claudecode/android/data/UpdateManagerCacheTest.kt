@@ -19,10 +19,10 @@ class UpdateManagerCacheTest {
             val cache2 = File(root, "secondary-cache").apply { mkdirs() }
             val legacy = File(cache, "updates/previous/nested.apk").apply { parentFile.mkdirs(); writeText("old") }
             val secondary = File(cache2, "updates/old.apk.part").apply { parentFile.mkdirs(); writeText("partial") }
-            val pending = File(external, "ClaudeCode-4.2.apk").apply { writeText("pending") }
-            val old = File(external, "ClaudeCode-3.0.APK").apply { writeText("old") }
+            val pending = File(external, "ZaiCode-4.2.apk").apply { writeText("pending") }
+            val old = File(external, "ZaiCode-3.0.APK").apply { writeText("old") }
             val project = File(external, "project.apk").apply { writeText("user project") }
-            val nestedProject = File(external, "workspace/ClaudeCode-example.apk").apply { parentFile.mkdirs(); writeText("user project") }
+            val nestedProject = File(external, "workspace/ZaiCode-example.apk").apply { parentFile.mkdirs(); writeText("user project") }
             val storage = UpdateApkStorage(external, updateArtifactRoots(cache, files, listOf(cache2), listOf(external)))
 
             val result = storage.cleanup(pending)
@@ -56,9 +56,9 @@ class UpdateManagerCacheTest {
     fun cleanupDoesNotRemoveActiveDownloadOrPartialFile() {
         val root = Files.createTempDirectory("claude-update-active").toFile()
         try {
-            val output = File(root, "ClaudeCode-new.apk").apply { writeText("previous complete file") }
+            val output = File(root, "ZaiCode-new.apk").apply { writeText("previous complete file") }
             val partial = File(root, "${output.name}.part").apply { writeText("downloading") }
-            val old = File(root, "ClaudeCode-old.apk").apply { writeText("old") }
+            val old = File(root, "ZaiCode-old.apk").apply { writeText("old") }
             synchronized(UpdateDownloadFiles.lock) { UpdateDownloadFiles.activeFile = output }
             val storage = UpdateApkStorage(root, listOf(UpdateArtifactRoot(root, false)))
             assertEquals(listOf(old), storage.artifacts())
@@ -74,10 +74,10 @@ class UpdateManagerCacheTest {
     fun removesEveryOldUpdateArtifactAndKeepsPendingPackage() {
         val directory = Files.createTempDirectory("claude-update-cache").toFile()
         try {
-            val pending = directory.resolve("ClaudeCode-3.0.apk").apply { writeText("pending") }
-            val previous = directory.resolve("ClaudeCode-2.0.apk").apply { writeText("previous") }
-            val muchOlder = directory.resolve("ClaudeCode-1.0.APK").apply { writeText("older") }
-            val partial = directory.resolve("ClaudeCode-4.0.apk.part").apply { writeText("partial") }
+            val pending = directory.resolve("ZaiCode-3.0.apk").apply { writeText("pending") }
+            val previous = directory.resolve("ZaiCode-2.0.apk").apply { writeText("previous") }
+            val muchOlder = directory.resolve("ZaiCode-1.0.APK").apply { writeText("older") }
+            val partial = directory.resolve("ZaiCode-4.0.apk.part").apply { writeText("partial") }
             val unrelated = directory.resolve("metadata.json").apply { writeText("keep") }
 
             val deleted = deleteCachedUpdateArtifacts(directory, keepFile = pending)
@@ -97,8 +97,8 @@ class UpdateManagerCacheTest {
     fun removesAllUpdateArtifactsAfterUpgradeCompletes() {
         val directory = Files.createTempDirectory("claude-update-cache").toFile()
         try {
-            val previous = directory.resolve("ClaudeCode-2.0.apk").apply { writeText("previous") }
-            val muchOlder = directory.resolve("ClaudeCode-1.0.apk").apply { writeText("older") }
+            val previous = directory.resolve("ZaiCode-2.0.apk").apply { writeText("previous") }
+            val muchOlder = directory.resolve("ZaiCode-1.0.apk").apply { writeText("older") }
 
             val deleted = deleteCachedUpdateArtifacts(directory)
 

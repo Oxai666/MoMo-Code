@@ -214,7 +214,7 @@ internal val LocalCodeFontFamily = staticCompositionLocalOf<FontFamily> { FontFa
 internal val LocalDarkTheme = staticCompositionLocalOf { false }
 
 @Composable
-internal fun ClaudeCodeTheme(
+internal fun ZaiCodeTheme(
     darkMode: Boolean,
     dynamicColor: Boolean,
     fontScale: Float,

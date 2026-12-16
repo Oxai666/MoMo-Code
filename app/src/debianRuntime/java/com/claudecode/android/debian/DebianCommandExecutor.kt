@@ -200,7 +200,7 @@ internal class DebianRuntimeManager private constructor(context: Context) {
         val part = File(archiveFile.parentFile, "${archiveFile.name}.part")
         if (archiveFile.isFile && sha256(archiveFile) == rootfsSource.sha256) return
         part.delete()
-        val request = Request.Builder().url(rootfsSource.url).header("User-Agent", "ClaudeCode-Android").build()
+        val request = Request.Builder().url(rootfsSource.url).header("User-Agent", "ZaiCode-Android").build()
         client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "Debian download failed: HTTP ${response.code}" }
             val body = response.body ?: error("Debian download returned an empty response.")

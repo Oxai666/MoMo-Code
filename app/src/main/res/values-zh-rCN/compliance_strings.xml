@@ -15,15 +15,15 @@
     <string name="compliance_app_permissions_desc">"各项权限及其用途"</string>
     <string name="compliance_permission_camera_title">"相机"</string>
     <string name="compliance_permission_notifications_title">"通知"</string>
-    <string name="compliance_user_summary">"本协议适用于 Claude Code Android 应用。使用应用无需注册 Claude Code 账号。第三方服务可按需接入。"</string>
-    <string name="compliance_privacy_summary">"Claude Code 默认在本机保存应用数据。各项联网功能直接连接相应的服务。应用未集成广告、行为分析或第三方崩溃上报 SDK。"</string>
+    <string name="compliance_user_summary">"本协议适用于 Zai Code Android 应用。使用应用无需注册 Zai Code 账号。第三方服务可按需接入。"</string>
+    <string name="compliance_privacy_summary">"Zai Code 默认在本机保存应用数据。各项联网功能直接连接相应的服务。应用未集成广告、行为分析或第三方崩溃上报 SDK。"</string>
     <string name="compliance_personal_summary">"“是否必须”以所在行的功能为准。可跳过可选功能并继续使用与其无关的功能。"</string>
-    <string name="compliance_third_party_summary">"Claude Code 使用开源库和第三方服务。下表列明各项接入是否接收信息、接收内容和方式。网络接收方可获知连接 IP 地址和请求时间。"</string>
+    <string name="compliance_third_party_summary">"Zai Code 使用开源库和第三方服务。下表列明各项接入是否接收信息、接收内容和方式。网络接收方可获知连接 IP 地址和请求时间。"</string>
     <string name="compliance_permissions_summary">"权限受 Android 版本及功能影响。普通权限由系统授予，运行时权限和特殊访问权限由系统单独授权。"</string>
     <string name="compliance_processing_title">"二、各功能处理的信息及触发频率"</string>
     <string name="compliance_feedback_link">"GitHub Issues（公开反馈）"</string>
     <string name="compliance_security_link">"GitHub Security（私密漏洞报告）"</string>
-    <string name="compliance_project_license">"查看 Claude Code 源码许可证"</string>
+    <string name="compliance_project_license">"查看 Zai Code 源码许可证"</string>
     <string name="compliance_open_privacy_policy">"查看隐私政策或数据处理条款"</string>
     <string name="compliance_table_scroll_hint">"左右滑动查看完整表格。"</string>
     <string name="compliance_column_feature">"应用功能"</string>
@@ -40,7 +40,7 @@
     <string name="compliance_column_policy">"隐私协议链接"</string>
     <string-array name="compliance_user_scope">
         <item>"一、适用范围与协议双方"</item>
-        <item>"本协议由你与 Claude Code 项目维护组织（GitHub 组织 Oxai666）订立，适用于本 Android 应用及其本地和联网功能。你所连接的服务适用其各自的条款。"</item>
+        <item>"本协议由你与 Zai Code 项目维护组织（GitHub 组织 Oxai666）订立，适用于本 Android 应用及其本地和联网功能。你所连接的服务适用其各自的条款。"</item>
     </string-array>
     <string-array name="compliance_user_features">
         <item>"二、应用功能"</item>
@@ -56,7 +56,7 @@
     </string-array>
     <string-array name="compliance_user_intellectual_property">
         <item>"五、知识产权"</item>
-        <item>"Claude Code 原创源代码按 GNU AGPL v3 发布。第三方组件及其许可见“开源许可证”。品牌名称及商标归各权利人所有。你保留对输入和文件依法享有的权利。模型输出的权利依适用法律、服务方条款和生成时使用的内容确定。"</item>
+        <item>"Zai Code 原创源代码按 GNU AGPL v3 发布。第三方组件及其许可见“开源许可证”。品牌名称及商标归各权利人所有。你保留对输入和文件依法享有的权利。模型输出的权利依适用法律、服务方条款和生成时使用的内容确定。"</item>
     </string-array>
     <string-array name="compliance_user_responsibility">
         <item>"六、责任与免责"</item>
@@ -72,15 +72,15 @@
     </string-array>
     <string-array name="compliance_privacy_contact">
         <item>"一、开发组织与联系渠道"</item>
-        <item>"Claude Code 由 GitHub 上的 Oxai666 组织维护。政策咨询、问题反馈或个人信息权利请求可通过 GitHub Issues 联系维护者。Issues 为公开渠道，请勿提交账号凭据、个人证件或可识别身份的内容。软件漏洞可通过 GitHub Security 私密报告。"</item>
+        <item>"Zai Code 由 GitHub 上的 Oxai666 组织维护。政策咨询、问题反馈或个人信息权利请求可通过 GitHub Issues 联系维护者。Issues 为公开渠道，请勿提交账号凭据、个人证件或可识别身份的内容。软件漏洞可通过 GitHub Security 私密报告。"</item>
     </string-array>
     <string-array name="compliance_privacy_sensitive">
         <item>"三、敏感个人信息"</item>
-        <item>"位置坐标和精度服务于可选的定位工具。屏幕文字与截图用于设备交互和视觉识别，可能暴露其他应用中的私密消息、金融信息或账号资料。相机图片和附件可能包含人脸、证件和位置元数据。密码、密钥和令牌仅用于对应服务的身份验证，泄露后可能导致账号被访问、产生费用或被冒用执行操作。钱包余额用于可选的余额展示与告警。开启设备交互完全权限时，Android 验证生物识别或锁屏凭据，Claude Code 只获得验证结果。你可以跳过相关功能、拒绝授权，或改用文本和手动操作。向模型、网站、远程端点或网页客户端提交敏感内容时，接收方可以处理你提交的内容。"</item>
+        <item>"位置坐标和精度服务于可选的定位工具。屏幕文字与截图用于设备交互和视觉识别，可能暴露其他应用中的私密消息、金融信息或账号资料。相机图片和附件可能包含人脸、证件和位置元数据。密码、密钥和令牌仅用于对应服务的身份验证，泄露后可能导致账号被访问、产生费用或被冒用执行操作。钱包余额用于可选的余额展示与告警。开启设备交互完全权限时，Android 验证生物识别或锁屏凭据，Zai Code 只获得验证结果。你可以跳过相关功能、拒绝授权，或改用文本和手动操作。向模型、网站、远程端点或网页客户端提交敏感内容时，接收方可以处理你提交的内容。"</item>
     </string-array>
     <string-array name="compliance_privacy_external">
         <item>"四、共享、转让、公开披露与跨境"</item>
-        <item>"应用将模型上下文和鉴权凭据发送给你选择的模型服务商。账号请求发往 OpenAI、DeepSeek 或你填写的 New API 站点。搜索词、网页请求发往对应的搜索引擎或网站。邮件发送给你配置的邮件服务器和指定收件人。MCP 调用、远程命令、上传文件与 WebDAV 备份发送到你配置的服务器。已运行的本机服务向连接的客户端返回其请求的内容。更新、开发者墙和下载主机收到相应资源的访问请求。各接收方、字段与触发方式见“第三方信息收集清单”。\n\n接收方可能根据其基础设施及你的配置，在设备所在国家或地区以外处理或保存数据。Claude Code 未设置集中保存应用本地数据的云服务，默认不通过项目维护者的中转服务器转发模型和远程服务请求。开启 GitHub 加速后，加速服务会接收被转发的请求。处理地域和保存期限以各接收方公布的规则为准。维护者不出售个人信息，也不常规转让或公开披露应用私有数据。依法必须披露时，维护者可在法定范围内向有权机关提供其实际持有的信息。你选择分享、公开发布或备份的目的地可以保留副本。赞助二维码在应用内本地展示。若在微信扫码付款，付款信息由微信支付处理，应用不接收付款结果。"</item>
+        <item>"应用将模型上下文和鉴权凭据发送给你选择的模型服务商。账号请求发往 OpenAI、DeepSeek 或你填写的 New API 站点。搜索词、网页请求发往对应的搜索引擎或网站。邮件发送给你配置的邮件服务器和指定收件人。MCP 调用、远程命令、上传文件与 WebDAV 备份发送到你配置的服务器。已运行的本机服务向连接的客户端返回其请求的内容。更新、开发者墙和下载主机收到相应资源的访问请求。各接收方、字段与触发方式见“第三方信息收集清单”。\n\n接收方可能根据其基础设施及你的配置，在设备所在国家或地区以外处理或保存数据。Zai Code 未设置集中保存应用本地数据的云服务，默认不通过项目维护者的中转服务器转发模型和远程服务请求。开启 GitHub 加速后，加速服务会接收被转发的请求。处理地域和保存期限以各接收方公布的规则为准。维护者不出售个人信息，也不常规转让或公开披露应用私有数据。依法必须披露时，维护者可在法定范围内向有权机关提供其实际持有的信息。你选择分享、公开发布或备份的目的地可以保留副本。赞助二维码在应用内本地展示。若在微信扫码付款，付款信息由微信支付处理，应用不接收付款结果。"</item>
     </string-array>
     <string-array name="compliance_privacy_storage">
         <item>"五、存储地域、保存期限与到期处理"</item>
@@ -92,11 +92,11 @@
     </string-array>
     <string-array name="compliance_privacy_rights">
         <item>"七、查阅、复制、分享、更正、删除与撤回"</item>
-        <item>"你可在应用查看对话、个人资料、文件及服务配置，复制或分享受支持的文本和文件，也可通过备份导出符合条件的记录。修改资料、工作区文件和服务设置，或在相应页面删除对话、缓存、文件和配置。可通过停用功能、退出账号、关闭定时任务，或撤回 Android 权限及特殊访问授权来撤回对应的可选同意。撤回后应用停止基于该授权的新处理。\n\n如需彻底清除应用私有数据及首次使用同意记录，可在“Android 设置 → 应用 → Claude Code → 存储”清除存储，或卸载应用。共享文件、导出备份和远程副本须在对应位置另行删除。第三方令牌可向服务商撤销，远端记录或账号的删除可向服务商申请。对维护者实际持有的个人信息，你可提出查阅、复制、更正、删除及解释请求，也可通过本页联系渠道投诉。请仅提交处理请求所需的信息。"</item>
+        <item>"你可在应用查看对话、个人资料、文件及服务配置，复制或分享受支持的文本和文件，也可通过备份导出符合条件的记录。修改资料、工作区文件和服务设置，或在相应页面删除对话、缓存、文件和配置。可通过停用功能、退出账号、关闭定时任务，或撤回 Android 权限及特殊访问授权来撤回对应的可选同意。撤回后应用停止基于该授权的新处理。\n\n如需彻底清除应用私有数据及首次使用同意记录，可在“Android 设置 → 应用 → Zai Code → 存储”清除存储，或卸载应用。共享文件、导出备份和远程副本须在对应位置另行删除。第三方令牌可向服务商撤销，远端记录或账号的删除可向服务商申请。对维护者实际持有的个人信息，你可提出查阅、复制、更正、删除及解释请求，也可通过本页联系渠道投诉。请仅提交处理请求所需的信息。"</item>
     </string-array>
     <string-array name="compliance_privacy_children">
         <item>"八、未成年人保护"</item>
-        <item>"Claude Code 是通用开发工具。未成年人请在父母或其他监护人指导下使用。不满十四周岁的儿童，在使用会处理其个人信息的功能前，须取得父母或其他监护人同意。应用未设置年龄验证或儿童专用账号。监护人可管理 Android 权限、停用已连接的服务、删除本地记录，也可联系维护者要求删除其持有的儿童个人信息。请勿向模型、网站或远程服务器提交儿童证件、联系方式、学校及位置。"</item>
+        <item>"Zai Code 是通用开发工具。未成年人请在父母或其他监护人指导下使用。不满十四周岁的儿童，在使用会处理其个人信息的功能前，须取得父母或其他监护人同意。应用未设置年龄验证或儿童专用账号。监护人可管理 Android 权限、停用已连接的服务、删除本地记录，也可联系维护者要求删除其持有的儿童个人信息。请勿向模型、网站或远程服务器提交儿童证件、联系方式、学校及位置。"</item>
     </string-array>
     <string-array name="compliance_privacy_changes">
         <item>"九、政策更新"</item>
@@ -104,7 +104,7 @@
     </string-array>
     <string-array name="compliance_permission_control">
         <item>"管理权限"</item>
-        <item>"可前往“设置 → 应用权限”或“Android 设置 → 应用 → Claude Code → 权限／特殊应用权限”。无障碍、Shizuku、Root 和 Termux 授权还可由对应的 Android 服务或授权应用管理。"</item>
+        <item>"可前往“设置 → 应用权限”或“Android 设置 → 应用 → Zai Code → 权限／特殊应用权限”。无障碍、Shizuku、Root 和 Termux 授权还可由对应的 Android 服务或授权应用管理。"</item>
     </string-array>
     <string-array name="compliance_info_settings">
         <item>"首次同意与设置"</item>
@@ -377,7 +377,7 @@
     </string-array>
     <string-array name="compliance_third_local">
         <item>"内置开源库"</item>
-        <item>"AndroidX、OkHttp、Media3、Sora Editor、JSch、JLaTeXMath、Shizuku API、Claude X11 的贡献者"</item>
+        <item>"AndroidX、OkHttp、Media3、Sora Editor、JSch、JLaTeXMath、Shizuku API、Zai X11 的贡献者"</item>
         <item>"界面、联网、播放、编辑、SSH、渲染与本机系统集成"</item>
         <item>"应用不会向库作者单独发送字段"</item>
         <item>"本机调用库。联网操作按下表各自目的地发送"</item>
@@ -498,7 +498,7 @@
     </string-array>
     <string-array name="compliance_third_release_hosts">
         <item>"更新清单、开发者墙及 GitHub 加速"</item>
-        <item>"Claude Code 项目（github.com/Oxai666/MoMo-Code）、下载地址运营者及启用的加速服务方"</item>
+        <item>"Zai Code 项目（github.com/Oxai666/MoMo-Code）、下载地址运营者及启用的加速服务方"</item>
         <item>"读取版本、获取 APK 和贡献者资料，以及转发 GitHub 下载"</item>
         <item>"IP 地址、时间、请求头、资源网址及 APK 下载客户端版本号"</item>
         <item>"检查更新、打开开发者墙、手动下载或测试时发送。启用加速后可经其线路转发"</item>
@@ -521,7 +521,7 @@
     </string-array>
     <string-array name="compliance_third_links">
         <item>"项目外链和社区平台"</item>
-        <item>"Claude Code 项目、开发者墙链接所指向的站点运营者"</item>
+        <item>"Zai Code 项目、开发者墙链接所指向的站点运营者"</item>
         <item>"查看项目资料、文档或贡献者主页"</item>
         <item>"目标地址、浏览器请求头、IP 地址、Cookie 及在站点提交的内容"</item>
         <item>"点击链接时交给浏览器或目标应用"</item>
@@ -585,7 +585,7 @@
     <string-array name="compliance_perm_accessibility">
         <item>"Android 设备交互"</item>
         <item>"读取可访问窗口内容，执行经授权的手势和操作，按需为当前任务截图"</item>
-        <item>"开启 Claude Code 无障碍服务。系统使用 BIND_ACCESSIBILITY_SERVICE 绑定"</item>
+        <item>"开启 Zai Code 无障碍服务。系统使用 BIND_ACCESSIBILITY_SERVICE 绑定"</item>
     </string-array>
     <string-array name="compliance_perm_biometric">
         <item>"设备交互完全权限"</item>
@@ -620,8 +620,8 @@
         <item>"微信支付赞助"</item>
         <item>"微信支付／财付通"</item>
         <item>"自愿赞助开发"</item>
-        <item>"支付账号、金额、交易记录和设备信息由支付方处理。Claude Code 不接收交易信息。"</item>
-        <item>"仅在你通过微信扫二维码并付款时由微信支付处理。Claude Code 在本机展示或导出公开二维码。"</item>
+        <item>"支付账号、金额、交易记录和设备信息由支付方处理。Zai Code 不接收交易信息。"</item>
+        <item>"仅在你通过微信扫二维码并付款时由微信支付处理。Zai Code 在本机展示或导出公开二维码。"</item>
     </string-array>
     <string-array name="compliance_third_deepseek_web">
         <item>"DeepSeek Search／Fetch"</item>

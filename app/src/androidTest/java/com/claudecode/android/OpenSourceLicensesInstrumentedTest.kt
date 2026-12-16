@@ -36,8 +36,8 @@ class OpenSourceLicensesInstrumentedTest {
         }
 
         val dialog = isDialog()
-        val externalLabel = context.getString(R.string.license_open_externally, "Claude Code")
-        compose.onNodeWithText("Claude Code").performClick()
+        val externalLabel = context.getString(R.string.license_open_externally, "Zai Code")
+        compose.onNodeWithText("Zai Code").performClick()
         compose.onNode(dialog).assertExists()
         compose.onNode(hasAnyAncestor(dialog) and hasText("GNU AFFERO GENERAL PUBLIC LICENSE", substring = true))
             .assertExists()

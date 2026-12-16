@@ -675,7 +675,7 @@ internal fun BackupSettings(
     }
 }
 
-private const val DEFAULT_WEBDAV_BACKUP_PATH = "/ClaudeCode/claude_backup_latest.zip"
+private const val DEFAULT_WEBDAV_BACKUP_PATH = "/ZaiCode/claude_backup_latest.zip"
 
 private fun resolveLatestWebDavBackupPath(client: WebDavClient, server: WebDavServerConfig, rawPath: String): String {
     val requested = rawPath.trim().ifBlank { DEFAULT_WEBDAV_BACKUP_PATH }
